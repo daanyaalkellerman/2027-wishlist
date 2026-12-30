@@ -20,28 +20,28 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF8F5',
-            surface: '#FFFFFF',
-            borderWarm: '#EAE5DC',
-            borderDeep: '#DDD5C7',
-            espresso: '#2C2621',
-            espressoSoft: '#5C5249',
-            espressoMuted: '#8B8075',
-            terracotta: '#C86D51',
-            terracottaDark: '#B35D43',
-            terracottaSoft: '#F6EAE5',
-            sage: '#6E8275',
-            sageDark: '#5B6E62',
-            sageSoft: '#ECF1EE',
+            cream: 'rgb(var(--rgb-cream) / <alpha-value>)',
+            surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+            borderWarm: 'rgb(var(--rgb-border-warm) / <alpha-value>)',
+            borderDeep: 'rgb(var(--rgb-border-deep) / <alpha-value>)',
+            espresso: 'rgb(var(--rgb-espresso) / <alpha-value>)',
+            espressoSoft: 'rgb(var(--rgb-ink-soft) / <alpha-value>)',
+            espressoMuted: 'rgb(var(--rgb-ink-muted) / <alpha-value>)',
+            terracotta: 'rgb(var(--rgb-primary) / <alpha-value>)',
+            terracottaDark: 'rgb(var(--rgb-primary-dark) / <alpha-value>)',
+            terracottaSoft: 'rgb(var(--rgb-primary-soft) / <alpha-value>)',
+            sage: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+            sageDark: 'rgb(var(--rgb-secondary-dark) / <alpha-value>)',
+            sageSoft: 'rgb(var(--rgb-secondary-soft) / <alpha-value>)',
           },
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
           boxShadow: {
-            editorial: '0 1px 2px rgba(44, 38, 33, 0.03), 0 8px 28px -12px rgba(44, 38, 33, 0.07)',
-            editorialHover: '0 2px 6px rgba(44, 38, 33, 0.04), 0 14px 34px -12px rgba(44, 38, 33, 0.11)',
-            modal: '0 24px 70px -20px rgba(44, 38, 33, 0.25)',
+            editorial: '0 2px 6px rgba(var(--rgb-espresso), 0.03), 0 12px 32px -12px rgba(var(--rgb-espresso), 0.08)',
+            editorialHover: '0 4px 12px rgba(var(--rgb-espresso), 0.05), 0 18px 38px -12px rgba(var(--rgb-espresso), 0.13)',
+            modal: '0 24px 70px -20px rgba(var(--rgb-espresso), 0.25)',
           },
         },
       },
@@ -54,23 +54,101 @@
   <!-- Canvas Confetti CDN -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
+  <!-- QRCode.js CDN for client-side QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Firebase App & Realtime Database (Compat SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <style>
-    :root {
+    :root,
+    [data-theme="daydream-cream"] {
       color-scheme: light;
+      --rgb-cream: 250 248 245;
+      --rgb-surface: 255 255 255;
+      --rgb-border-warm: 234 229 220;
+      --rgb-border-deep: 221 213 199;
+      --rgb-espresso: 44 38 33;
+      --rgb-ink-soft: 92 82 73;
+      --rgb-ink-muted: 139 128 117;
+      --rgb-primary: 200 109 81;
+      --rgb-primary-dark: 179 93 67;
+      --rgb-primary-soft: 246 234 229;
+      --rgb-secondary: 110 130 117;
+      --rgb-secondary-dark: 91 110 98;
+      --rgb-secondary-soft: 236 241 238;
       --bg-cream: #FAF8F5;
       --bg-surface: #FFFFFF;
-      --border-warm: #EAE5DC;
-      --border-deep: #DDD5C7;
       --ink-espresso: #2C2621;
-      --ink-soft: #5C5249;
-      --ink-muted: #8B8075;
-      --accent-terracotta: #C86D51;
-      --accent-terracotta-dark: #B35D43;
-      --accent-terracotta-soft: #F6EAE5;
-      --accent-sage: #6E8275;
-      --accent-sage-dark: #5B6E62;
-      --accent-sage-soft: #ECF1EE;
-      --radius-card: 1.25rem;
+      --accent-primary: #C86D51;
+      --accent-secondary: #6E8275;
+    }
+
+    [data-theme="lavender-dusk"] {
+      color-scheme: light;
+      --rgb-cream: 245 242 250;
+      --rgb-surface: 255 255 255;
+      --rgb-border-warm: 230 223 240;
+      --rgb-border-deep: 213 203 229;
+      --rgb-espresso: 46 36 59;
+      --rgb-ink-soft: 86 73 104;
+      --rgb-ink-muted: 133 120 152;
+      --rgb-primary: 139 114 190;
+      --rgb-primary-dark: 115 88 170;
+      --rgb-primary-soft: 239 234 248;
+      --rgb-secondary: 232 197 135;
+      --rgb-secondary-dark: 166 125 56;
+      --rgb-secondary-soft: 250 242 225;
+      --bg-cream: #F5F2FA;
+      --bg-surface: #FFFFFF;
+      --ink-espresso: #2E243B;
+      --accent-primary: #8B72BE;
+      --accent-secondary: #E8C587;
+    }
+
+    [data-theme="peach-garden"] {
+      color-scheme: light;
+      --rgb-cream: 253 245 240;
+      --rgb-surface: 255 255 255;
+      --rgb-border-warm: 240 223 213;
+      --rgb-border-deep: 228 203 192;
+      --rgb-espresso: 59 40 34;
+      --rgb-ink-soft: 102 77 69;
+      --rgb-ink-muted: 150 123 114;
+      --rgb-primary: 224 138 115;
+      --rgb-primary-dark: 201 112 89;
+      --rgb-primary-soft: 252 236 231;
+      --rgb-secondary: 124 154 130;
+      --rgb-secondary-dark: 96 126 102;
+      --rgb-secondary-soft: 236 243 237;
+      --bg-cream: #FDF5F0;
+      --bg-surface: #FFFFFF;
+      --ink-espresso: #3B2822;
+      --accent-primary: #E08A73;
+      --accent-secondary: #7C9A82;
+    }
+
+    [data-theme="coastal-mist"] {
+      color-scheme: light;
+      --rgb-cream: 242 247 249;
+      --rgb-surface: 255 255 255;
+      --rgb-border-warm: 220 232 237;
+      --rgb-border-deep: 199 216 224;
+      --rgb-espresso: 31 50 66;
+      --rgb-ink-soft: 66 88 106;
+      --rgb-ink-muted: 113 135 153;
+      --rgb-primary: 91 154 169;
+      --rgb-primary-dark: 71 130 145;
+      --rgb-primary-soft: 230 242 245;
+      --rgb-secondary: 217 185 155;
+      --rgb-secondary-dark: 156 118 83;
+      --rgb-secondary-soft: 247 239 231;
+      --bg-cream: #F2F7F9;
+      --bg-surface: #FFFFFF;
+      --ink-espresso: #1F3242;
+      --accent-primary: #5B9AA9;
+      --accent-secondary: #D9B99B;
     }
 
     html {
@@ -79,16 +157,44 @@
     }
 
     body {
-      background-color: var(--bg-cream);
-      color: var(--ink-espresso);
+      background-color: rgb(var(--rgb-cream));
+      color: rgb(var(--rgb-espresso));
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(200, 109, 81, 0.06), transparent 65%),
-        radial-gradient(ellipse 60% 35% at 95% 10%, rgba(110, 130, 117, 0.055), transparent 60%);
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(var(--rgb-primary), 0.08), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 95% 10%, rgba(var(--rgb-secondary), 0.08), transparent 60%);
       min-height: 100dvh;
       overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Whimsical floating & twinkle micro-animations */
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(2deg);
+      }
+    }
+    .float-gentle {
+      animation: floatGentle 4.8s ease-in-out infinite;
+    }
+
+    @keyframes twinkleSoft {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.95);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
+    .twinkle-soft {
+      animation: twinkleSoft 3.6s ease-in-out infinite;
     }
 
     /* Fluid editorial typography */
@@ -110,14 +216,14 @@
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #FAF8F5;
+      background: rgb(var(--rgb-cream));
     }
     ::-webkit-scrollbar-thumb {
-      background: #DDD5C7;
+      background: rgb(var(--rgb-border-deep));
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #C9BFAE;
+      background: rgb(var(--rgb-ink-muted));
     }
 
     /* Editable Board Title */
@@ -125,13 +231,13 @@
       outline: none;
       border-bottom: 1.5px solid transparent;
       transition: border-color 0.2s ease, background-color 0.2s ease;
-      border-radius: 6px;
+      border-radius: 8px;
     }
     #boardTitle:hover {
-      border-bottom-color: #DDD5C7;
+      border-bottom-color: rgb(var(--rgb-border-deep));
     }
     #boardTitle:focus {
-      border-bottom-color: #C86D51;
+      border-bottom-color: rgb(var(--rgb-primary));
       background-color: rgba(255, 255, 255, 0.65);
     }
 
@@ -153,7 +259,7 @@
     /* Capsule frosted overlay */
     .capsule-frosted {
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(246, 234, 229, 0.72));
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(var(--rgb-primary-soft), 0.78));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -197,20 +303,20 @@
 
     /* Roulette highlight states */
     .roulette-scanning {
-      border-color: #C86D51 !important;
-      box-shadow: 0 0 0 2px rgba(200, 109, 81, 0.25), 0 12px 30px -12px rgba(200, 109, 81, 0.25) !important;
+      border-color: rgb(var(--rgb-primary)) !important;
+      box-shadow: 0 0 0 2px rgba(var(--rgb-primary), 0.25), 0 12px 30px -12px rgba(var(--rgb-primary), 0.25) !important;
       transform: translateY(-2px);
     }
     @keyframes winnerPulse {
       0%, 100% {
-        box-shadow: 0 0 0 2px rgba(200, 109, 81, 0.45), 0 16px 38px -12px rgba(200, 109, 81, 0.32);
+        box-shadow: 0 0 0 2px rgba(var(--rgb-primary), 0.45), 0 16px 38px -12px rgba(var(--rgb-primary), 0.32);
       }
       50% {
-        box-shadow: 0 0 0 6px rgba(200, 109, 81, 0.14), 0 20px 42px -12px rgba(200, 109, 81, 0.38);
+        box-shadow: 0 0 0 6px rgba(var(--rgb-primary), 0.14), 0 20px 42px -12px rgba(var(--rgb-primary), 0.38);
       }
     }
     .roulette-winner {
-      border-color: #C86D51 !important;
+      border-color: rgb(var(--rgb-primary)) !important;
       animation: winnerPulse 2.2s ease-in-out infinite;
     }
 
@@ -284,7 +390,7 @@
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     input:checked + .toggle-track {
-      background-color: #C86D51;
+      background-color: rgb(var(--rgb-primary));
     }
     input:checked + .toggle-track .toggle-thumb {
       transform: translateX(18px);
@@ -296,17 +402,55 @@
   <!-- Main Container -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-12 pb-28 md:pb-16">
 
+    <!-- Group Switcher Bar (Isolated Groups) -->
+    <div class="mb-5 sm:mb-7">
+      <div class="bg-surface/90 backdrop-blur-md border border-borderWarm rounded-3xl px-3 py-2.5 sm:px-4 sm:py-3 shadow-editorial flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 min-w-0 flex-1" id="groupSwitcherList" role="tablist" aria-label="Wishlist groups">
+          <!-- Group pills injected by JS -->
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 pl-1 border-l border-borderWarm">
+          <button
+            id="newGroupBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-cream hover:bg-terracottaSoft/60 border border-borderWarm hover:border-terracotta/40 text-xs font-semibold text-espresso transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="plus" class="w-3.5 h-3.5 text-terracotta"></i>
+            <span>New Group</span>
+          </button>
+          <button
+            id="groupSettingsBtn"
+            type="button"
+            aria-label="Group settings and theme"
+            title="Group settings & theme"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream hover:bg-terracottaSoft/60 border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Top Editorial Bar -->
     <header class="mb-8 sm:mb-12">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 sm:pb-6 border-b border-borderWarm">
-        <!-- Brand / Eyebrow -->
+        <!-- Brand / Eyebrow with whimsical sparkle SVG -->
         <div class="flex items-center justify-between sm:justify-start gap-2.5 text-xs uppercase tracking-[0.2em] text-espressoMuted font-medium">
           <div class="flex items-center gap-2.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
-            <span>2027 Edition · Shared Board</span>
+            <svg class="w-4 h-4 text-terracotta twinkle-soft shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
+            <span>2027 Edition · Private Group</span>
+            <span
+              id="syncStatusPill"
+              title="Real-time sync status"
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream border border-borderWarm text-[11px] font-medium tracking-normal normal-case text-espressoMuted transition-colors"
+            >
+              <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-espressoMuted/60"></span>
+              <span id="syncStatusText">Local</span>
+            </span>
           </div>
           <span id="sharedBadge" class="hidden ml-1 px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark tracking-normal normal-case text-[11px] font-medium">
-            Synced via link
+            Joined via invite link
           </span>
         </div>
 
@@ -317,14 +461,14 @@
             type="button"
             class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-surface border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
           >
-            <i data-lucide="share-2" class="w-4 h-4 text-espressoSoft"></i>
-            <span>Share Board</span>
+            <i data-lucide="qr-code" class="w-4 h-4 text-terracotta"></i>
+            <span>Share Group</span>
           </button>
 
           <button
             id="openAddModalBtn"
             type="button"
-            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Add Wish</span>
@@ -341,21 +485,21 @@
               id="boardTitle"
               contenteditable="true"
               spellcheck="false"
-              title="Click to rename your board"
-              aria-label="Editable board title"
+              title="Click to rename your group"
+              aria-label="Editable group title"
               class="fluid-board-title font-serif font-medium text-espresso px-1 -ml-1 break-words max-w-full"
             >Our 2027 Edit</h1>
             <button
               id="editTitleHint"
               type="button"
-              aria-label="Rename board"
+              aria-label="Rename group"
               class="opacity-50 group-hover:opacity-100 transition-all min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-surface text-espressoMuted hover:text-terracotta shrink-0 active:scale-[0.98]"
             >
               <i data-lucide="pencil" class="w-4 h-4"></i>
             </button>
           </div>
           <p class="mt-2.5 sm:mt-3 text-espressoSoft text-[15px] sm:text-[17px] leading-relaxed max-w-xl">
-            A calm, shared collection of adventures, rituals, and sealed future-self memories for the year ahead.
+            A dreamy, isolated space for your group’s 2027 adventures, rituals, and sealed future-self memories.
           </p>
 
           <!-- Subtle Progress Meta -->
@@ -383,35 +527,38 @@
 
         <!-- Countdown Card -->
         <div class="lg:col-span-5">
-          <div class="bg-surface border border-borderWarm rounded-2xl p-4 sm:p-6 shadow-editorial">
-            <div class="flex items-center justify-between mb-3">
+          <div class="bg-surface border border-borderWarm rounded-3xl p-4 sm:p-6 shadow-editorial relative overflow-hidden">
+            <svg class="absolute -top-2 -right-2 w-14 h-14 text-terracotta/10 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
+            <div class="flex items-center justify-between mb-3 relative">
               <span id="countdownLabel" class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">
                 Countdown to 2027
               </span>
-              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-sage">
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-sageDark">
                 <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span>
                 Jan 1, 2027
               </span>
             </div>
-            <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
-              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+            <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center relative">
+              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
                 <div id="cdDays" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Days</div>
               </div>
-              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
                 <div id="cdHours" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Hrs</div>
               </div>
-              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
                 <div id="cdMinutes" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Min</div>
               </div>
-              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
                 <div id="cdSeconds" class="fluid-countdown-num font-serif font-medium text-terracotta tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Sec</div>
               </div>
             </div>
-            <div id="countdownCelebration" class="hidden py-2 text-center">
+            <div id="countdownCelebration" class="hidden py-2 text-center relative">
               <p class="font-serif italic text-xl text-espresso">Happy 2027 — let’s make it unforgettable.</p>
               <p class="text-xs text-espressoMuted mt-1">Check off wishes as you go to unlock your sealed predictions.</p>
             </div>
@@ -421,7 +568,7 @@
     </header>
 
     <!-- Vibe Roulette & Filter Bar -->
-    <section class="bg-surface/95 backdrop-blur-md border border-borderWarm rounded-2xl p-3.5 sm:p-5 shadow-editorial mb-7 sm:mb-8">
+    <section class="bg-surface/95 backdrop-blur-md border border-borderWarm rounded-3xl p-3.5 sm:p-5 shadow-editorial mb-7 sm:mb-8">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 lg:gap-4">
         <!-- Filters -->
         <div class="flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3.5 min-w-0">
@@ -485,8 +632,103 @@
     <main>
       <div id="wishGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"></div>
 
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden bg-surface border border-borderWarm border-dashed rounded-2xl py-14 sm:py-16 px-6 text-center">
+      <!-- Whimsical Empty State (Brand New / Empty Group) -->
+      <div id="emptyBoardState" class="hidden relative bg-surface/90 border-2 border-dashed border-borderDeep rounded-3xl py-10 sm:py-14 px-5 sm:px-8 text-center overflow-hidden">
+        <!-- Decorative floating stars -->
+        <svg class="hidden sm:block absolute top-6 left-8 w-6 h-6 text-terracotta/40 float-gentle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+        </svg>
+        <svg class="hidden sm:block absolute bottom-8 right-10 w-5 h-5 text-sage/60 twinkle-soft" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+        </svg>
+
+        <div class="w-14 h-14 mx-auto rounded-full bg-terracottaSoft border border-terracotta/25 flex items-center justify-center mb-4 float-gentle">
+          <i data-lucide="sparkles" class="w-6 h-6 text-terracotta"></i>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl text-espresso font-medium">A blank page for 2027</h3>
+        <p class="mt-2 text-sm sm:text-[15px] text-espressoSoft max-w-md mx-auto leading-relaxed">
+          Start this group’s wishlist by tapping a dreamy idea below, or craft your own wish.
+        </p>
+
+        <!-- 3 Tappable Inspiration Tips -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-left">
+          <button
+            type="button"
+            data-tip-title="A cozy coffee date or picnic"
+            data-tip-category="Food"
+            data-tip-mood="Chill"
+            data-tip-budget="$"
+            data-tip-mystery="false"
+            class="empty-tip-btn min-h-[44px] p-4 rounded-2xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-[0.98] flex items-start gap-3 group"
+          >
+            <span class="w-8 h-8 rounded-full bg-surface border border-borderWarm flex items-center justify-center text-terracotta shrink-0 mt-0.5">
+              <i data-lucide="coffee" class="w-4 h-4"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">A cozy coffee date or picnic</span>
+              <span class="block text-[11px] text-espressoMuted mt-0.5">Food · Chill · $</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-tip-title="A weekend road trip"
+            data-tip-category="Adventure"
+            data-tip-mood="Group"
+            data-tip-budget="$$"
+            data-tip-mystery="false"
+            class="empty-tip-btn min-h-[44px] p-4 rounded-2xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-[0.98] flex items-start gap-3 group"
+          >
+            <span class="w-8 h-8 rounded-full bg-surface border border-borderWarm flex items-center justify-center text-sageDark shrink-0 mt-0.5">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">A weekend road trip</span>
+              <span class="block text-[11px] text-espressoMuted mt-0.5">Adventure · Group · $$</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-tip-title=""
+            data-tip-category="Milestone"
+            data-tip-mood="Romantic"
+            data-tip-budget="Free"
+            data-tip-mystery="true"
+            class="empty-tip-btn min-h-[44px] p-4 rounded-2xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-[0.98] flex items-start gap-3 group"
+          >
+            <span class="w-8 h-8 rounded-full bg-surface border border-borderWarm flex items-center justify-center text-terracotta shrink-0 mt-0.5">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">Lock a Mystery Capsule for a surprise</span>
+              <span class="block text-[11px] text-espressoMuted mt-0.5">Sealed until unlocked</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Gentle Arrow Nudge + Primary Add Button -->
+        <div class="mt-7 flex flex-col items-center gap-2">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-terracotta">
+            <svg class="w-5 h-5 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+            <span>Tap here to add your first wish</span>
+          </div>
+          <button
+            id="emptyBoardAddBtn"
+            type="button"
+            class="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add First Wish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtered Empty State (When wishes exist, but filters hide them) -->
+      <div id="emptyState" class="hidden bg-surface border border-borderWarm border-dashed rounded-3xl py-14 sm:py-16 px-6 text-center">
         <div class="w-12 h-12 mx-auto rounded-full bg-cream border border-borderWarm flex items-center justify-center mb-4">
           <i data-lucide="compass" class="w-5 h-5 text-espressoMuted"></i>
         </div>
@@ -505,7 +747,7 @@
           <button
             id="emptyAddBtn"
             type="button"
-            class="min-h-[44px] px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-[#3B332C] transition-all active:scale-[0.98]"
+            class="min-h-[44px] px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:opacity-90 transition-all active:scale-[0.98]"
           >
             Add a wish
           </button>
@@ -516,15 +758,15 @@
     <!-- Subtle Board Footer Controls -->
     <div class="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-espressoMuted px-1">
       <p class="inline-flex items-center gap-1.5">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage shrink-0"></i>
-        Saved automatically in your browser · Shareable via URL hash
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sageDark shrink-0"></i>
+        Each group is stored & shared in strict isolation · Saved in your browser
       </p>
       <button
-        id="resetDemoBtn"
+        id="clearGroupWishesBtn"
         type="button"
         class="min-h-[44px] px-2 hover:text-terracotta underline underline-offset-4 decoration-borderDeep hover:decoration-terracotta transition-all active:scale-[0.98]"
       >
-        Restore demo wishes
+        Clear group wishes
       </button>
     </div>
 
@@ -545,7 +787,7 @@
             href="https://daanyaalkellerman.co.za"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium transition-all hover:shadow active:scale-[0.98]"
+            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium transition-all hover:shadow active:scale-[0.98]"
           >
             <i data-lucide="globe" class="w-4 h-4"></i>
             <span>View My Portfolio</span>
@@ -554,7 +796,7 @@
             href="https://paypal.me/daanyaalkellerman"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracottaSoft hover:bg-[#EEDCD5] border border-terracotta/25 text-terracottaDark text-sm font-medium transition-all active:scale-[0.98]"
+            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracottaSoft hover:opacity-90 border border-terracotta/25 text-terracottaDark text-sm font-medium transition-all active:scale-[0.98]"
           >
             <i data-lucide="heart" class="w-4 h-4"></i>
             <span>Support via PayPal</span>
@@ -573,17 +815,17 @@
       <button
         id="mobileShareBtn"
         type="button"
-        aria-label="Share board"
-        title="Share board"
+        aria-label="Share group"
+        title="Share group"
         class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center shrink-0 transition-all active:scale-[0.98]"
       >
-        <i data-lucide="share-2" class="w-4 h-4"></i>
+        <i data-lucide="qr-code" class="w-4 h-4"></i>
       </button>
 
       <button
         id="mobileAddModalBtn"
         type="button"
-        class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+        class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
       >
         <i data-lucide="plus" class="w-4 h-4"></i>
         <span>Add Wish</span>
@@ -764,13 +1006,291 @@
           </button>
           <button
             type="submit"
-            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Save Wish</span>
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- New Group Modal -->
+  <div
+    id="newGroupModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-espresso/40 backdrop-blur-[3px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="newGroupModalTitle"
+  >
+    <div class="modal-panel w-full max-w-md bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
+        <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto mb-3" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">Private Space</p>
+            <h2 id="newGroupModalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Create a New Group</h2>
+          </div>
+          <button
+            id="closeNewGroupBtn"
+            type="button"
+            aria-label="Close modal"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <form id="newGroupForm" class="flex-1 flex flex-col min-h-0">
+        <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5">
+          <div>
+            <label for="newGroupNameInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+              Group Name <span class="text-terracotta">*</span>
+            </label>
+            <input
+              id="newGroupNameInput"
+              type="text"
+              required
+              maxlength="60"
+              placeholder="e.g., Me &amp; Husband, Sisterhood 2027"
+              class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+            />
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2.5">
+              Choose Theme Palette
+            </span>
+            <div id="newGroupThemeGrid" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div class="rounded-2xl bg-cream border border-borderWarm p-3.5 flex items-start gap-2.5 text-xs text-espressoSoft leading-relaxed">
+            <i data-lucide="shield-check" class="w-4 h-4 text-sageDark shrink-0 mt-0.5"></i>
+            <span>Each group is completely isolated. Its wishes, reactions, and share link never mix with your other groups.</span>
+          </div>
+        </div>
+
+        <div class="shrink-0 bg-surface/95 backdrop-blur-md border-t border-borderWarm px-5 sm:px-7 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] md:pb-5 flex items-center justify-end gap-2.5">
+          <button
+            id="cancelNewGroupBtn"
+            type="button"
+            class="min-h-[44px] px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Create Group</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Group Settings & Theme Palette Modal -->
+  <div
+    id="groupSettingsModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-espresso/40 backdrop-blur-[3px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="groupSettingsTitle"
+  >
+    <div class="modal-panel w-full max-w-md bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
+        <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto mb-3" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">Group Preferences</p>
+            <h2 id="groupSettingsTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Theme &amp; Settings</h2>
+          </div>
+          <button
+            id="closeSettingsBtn"
+            type="button"
+            aria-label="Close modal"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5">
+        <div>
+          <label for="settingsGroupNameInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+            Group Name
+          </label>
+          <div class="flex items-center gap-2">
+            <input
+              id="settingsGroupNameInput"
+              type="text"
+              maxlength="60"
+              class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
+            />
+            <button
+              id="saveSettingsNameBtn"
+              type="button"
+              class="min-h-[44px] px-4 py-2.5 rounded-xl bg-espresso hover:opacity-90 text-cream text-xs font-semibold transition-all active:scale-[0.98]"
+            >
+              Rename
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2.5">
+            Theme Palette (Saved to this Group)
+          </span>
+          <div id="settingsThemeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="pt-3 border-t border-borderWarm flex items-center justify-between gap-3">
+          <span class="text-[11px] text-espressoMuted">Group ID: <code id="settingsGroupIdLabel" class="font-mono text-espressoSoft"></code></span>
+          <button
+            id="deleteGroupBtn"
+            type="button"
+            class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold text-terracottaDark hover:bg-terracottaSoft/70 transition-all active:scale-[0.98]"
+          >
+            Delete Group
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Group & Screenshot Invite Modal -->
+  <div
+    id="shareGroupModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-espresso/40 backdrop-blur-[3px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shareModalTitle"
+  >
+    <div class="modal-panel w-full max-w-lg bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[92dvh] flex flex-col overflow-hidden">
+      <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
+        <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto mb-3" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">Private Invite</p>
+            <h2 id="shareModalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Share This Group</h2>
+          </div>
+          <button
+            id="closeShareModalBtn"
+            type="button"
+            aria-label="Close modal"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5">
+        <!-- Screenshot Invite Card Toggle -->
+        <label for="screenshotModeToggle" class="flex items-center justify-between gap-4 min-h-[44px] px-4 py-3 rounded-2xl bg-cream border border-borderWarm cursor-pointer hover:border-borderDeep transition-all">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <span class="block text-sm font-semibold text-espresso">Screenshot Invite Card</span>
+              <span class="block text-[11px] text-espressoMuted">Aesthetic card framed for iPhone screenshots &amp; Stories</span>
+            </div>
+          </div>
+          <div class="relative shrink-0">
+            <input id="screenshotModeToggle" type="checkbox" class="sr-only" />
+            <div class="toggle-track w-11 h-6 bg-borderDeep rounded-full relative">
+              <div class="toggle-thumb w-5 h-5 bg-white rounded-full shadow-sm absolute top-0.5 left-0.5"></div>
+            </div>
+          </div>
+        </label>
+
+        <!-- Standard QR View -->
+        <div id="standardShareView" class="flex flex-col items-center text-center space-y-4 py-2">
+          <div class="p-4 rounded-3xl bg-white border border-borderWarm shadow-editorial">
+            <div id="qrCodeStandard" class="w-[180px] h-[180px] flex items-center justify-center"></div>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-espresso">Only <span id="shareGroupNameInline" class="font-semibold text-terracotta"></span> is included in this invite.</p>
+            <p class="text-xs text-espressoMuted mt-1">Other private groups stay completely hidden on your device.</p>
+          </div>
+        </div>
+
+        <!-- Aesthetic Screenshot Invite Card View -->
+        <div id="screenshotShareView" class="hidden flex flex-col items-center space-y-4">
+          <div
+            id="inviteCardPreview"
+            class="w-full max-w-[330px] rounded-[2rem] border-2 border-borderDeep bg-cream p-6 text-center shadow-editorialHover relative overflow-hidden"
+          >
+            <!-- Whimsical decorative sparkles -->
+            <svg class="absolute top-4 left-5 w-5 h-5 text-terracotta/60 twinkle-soft" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
+            <svg class="absolute bottom-5 right-5 w-4 h-4 text-sage/80 float-gentle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-borderWarm text-[10px] font-semibold uppercase tracking-[0.18em] text-terracotta">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              2027 Wishlist · Invite
+            </span>
+
+            <h3 id="inviteCardGroupName" class="mt-3 font-serif text-2xl font-medium text-espresso leading-tight break-words">
+              Our 2027 Edit
+            </h3>
+            <p id="inviteCardThemeBadge" class="mt-1 text-[11px] font-medium text-espressoMuted">
+              Daydream Cream Palette
+            </p>
+
+            <div class="mt-4 inline-block p-3.5 rounded-3xl bg-white border border-borderWarm shadow-sm">
+              <div id="qrCodeInviteCard" class="w-[164px] h-[164px] flex items-center justify-center"></div>
+            </div>
+
+            <p class="mt-4 font-serif italic text-base text-espresso">
+              Scan to join our 2027 wishes
+            </p>
+            <div class="mt-2 flex items-center justify-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-cream border border-borderDeep"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-espresso"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+            </div>
+          </div>
+
+          <button
+            id="downloadInviteCardBtn"
+            type="button"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Invite Card (PNG)</span>
+          </button>
+        </div>
+
+        <!-- Copy Link & Native Share Actions -->
+        <div class="pt-2 border-t border-borderWarm flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <button
+            id="copyInviteLinkBtn"
+            type="button"
+            class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="link" class="w-4 h-4"></i>
+            <span>Copy Group Link</span>
+          </button>
+          <button
+            id="nativeShareGroupBtn"
+            type="button"
+            class="hidden min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-cream border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="share" class="w-4 h-4"></i>
+            <span>Share</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -785,17 +1305,72 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'edit2027_board_state_v1';
+      // =========================================================================
+      // 1. Constants, Firebase Init & Theme Definitions
+      // =========================================================================
+      const firebaseConfig = {
+        apiKey: "AIzaSyChV8PZvDvU4yGnNIRc8rGDvV_Mounw7Yc",
+        authDomain: "our-2027-bucketlist.firebaseapp.com",
+        databaseURL: "https://our-2027-bucketlist-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "our-2027-bucketlist",
+        storageBucket: "our-2027-bucketlist.firebasestorage.app",
+        messagingSenderId: "580307218910",
+        appId: "1:580307218910:web:3e5c5769928279ceda2d4f"
+      };
+
+      let db = null;
+      try {
+        if (typeof window.firebase !== 'undefined') {
+          const app = window.firebase.apps.length
+            ? window.firebase.app()
+            : window.firebase.initializeApp(firebaseConfig);
+          db = window.firebase.database(app);
+        }
+      } catch (err) {
+        console.warn('Firebase initialization failed, running in local mode:', err);
+        db = null;
+      }
+
+      const LEGACY_STORAGE_KEY = 'edit2027_board_state_v1';
+      const GROUP_INDEX_KEY = 'edit2027_group_index_v2';
+      const ACTIVE_GROUP_KEY = 'edit2027_active_group_v2';
+      const GROUP_KEY_PREFIX = 'edit2027_group_v2_';
+      const USER_REACTIONS_PREFIX = 'edit2027_user_reactions_v2_';
       const AUTHOR_KEY = 'edit2027_last_author_v1';
+
       const MOODS = ['All', 'Chill', 'Chaotic', 'Romantic', 'Solo', 'Group'];
       const BUDGETS = ['All', 'Free', '$', '$$', '$$$'];
+      const REACTION_EMOJIS = ['❤️', '✨', '🔥', '🙋', '🎉'];
+
+      const THEMES = {
+        'daydream-cream': {
+          id: 'daydream-cream',
+          name: 'Daydream Cream',
+          swatches: ['#FAF8F5', '#2C2621', '#C86D51', '#6E8275'],
+        },
+        'lavender-dusk': {
+          id: 'lavender-dusk',
+          name: 'Lavender Dusk',
+          swatches: ['#F5F2FA', '#2E243B', '#8B72BE', '#E8C587'],
+        },
+        'peach-garden': {
+          id: 'peach-garden',
+          name: 'Peach Garden',
+          swatches: ['#FDF5F0', '#3B2822', '#E08A73', '#7C9A82'],
+        },
+        'coastal-mist': {
+          id: 'coastal-mist',
+          name: 'Coastal Mist',
+          swatches: ['#F2F7F9', '#1F3242', '#5B9AA9', '#D9B99B'],
+        },
+      };
 
       const CATEGORY_META = {
         Adventure: { icon: 'mountain', className: 'bg-sageSoft text-sageDark' },
         Food: { icon: 'utensils', className: 'bg-terracottaSoft text-terracottaDark' },
-        Creative: { icon: 'palette', className: 'bg-[#F2EFE9] text-[#5B5046]' },
+        Creative: { icon: 'palette', className: 'bg-cream border border-borderWarm text-espressoSoft' },
         Wellness: { icon: 'leaf', className: 'bg-sageSoft text-sageDark' },
-        Milestone: { icon: 'flag', className: 'bg-[#F4ECE0] text-[#7A5934]' },
+        Milestone: { icon: 'flag', className: 'bg-terracottaSoft/80 text-terracottaDark' },
       };
 
       const MOOD_ICONS = {
@@ -806,131 +1381,9 @@
         Group: 'users',
       };
 
-      const DEFAULT_WISHES = [
-        {
-          id: 'demo-1',
-          title: 'Watch the sunrise from a hilltop with thermoses of spiced coffee',
-          category: 'Adventure',
-          mood: 'Chill',
-          budget: 'Free',
-          addedBy: 'Daanyaal',
-          isMystery: false,
-          isRevealed: true,
-          prediction: 'We will definitely snooze the first alarm, pack way too many pastries, and somehow arrive right as the sky turns apricot.',
-          isCompleted: false,
-          completedAt: null,
-          createdAt: '2026-12-28T09:00:00Z',
-        },
-        {
-          id: 'demo-2',
-          title: 'Host a candlelit handmade pasta & vinyl night for six',
-          category: 'Food',
-          mood: 'Group',
-          budget: '$$',
-          addedBy: 'Maya',
-          isMystery: false,
-          isRevealed: true,
-          prediction: '',
-          isCompleted: false,
-          completedAt: null,
-          createdAt: '2026-12-28T14:20:00Z',
-        },
-        {
-          id: 'demo-3',
-          title: 'Book a spontaneous coastal train ride with no set itinerary',
-          category: 'Adventure',
-          mood: 'Romantic',
-          budget: '$$',
-          addedBy: 'Sam',
-          isMystery: true,
-          isRevealed: false,
-          prediction: 'I bet we abandon the map in the first hour and stumble onto the coziest bookshop by the harbor.',
-          isCompleted: false,
-          completedAt: null,
-          createdAt: '2026-12-29T11:10:00Z',
-        },
-        {
-          id: 'demo-4',
-          title: 'Shoot one roll of 35mm film each season and print a 2027 zine',
-          category: 'Creative',
-          mood: 'Solo',
-          budget: '$',
-          addedBy: 'Elena',
-          isMystery: false,
-          isRevealed: true,
-          prediction: '',
-          isCompleted: false,
-          completedAt: null,
-          createdAt: '2026-12-29T17:45:00Z',
-        },
-      ];
-
-      // App State
-      let state = {
-        title: 'Our 2027 Edit',
-        wishes: [],
-      };
-      let activeMood = 'All';
-      let activeBudget = 'All';
-      let selectedModalBudget = 'Free';
-      let rouletteWinnerId = null;
-      let isSpinning = false;
-      let recentlyRevealedId = null;
-      let recentlyUnlockedMemoryId = null;
-      let lastDeleted = null;
-
-      // DOM References
-      const boardTitleEl = document.getElementById('boardTitle');
-      const editTitleHintBtn = document.getElementById('editTitleHint');
-      const sharedBadgeEl = document.getElementById('sharedBadge');
-      const shareBoardBtn = document.getElementById('shareBoardBtn');
-      const openAddModalBtn = document.getElementById('openAddModalBtn');
-      const mobileShareBtn = document.getElementById('mobileShareBtn');
-      const mobileAddModalBtn = document.getElementById('mobileAddModalBtn');
-      const mobileSpinBtn = document.getElementById('mobileSpinBtn');
-      const wishGridEl = document.getElementById('wishGrid');
-      const emptyStateEl = document.getElementById('emptyState');
-      const moodFiltersEl = document.getElementById('moodFilters');
-      const budgetFiltersEl = document.getElementById('budgetFilters');
-      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
-      const spinRouletteBtn = document.getElementById('spinRouletteBtn');
-      const rouletteBannerEl = document.getElementById('rouletteBanner');
-      const rouletteWinnerTextEl = document.getElementById('rouletteWinnerText');
-      const dismissRouletteBtn = document.getElementById('dismissRouletteBtn');
-      const emptyResetBtn = document.getElementById('emptyResetBtn');
-      const emptyAddBtn = document.getElementById('emptyAddBtn');
-      const resetDemoBtn = document.getElementById('resetDemoBtn');
-
-      const statTotalEl = document.getElementById('statTotal');
-      const statCompletedEl = document.getElementById('statCompleted');
-      const statCapsulesEl = document.getElementById('statCapsules');
-      const statPercentEl = document.getElementById('statPercent');
-      const progressBarEl = document.getElementById('progressBar');
-
-      // Modal refs
-      const addWishModal = document.getElementById('addWishModal');
-      const closeModalBtn = document.getElementById('closeModalBtn');
-      const cancelModalBtn = document.getElementById('cancelModalBtn');
-      const addWishForm = document.getElementById('addWishForm');
-      const wishTitleInput = document.getElementById('wishTitleInput');
-      const wishCategoryInput = document.getElementById('wishCategoryInput');
-      const wishMoodInput = document.getElementById('wishMoodInput');
-      const wishAddedByInput = document.getElementById('wishAddedByInput');
-      const wishMysteryToggle = document.getElementById('wishMysteryToggle');
-      const wishPredictionInput = document.getElementById('wishPredictionInput');
-      const budgetOpts = document.querySelectorAll('.budget-opt');
-      const toastContainer = document.getElementById('toastContainer');
-
-      // Countdown refs
-      const cdDays = document.getElementById('cdDays');
-      const cdHours = document.getElementById('cdHours');
-      const cdMinutes = document.getElementById('cdMinutes');
-      const cdSeconds = document.getElementById('cdSeconds');
-      const countdownGrid = document.getElementById('countdownGrid');
-      const countdownCelebration = document.getElementById('countdownCelebration');
-      const countdownLabel = document.getElementById('countdownLabel');
-
-      // Helpers
+      // =========================================================================
+      // 2. Helpers & Encoding
+      // =========================================================================
       function escapeHtml(str) {
         return String(str ?? '')
           .replace(/&/g, '&amp;')
@@ -940,8 +1393,8 @@
           .replace(/'/g, '&#039;');
       }
 
-      function generateId() {
-        return 'w-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      function generateId(prefix = 'w') {
+        return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
       }
 
       function formatMemoryDate(iso) {
@@ -957,21 +1410,7 @@
         }
       }
 
-      function fireConfetti(options = {}) {
-        if (typeof confetti !== 'function') return;
-        const colors = ['#C86D51', '#6E8275', '#E6B89C', '#D8CFC2', '#2C2621'];
-        confetti(Object.assign({
-          particleCount: 70,
-          spread: 68,
-          origin: { y: 0.65 },
-          colors,
-          ticks: 180,
-          scalar: 0.95,
-        }, options));
-      }
-
-      // Base64 UTF-8 safe encode / decode for URL hash
-      function encodeStateToHash(data) {
+      function encodePayload(data) {
         const json = JSON.stringify(data);
         const bytes = new TextEncoder().encode(json);
         let binary = '';
@@ -981,7 +1420,7 @@
         return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
 
-      function decodeStateFromHash(hashValue) {
+      function decodePayload(hashValue) {
         let base64 = hashValue.replace(/-/g, '+').replace(/_/g, '/');
         while (base64.length % 4) base64 += '=';
         const binary = atob(base64);
@@ -993,93 +1432,490 @@
         return JSON.parse(json);
       }
 
-      function normalizeState(raw) {
-        if (!raw || typeof raw !== 'object') return null;
-        const title = typeof raw.title === 'string' && raw.title.trim()
-          ? raw.title.trim().slice(0, 80)
-          : 'Our 2027 Edit';
-        if (!Array.isArray(raw.wishes)) return null;
-        const wishes = raw.wishes
-          .filter((w) => w && typeof w === 'object' && typeof w.title === 'string')
-          .map((w) => ({
-            id: typeof w.id === 'string' ? w.id : generateId(),
-            title: w.title.slice(0, 140),
-            category: CATEGORY_META[w.category] ? w.category : 'Adventure',
-            mood: MOODS.includes(w.mood) && w.mood !== 'All' ? w.mood : 'Chill',
-            budget: BUDGETS.includes(w.budget) && w.budget !== 'All' ? w.budget : 'Free',
-            addedBy: typeof w.addedBy === 'string' && w.addedBy.trim() ? w.addedBy.trim().slice(0, 40) : 'Someone',
-            isMystery: Boolean(w.isMystery),
-            isRevealed: w.isMystery ? Boolean(w.isRevealed) : true,
-            prediction: typeof w.prediction === 'string' ? w.prediction.slice(0, 350) : '',
-            isCompleted: Boolean(w.isCompleted),
-            completedAt: w.completedAt || null,
-            createdAt: w.createdAt || new Date().toISOString(),
-          }));
-        return { title, wishes };
+      function createEmptyReactions() {
+        const map = {};
+        REACTION_EMOJIS.forEach((e) => { map[e] = 0; });
+        return map;
       }
 
-      function loadState() {
-        // 1. Check URL hash (#board=...)
-        const hash = window.location.hash || '';
-        const match = hash.match(/#board=([^&]+)/);
-        if (match && match[1]) {
-          try {
-            const decoded = normalizeState(decodeStateFromHash(match[1]));
-            if (decoded) {
-              state = decoded;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-              sharedBadgeEl.classList.remove('hidden');
-              return;
-            }
-          } catch (err) {
-            console.warn('Could not decode board hash:', err);
-          }
+      function normalizeReactions(raw) {
+        const clean = createEmptyReactions();
+        if (raw && typeof raw === 'object') {
+          REACTION_EMOJIS.forEach((emoji) => {
+            const val = Number(raw[emoji]);
+            clean[emoji] = Number.isFinite(val) && val > 0 ? Math.floor(val) : 0;
+          });
         }
+        return clean;
+      }
 
-        // 2. Check localStorage
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = normalizeState(JSON.parse(saved));
-            if (parsed) {
-              state = parsed;
-              return;
-            }
-          }
-        } catch (err) {
-          console.warn('Could not read localStorage:', err);
-        }
-
-        // 3. Default demo data
-        state = {
-          title: 'Our 2027 Edit',
-          wishes: JSON.parse(JSON.stringify(DEFAULT_WISHES)),
+      function normalizeWish(w) {
+        if (!w || typeof w !== 'object' || typeof w.title !== 'string') return null;
+        return {
+          id: typeof w.id === 'string' && w.id ? w.id : generateId('w'),
+          title: w.title.slice(0, 140),
+          category: CATEGORY_META[w.category] ? w.category : 'Adventure',
+          mood: MOODS.includes(w.mood) && w.mood !== 'All' ? w.mood : 'Chill',
+          budget: BUDGETS.includes(w.budget) && w.budget !== 'All' ? w.budget : 'Free',
+          addedBy: typeof w.addedBy === 'string' && w.addedBy.trim() ? w.addedBy.trim().slice(0, 40) : 'Someone',
+          isMystery: Boolean(w.isMystery),
+          isRevealed: w.isMystery ? Boolean(w.isRevealed) : true,
+          prediction: typeof w.prediction === 'string' ? w.prediction.slice(0, 350) : '',
+          isCompleted: Boolean(w.isCompleted),
+          completedAt: w.completedAt || null,
+          createdAt: w.createdAt || new Date().toISOString(),
+          reactions: normalizeReactions(w.reactions),
         };
-        saveState({ updateHash: false });
       }
 
-      function saveState({ updateHash = true } = {}) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          console.warn('Could not persist to localStorage:', err);
-        }
+      function normalizeGroup(raw, fallbackId = null) {
+        if (!raw || typeof raw !== 'object') return null;
+        const id = typeof raw.id === 'string' && raw.id.trim()
+          ? raw.id.trim().slice(0, 48)
+          : (fallbackId || generateId('grp'));
+        const title = typeof raw.title === 'string' && raw.title.trim()
+          ? raw.title.trim().slice(0, 60)
+          : 'Our 2027 Edit';
+        const theme = THEMES[raw.theme] ? raw.theme : 'daydream-cream';
+        const wishes = Array.isArray(raw.wishes)
+          ? raw.wishes.map(normalizeWish).filter(Boolean)
+          : [];
+        return {
+          id,
+          title,
+          theme,
+          wishes,
+          updatedAt: raw.updatedAt || new Date().toISOString(),
+        };
+      }
 
-        if (updateHash) {
+      // =========================================================================
+      // 3. Isolated GroupStore Data Layer (Ready for Supabase/Firebase later)
+      // =========================================================================
+      const GroupStore = {
+        getGroupIndex() {
           try {
-            const encoded = encodeStateToHash(state);
-            const newUrl = window.location.pathname + window.location.search + '#board=' + encoded;
-            window.history.replaceState(null, '', newUrl);
+            const raw = localStorage.getItem(GROUP_INDEX_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string' && id) : [];
+          } catch {
+            return [];
+          }
+        },
+
+        setGroupIndex(ids) {
+          const unique = Array.from(new Set(ids));
+          try {
+            localStorage.setItem(GROUP_INDEX_KEY, JSON.stringify(unique));
           } catch (err) {
-            console.warn('Could not update URL hash:', err);
+            console.warn('Could not save group index:', err);
+          }
+        },
+
+        getGroup(groupId) {
+          if (!groupId) return null;
+          try {
+            const raw = localStorage.getItem(GROUP_KEY_PREFIX + groupId);
+            if (!raw) return null;
+            return normalizeGroup(JSON.parse(raw), groupId);
+          } catch (err) {
+            console.warn('Could not load group:', groupId, err);
+            return null;
+          }
+        },
+
+        saveGroup(group, { updateHash = true } = {}) {
+          const normalized = normalizeGroup(group, group?.id);
+          if (!normalized) return null;
+          normalized.updatedAt = new Date().toISOString();
+
+          try {
+            localStorage.setItem(GROUP_KEY_PREFIX + normalized.id, JSON.stringify(normalized));
+            const index = this.getGroupIndex();
+            if (!index.includes(normalized.id)) {
+              index.push(normalized.id);
+              this.setGroupIndex(index);
+            }
+            localStorage.setItem(ACTIVE_GROUP_KEY, normalized.id);
+          } catch (err) {
+            console.warn('Could not persist group:', err);
+          }
+
+          if (updateHash) {
+            try {
+              const newUrl = window.location.pathname + window.location.search + '#group=' + encodeURIComponent(normalized.id);
+              window.history.replaceState(null, '', newUrl);
+            } catch (err) {
+              console.warn('Could not update URL hash:', err);
+            }
+          }
+          return normalized;
+        },
+
+        serializeForFirebase(group) {
+          const wishesMap = {};
+          (group.wishes || []).forEach((w) => {
+            if (w && w.id) wishesMap[w.id] = w;
+          });
+          return {
+            title: group.title,
+            theme: group.theme,
+            updatedAt: group.updatedAt || new Date().toISOString(),
+            wishes: wishesMap,
+          };
+        },
+
+        deserializeFromFirebase(groupId, data) {
+          if (!data || typeof data !== 'object') return null;
+          let wishesArr = [];
+          if (Array.isArray(data.wishes)) {
+            wishesArr = data.wishes;
+          } else if (data.wishes && typeof data.wishes === 'object') {
+            wishesArr = Object.values(data.wishes);
+          }
+          wishesArr.sort((a, b) => {
+            const ta = a && a.createdAt ? new Date(a.createdAt).getTime() : 0;
+            const tb = b && b.createdAt ? new Date(b.createdAt).getTime() : 0;
+            return tb - ta;
+          });
+          return normalizeGroup({
+            id: groupId,
+            title: data.title,
+            theme: data.theme,
+            updatedAt: data.updatedAt,
+            wishes: wishesArr,
+          }, groupId);
+        },
+
+        listGroups() {
+          const index = this.getGroupIndex();
+          const groups = [];
+          const validIds = [];
+          index.forEach((id) => {
+            const g = this.getGroup(id);
+            if (g) {
+              validIds.push(id);
+              groups.push({
+                id: g.id,
+                title: g.title,
+                theme: g.theme,
+                wishCount: g.wishes.length,
+              });
+            }
+          });
+          if (validIds.length !== index.length) {
+            this.setGroupIndex(validIds);
+          }
+          return groups;
+        },
+
+        createGroup(title, theme = 'daydream-cream') {
+          const group = normalizeGroup({
+            id: generateId('grp'),
+            title: title || 'Our 2027 Edit',
+            theme: THEMES[theme] ? theme : 'daydream-cream',
+            wishes: [],
+          });
+          return this.saveGroup(group, { updateHash: true });
+        },
+
+        deleteGroup(groupId) {
+          try {
+            localStorage.removeItem(GROUP_KEY_PREFIX + groupId);
+            const nextIndex = this.getGroupIndex().filter((id) => id !== groupId);
+            this.setGroupIndex(nextIndex);
+            return nextIndex;
+          } catch (err) {
+            console.warn('Could not delete group:', err);
+            return this.getGroupIndex();
+          }
+        },
+
+        getActiveGroupId() {
+          return localStorage.getItem(ACTIVE_GROUP_KEY);
+        },
+
+        setActiveGroupId(groupId) {
+          localStorage.setItem(ACTIVE_GROUP_KEY, groupId);
+        },
+
+        encodeGroup(group) {
+          // Strict isolation: ONLY encode this single group's payload
+          const isolatedPayload = {
+            id: group.id,
+            title: group.title,
+            theme: group.theme,
+            wishes: group.wishes,
+          };
+          return encodePayload(isolatedPayload);
+        },
+
+        decodeGroup(hashToken) {
+          const decoded = decodePayload(hashToken);
+          return normalizeGroup(decoded);
+        },
+
+        buildShareUrl(group) {
+          return `${window.location.origin}${window.location.pathname}#group=${encodeURIComponent(group.id)}`;
+        },
+
+        getUserReactions(groupId) {
+          try {
+            const raw = localStorage.getItem(USER_REACTIONS_PREFIX + groupId);
+            const parsed = raw ? JSON.parse(raw) : {};
+            return parsed && typeof parsed === 'object' ? parsed : {};
+          } catch {
+            return {};
+          }
+        },
+
+        setUserReactions(groupId, map) {
+          try {
+            localStorage.setItem(USER_REACTIONS_PREFIX + groupId, JSON.stringify(map));
+          } catch {
+            // Ignore storage quota issues
+          }
+        },
+      };
+
+      // =========================================================================
+      // 4. App State & DOM References
+      // =========================================================================
+      let activeGroup = null;
+      let sharedSessionGroupId = null; // When opened via #group=... or #board=
+      let activeMood = 'All';
+      let activeBudget = 'All';
+      let selectedModalBudget = 'Free';
+      let newGroupSelectedTheme = 'daydream-cream';
+      let rouletteWinnerId = null;
+      let isSpinning = false;
+      let recentlyRevealedId = null;
+      let recentlyUnlockedMemoryId = null;
+      let lastDeleted = null;
+      let activeGroupRef = null;
+      let activeGroupListener = null;
+      let isFirebaseConnected = false;
+
+      // DOM Refs
+      const groupSwitcherListEl = document.getElementById('groupSwitcherList');
+      const newGroupBtn = document.getElementById('newGroupBtn');
+      const groupSettingsBtn = document.getElementById('groupSettingsBtn');
+      const boardTitleEl = document.getElementById('boardTitle');
+      const editTitleHintBtn = document.getElementById('editTitleHint');
+      const sharedBadgeEl = document.getElementById('sharedBadge');
+      const syncStatusPillEl = document.getElementById('syncStatusPill');
+      const syncStatusDotEl = document.getElementById('syncStatusDot');
+      const syncStatusTextEl = document.getElementById('syncStatusText');
+      const shareBoardBtn = document.getElementById('shareBoardBtn');
+      const openAddModalBtn = document.getElementById('openAddModalBtn');
+      const mobileShareBtn = document.getElementById('mobileShareBtn');
+      const mobileAddModalBtn = document.getElementById('mobileAddModalBtn');
+      const mobileSpinBtn = document.getElementById('mobileSpinBtn');
+      const wishGridEl = document.getElementById('wishGrid');
+      const emptyBoardStateEl = document.getElementById('emptyBoardState');
+      const emptyBoardAddBtn = document.getElementById('emptyBoardAddBtn');
+      const emptyStateEl = document.getElementById('emptyState');
+      const moodFiltersEl = document.getElementById('moodFilters');
+      const budgetFiltersEl = document.getElementById('budgetFilters');
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      const spinRouletteBtn = document.getElementById('spinRouletteBtn');
+      const rouletteBannerEl = document.getElementById('rouletteBanner');
+      const rouletteWinnerTextEl = document.getElementById('rouletteWinnerText');
+      const dismissRouletteBtn = document.getElementById('dismissRouletteBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const emptyAddBtn = document.getElementById('emptyAddBtn');
+      const clearGroupWishesBtn = document.getElementById('clearGroupWishesBtn');
+
+      const statTotalEl = document.getElementById('statTotal');
+      const statCompletedEl = document.getElementById('statCompleted');
+      const statCapsulesEl = document.getElementById('statCapsules');
+      const statPercentEl = document.getElementById('statPercent');
+      const progressBarEl = document.getElementById('progressBar');
+
+      // Add Wish Modal refs
+      const addWishModal = document.getElementById('addWishModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const addWishForm = document.getElementById('addWishForm');
+      const wishTitleInput = document.getElementById('wishTitleInput');
+      const wishCategoryInput = document.getElementById('wishCategoryInput');
+      const wishMoodInput = document.getElementById('wishMoodInput');
+      const wishAddedByInput = document.getElementById('wishAddedByInput');
+      const wishMysteryToggle = document.getElementById('wishMysteryToggle');
+      const wishPredictionInput = document.getElementById('wishPredictionInput');
+      const budgetOpts = document.querySelectorAll('.budget-opt');
+
+      // New Group Modal refs
+      const newGroupModal = document.getElementById('newGroupModal');
+      const closeNewGroupBtn = document.getElementById('closeNewGroupBtn');
+      const cancelNewGroupBtn = document.getElementById('cancelNewGroupBtn');
+      const newGroupForm = document.getElementById('newGroupForm');
+      const newGroupNameInput = document.getElementById('newGroupNameInput');
+      const newGroupThemeGrid = document.getElementById('newGroupThemeGrid');
+
+      // Group Settings Modal refs
+      const groupSettingsModal = document.getElementById('groupSettingsModal');
+      const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+      const settingsGroupNameInput = document.getElementById('settingsGroupNameInput');
+      const saveSettingsNameBtn = document.getElementById('saveSettingsNameBtn');
+      const settingsThemeGrid = document.getElementById('settingsThemeGrid');
+      const settingsGroupIdLabel = document.getElementById('settingsGroupIdLabel');
+      const deleteGroupBtn = document.getElementById('deleteGroupBtn');
+
+      // Share Group Modal refs
+      const shareGroupModal = document.getElementById('shareGroupModal');
+      const closeShareModalBtn = document.getElementById('closeShareModalBtn');
+      const screenshotModeToggle = document.getElementById('screenshotModeToggle');
+      const standardShareView = document.getElementById('standardShareView');
+      const screenshotShareView = document.getElementById('screenshotShareView');
+      const qrCodeStandardEl = document.getElementById('qrCodeStandard');
+      const qrCodeInviteCardEl = document.getElementById('qrCodeInviteCard');
+      const shareGroupNameInlineEl = document.getElementById('shareGroupNameInline');
+      const inviteCardGroupNameEl = document.getElementById('inviteCardGroupName');
+      const inviteCardThemeBadgeEl = document.getElementById('inviteCardThemeBadge');
+      const downloadInviteCardBtn = document.getElementById('downloadInviteCardBtn');
+      const copyInviteLinkBtn = document.getElementById('copyInviteLinkBtn');
+      const nativeShareGroupBtn = document.getElementById('nativeShareGroupBtn');
+
+      const toastContainer = document.getElementById('toastContainer');
+
+      // Countdown refs
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const countdownGrid = document.getElementById('countdownGrid');
+      const countdownCelebration = document.getElementById('countdownCelebration');
+      const countdownLabel = document.getElementById('countdownLabel');
+
+      // =========================================================================
+      // 5. Theme, Sync Status & UI Utilities
+      // =========================================================================
+      function updateSyncStatusUI(connected) {
+        isFirebaseConnected = Boolean(connected);
+        if (!syncStatusPillEl || !syncStatusDotEl || !syncStatusTextEl) return;
+
+        if (isFirebaseConnected) {
+          syncStatusPillEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sageSoft/70 border border-sage/30 text-[11px] font-medium tracking-normal normal-case text-sageDark transition-colors';
+          syncStatusDotEl.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+          syncStatusTextEl.textContent = 'Live';
+          syncStatusPillEl.title = 'Connected to real-time sync';
+        } else {
+          syncStatusPillEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream border border-borderWarm text-[11px] font-medium tracking-normal normal-case text-espressoMuted transition-colors';
+          syncStatusDotEl.className = 'w-1.5 h-1.5 rounded-full bg-espressoMuted/60';
+          syncStatusTextEl.textContent = 'Local';
+          syncStatusPillEl.title = 'Offline / using local cache';
+        }
+      }
+
+      function initConnectionMonitor() {
+        if (!db) {
+          updateSyncStatusUI(false);
+          return;
+        }
+        try {
+          db.ref('.info/connected').on('value', (snap) => {
+            updateSyncStatusUI(Boolean(snap && snap.val()));
+          }, () => {
+            updateSyncStatusUI(false);
+          });
+        } catch {
+          updateSyncStatusUI(false);
+        }
+      }
+
+      function pushGroupToFirebase(group) {
+        if (!db || !group || !group.id) return;
+        try {
+          db.ref('groups/' + group.id).set(GroupStore.serializeForFirebase(group)).catch((err) => {
+            console.warn('Firebase group write failed:', err);
+          });
+        } catch (err) {
+          console.warn('Firebase group write error:', err);
+        }
+      }
+
+      function updateGroupFieldsInFirebase(groupId, patch) {
+        if (!db || !groupId || !patch) return;
+        try {
+          const payload = Object.assign({ updatedAt: new Date().toISOString() }, patch);
+          db.ref('groups/' + groupId).update(payload).catch((err) => {
+            console.warn('Firebase update failed:', err);
+          });
+        } catch (err) {
+          console.warn('Firebase update error:', err);
+        }
+      }
+
+      function subscribeToGroup(groupId, { seedIfMissing = false } = {}) {
+        if (activeGroupRef && activeGroupListener) {
+          try {
+            activeGroupRef.off('value', activeGroupListener);
+          } catch {
+            // Ignore detach errors
           }
         }
+        activeGroupRef = null;
+        activeGroupListener = null;
+
+        if (!db || !groupId) return;
+
+        try {
+          activeGroupRef = db.ref('groups/' + groupId);
+          activeGroupListener = activeGroupRef.on('value', (snapshot) => {
+            if (!snapshot.exists()) {
+              if (seedIfMissing && activeGroup && activeGroup.id === groupId) {
+                pushGroupToFirebase(activeGroup);
+              }
+              return;
+            }
+
+            const remoteGroup = GroupStore.deserializeFromFirebase(groupId, snapshot.val());
+            if (!remoteGroup) return;
+
+            if (!activeGroup || activeGroup.id !== groupId) return;
+
+            const currentSerialized = JSON.stringify({
+              title: activeGroup.title,
+              theme: activeGroup.theme,
+              wishes: activeGroup.wishes,
+            });
+            const remoteSerialized = JSON.stringify({
+              title: remoteGroup.title,
+              theme: remoteGroup.theme,
+              wishes: remoteGroup.wishes,
+            });
+
+            if (currentSerialized !== remoteSerialized) {
+              activeGroup = GroupStore.saveGroup(remoteGroup, { updateHash: false });
+              renderBoard();
+            }
+          }, (err) => {
+            console.warn('Firebase subscription error:', err);
+            updateSyncStatusUI(false);
+          });
+        } catch (err) {
+          console.warn('Could not subscribe to group:', err);
+        }
       }
 
-      function buildShareUrl() {
-        const encoded = encodeStateToHash(state);
-        const base = window.location.href.split('#')[0];
-        return base + '#board=' + encoded;
+      function applyTheme(themeId) {
+        const valid = THEMES[themeId] ? themeId : 'daydream-cream';
+        document.documentElement.setAttribute('data-theme', valid);
+      }
+
+      function fireConfetti(options = {}) {
+        if (typeof confetti !== 'function') return;
+        const theme = THEMES[activeGroup?.theme] || THEMES['daydream-cream'];
+        const colors = [...theme.swatches, '#FFFFFF'];
+        confetti(Object.assign({
+          particleCount: 70,
+          spread: 68,
+          origin: { y: 0.65 },
+          colors,
+          ticks: 180,
+          scalar: 0.95,
+        }, options));
       }
 
       function copyToClipboard(text) {
@@ -1108,7 +1944,6 @@
         });
       }
 
-      // Toast notifications
       function showToast(message, options = {}) {
         const { icon = 'check', actionLabel = null, onAction = null, duration = 3200 } = options;
         const el = document.createElement('div');
@@ -1116,15 +1951,12 @@
         el.innerHTML = `
           <i data-lucide="${icon}" class="w-4 h-4 text-terracotta shrink-0"></i>
           <span class="font-medium leading-tight">${escapeHtml(message)}</span>
-          ${actionLabel ? `<button type="button" class="toast-action ml-1 min-h-[44px] px-2 -my-2 text-xs font-semibold text-terracotta hover:text-[#E59279] underline underline-offset-2 shrink-0 active:scale-[0.98]">${escapeHtml(actionLabel)}</button>` : ''}
+          ${actionLabel ? `<button type="button" class="toast-action ml-1 min-h-[44px] px-2 -my-2 text-xs font-semibold text-terracotta hover:opacity-80 underline underline-offset-2 shrink-0 active:scale-[0.98]">${escapeHtml(actionLabel)}</button>` : ''}
         `;
         toastContainer.appendChild(el);
         lucide.createIcons({ nodes: [el] });
 
-        requestAnimationFrame(() => {
-          el.classList.add('show');
-        });
-
+        requestAnimationFrame(() => el.classList.add('show'));
         let timer = setTimeout(dismiss, duration);
 
         function dismiss() {
@@ -1141,7 +1973,130 @@
         }
       }
 
-      // Countdown Timer to Jan 1, 2027 (local time)
+      // =========================================================================
+      // 6. Boot & Hash Loading (Strict Isolation + Real-Time Sync)
+      // =========================================================================
+      function openSharedGroupId(rawToken) {
+        const token = decodeURIComponent(rawToken || '').trim();
+        if (!token) return false;
+
+        // Support legacy base64 #group= links if someone has an old URL
+        if (token.length > 64 && !token.startsWith('grp-')) {
+          try {
+            const decoded = GroupStore.decodeGroup(token);
+            if (decoded) {
+              activeGroup = GroupStore.saveGroup(decoded, { updateHash: true });
+              sharedSessionGroupId = activeGroup.id;
+              sharedBadgeEl.classList.remove('hidden');
+              subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+              return true;
+            }
+          } catch {
+            // Fall through and treat as groupId
+          }
+        }
+
+        const groupId = token.slice(0, 64);
+        const cached = GroupStore.getGroup(groupId);
+        if (cached) {
+          activeGroup = cached;
+          GroupStore.setActiveGroupId(groupId);
+        } else {
+          activeGroup = GroupStore.saveGroup({
+            id: groupId,
+            title: 'Our 2027 Edit',
+            theme: 'daydream-cream',
+            wishes: [],
+          }, { updateHash: false });
+        }
+
+        sharedSessionGroupId = groupId;
+        sharedBadgeEl.classList.remove('hidden');
+        subscribeToGroup(groupId, { seedIfMissing: false });
+        return true;
+      }
+
+      function loadInitialState() {
+        const hash = window.location.hash || '';
+
+        // 1. Check #group=... (clean groupId or legacy encoded payload)
+        const groupMatch = hash.match(/#group=([^&]+)/);
+        if (groupMatch && groupMatch[1] && openSharedGroupId(groupMatch[1])) {
+          return;
+        }
+
+        // 2. Backward compatibility: Check legacy #board=...
+        const boardMatch = hash.match(/#board=([^&]+)/);
+        if (boardMatch && boardMatch[1]) {
+          try {
+            const legacy = decodePayload(boardMatch[1]);
+            const migrated = normalizeGroup(legacy, generateId('grp'));
+            if (migrated) {
+              activeGroup = GroupStore.saveGroup(migrated, { updateHash: true });
+              sharedSessionGroupId = activeGroup.id;
+              sharedBadgeEl.classList.remove('hidden');
+              subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+              return;
+            }
+          } catch (err) {
+            console.warn('Could not decode legacy #board hash:', err);
+          }
+        }
+
+        // 3. Load active group from localStorage cache
+        const savedActiveId = GroupStore.getActiveGroupId();
+        if (savedActiveId) {
+          const found = GroupStore.getGroup(savedActiveId);
+          if (found) {
+            activeGroup = found;
+            subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+            return;
+          }
+        }
+
+        // 4. Load first group in index if any
+        const existing = GroupStore.listGroups();
+        if (existing.length > 0) {
+          activeGroup = GroupStore.getGroup(existing[0].id);
+          if (activeGroup) {
+            GroupStore.setActiveGroupId(activeGroup.id);
+            subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+            return;
+          }
+        }
+
+        // 5. Migrate legacy localStorage board if present (without demo wishes)
+        try {
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw);
+            if (legacyParsed && Array.isArray(legacyParsed.wishes) && legacyParsed.wishes.length > 0) {
+              const nonDemo = legacyParsed.wishes.filter((w) => !String(w.id || '').startsWith('demo-'));
+              if (nonDemo.length > 0) {
+                activeGroup = GroupStore.saveGroup({
+                  id: generateId('grp'),
+                  title: legacyParsed.title || 'Our 2027 Edit',
+                  theme: 'daydream-cream',
+                  wishes: nonDemo,
+                }, { updateHash: false });
+                subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+                return;
+              }
+            }
+          }
+        } catch {
+          // Ignore legacy read errors
+        }
+
+        // 6. Fresh clean empty group (no pre-loaded demo wishes!)
+        activeGroup = GroupStore.createGroup('Our 2027 Edit', 'daydream-cream');
+        pushGroupToFirebase(activeGroup);
+        subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+      }
+
+      // =========================================================================
+      // 7. Countdown Timer
+      // =========================================================================
       function updateCountdown() {
         const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
         const now = Date.now();
@@ -1168,7 +2123,72 @@
         cdSeconds.textContent = String(seconds).padStart(2, '0');
       }
 
-      // Rendering Filters
+      // =========================================================================
+      // 8. Rendering: Group Switcher, Filters, Stats, Cards
+      // =========================================================================
+      function renderGroupSwitcher() {
+        let groups = GroupStore.listGroups();
+
+        // If opened via a shared link, show only that shared group in the switcher
+        // unless the user switches/creates their own, keeping privacy strict.
+        if (sharedSessionGroupId && activeGroup && activeGroup.id === sharedSessionGroupId) {
+          const currentSummary = groups.find((g) => g.id === sharedSessionGroupId);
+          if (currentSummary) {
+            groups = [currentSummary];
+          }
+        }
+
+        groupSwitcherListEl.innerHTML = groups.map((g) => {
+          const isActive = activeGroup && g.id === activeGroup.id;
+          const themeObj = THEMES[g.theme] || THEMES['daydream-cream'];
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive ? 'true' : 'false'}"
+              data-switch-group="${escapeHtml(g.id)}"
+              class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center gap-2 transition-all active:scale-[0.98] shrink-0 ${
+                isActive
+                  ? 'bg-espresso text-cream shadow-sm'
+                  : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
+              }"
+            >
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40" style="background-color: ${themeObj.swatches[2]}"></span>
+              <span class="max-w-[140px] truncate">${escapeHtml(g.title)}</span>
+              <span class="text-[10px] opacity-75 tabular-nums">${g.wishCount}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderThemeOptions(containerEl, selectedThemeId, dataAttr) {
+        containerEl.innerHTML = Object.values(THEMES).map((theme) => {
+          const active = theme.id === selectedThemeId;
+          return `
+            <button
+              type="button"
+              ${dataAttr}="${theme.id}"
+              class="min-h-[44px] p-3 rounded-2xl border text-left transition-all active:scale-[0.98] flex items-center justify-between gap-2 ${
+                active
+                  ? 'bg-terracottaSoft/70 border-terracotta shadow-sm'
+                  : 'bg-cream border-borderWarm hover:border-borderDeep'
+              }"
+            >
+              <div class="min-w-0">
+                <span class="block text-xs font-semibold text-espresso truncate">${escapeHtml(theme.name)}</span>
+                <div class="mt-1.5 flex items-center gap-1">
+                  ${theme.swatches.map((hex) => `
+                    <span class="w-3.5 h-3.5 rounded-full border border-black/10" style="background-color: ${hex}"></span>
+                  `).join('')}
+                </div>
+              </div>
+              ${active ? `<i data-lucide="check" class="w-4 h-4 text-terracotta shrink-0"></i>` : ''}
+            </button>
+          `;
+        }).join('');
+        lucide.createIcons({ nodes: [containerEl] });
+      }
+
       function renderFilters() {
         moodFiltersEl.innerHTML = MOODS.map((mood) => {
           const active = activeMood === mood;
@@ -1205,19 +2225,18 @@
       }
 
       function getFilteredWishes() {
-        return state.wishes.filter((w) => {
+        return activeGroup.wishes.filter((w) => {
           const moodMatch = activeMood === 'All' || w.mood === activeMood;
-          // For sealed capsules, hide budget filtering mismatch unless they chose All?
-          // Keep budget filtering transparent so roulette & filters stay predictable.
           const budgetMatch = activeBudget === 'All' || w.budget === activeBudget;
           return moodMatch && budgetMatch;
         });
       }
 
       function renderStats() {
-        const total = state.wishes.length;
-        const completed = state.wishes.filter((w) => w.isCompleted).length;
-        const sealed = state.wishes.filter((w) => w.isMystery && !w.isRevealed).length;
+        const wishes = activeGroup.wishes;
+        const total = wishes.length;
+        const completed = wishes.filter((w) => w.isCompleted).length;
+        const sealed = wishes.filter((w) => w.isMystery && !w.isRevealed).length;
         const pct = total ? Math.round((completed / total) * 100) : 0;
 
         statTotalEl.textContent = total;
@@ -1225,6 +2244,39 @@
         statCapsulesEl.textContent = sealed;
         statPercentEl.textContent = pct + '%';
         progressBarEl.style.width = pct + '%';
+      }
+
+      function renderReactionBar(wish) {
+        const userMap = GroupStore.getUserReactions(activeGroup.id);
+        const userWishReactions = Array.isArray(userMap[wish.id]) ? userMap[wish.id] : [];
+        const counts = wish.reactions || createEmptyReactions();
+
+        return `
+          <div class="flex flex-wrap items-center gap-1.5 pt-1" aria-label="Emoji reactions">
+            ${REACTION_EMOJIS.map((emoji) => {
+              const count = counts[emoji] || 0;
+              const reacted = userWishReactions.includes(emoji);
+              return `
+                <button
+                  type="button"
+                  data-action="react"
+                  data-id="${escapeHtml(wish.id)}"
+                  data-emoji="${emoji}"
+                  aria-pressed="${reacted ? 'true' : 'false'}"
+                  aria-label="React with ${emoji}"
+                  class="min-h-[36px] sm:min-h-[34px] px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 border transition-all active:scale-[0.94] ${
+                    reacted
+                      ? 'bg-terracottaSoft border-terracotta/40 text-espresso font-semibold shadow-sm'
+                      : 'bg-cream/80 border-borderWarm text-espressoSoft hover:border-borderDeep hover:bg-cream'
+                  }"
+                >
+                  <span class="text-sm leading-none">${emoji}</span>
+                  ${count > 0 ? `<span class="tabular-nums text-[11px]">${count}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
       }
 
       function renderCard(wish, index) {
@@ -1242,9 +2294,8 @@
             <article
               data-wish-id="${escapeHtml(wish.id)}"
               style="${delayStyle}"
-              class="card-enter relative overflow-hidden rounded-2xl border border-borderWarm shadow-editorial hover:shadow-editorialHover transition-all duration-300 min-h-[224px] flex flex-col justify-between p-6 sm:p-7 ${isWinner ? 'roulette-winner' : ''}"
+              class="card-enter relative overflow-hidden rounded-3xl border border-borderWarm shadow-editorial hover:shadow-editorialHover transition-all duration-300 min-h-[248px] flex flex-col justify-between p-6 sm:p-7 ${isWinner ? 'roulette-winner' : ''}"
             >
-              <!-- Decorative blurred dummy text underneath frosted layer -->
               <div class="pointer-events-none select-none opacity-25 blur-[6px] space-y-3" aria-hidden="true">
                 <div class="h-4 w-28 bg-espresso/40 rounded-full"></div>
                 <div class="h-6 w-5/6 bg-espresso/60 rounded"></div>
@@ -1252,9 +2303,8 @@
                 <div class="h-12 w-full bg-terracotta/30 rounded-xl mt-4"></div>
               </div>
 
-              <!-- Frosted Seal Overlay -->
               <div class="capsule-frosted absolute inset-0 p-6 sm:p-7 flex flex-col justify-between">
-                <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 border border-borderWarm text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
                       <i data-lucide="lock" class="w-3 h-3"></i>
@@ -1266,19 +2316,31 @@
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    data-action="delete"
-                    data-id="${escapeHtml(wish.id)}"
-                    title="Delete capsule"
-                    aria-label="Delete capsule"
-                    class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 -mt-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-terracotta hover:bg-white/70 transition-all active:scale-[0.98] shrink-0"
-                  >
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
+                  <div class="flex items-center -mr-2 -mt-2 shrink-0">
+                    <button
+                      type="button"
+                      data-action="share-wish"
+                      data-id="${escapeHtml(wish.id)}"
+                      title="Share capsule invite"
+                      aria-label="Share capsule invite"
+                      class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-white/70 transition-all active:scale-[0.98]"
+                    >
+                      <i data-lucide="share-2" class="w-4 h-4"></i>
+                    </button>
+                    <button
+                      type="button"
+                      data-action="delete"
+                      data-id="${escapeHtml(wish.id)}"
+                      title="Delete capsule"
+                      aria-label="Delete capsule"
+                      class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full flex items-center justify-center text-espressoMuted hover:text-terracotta hover:bg-white/70 transition-all active:scale-[0.98]"
+                    >
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
                 </div>
 
-                <div class="my-4">
+                <div class="my-3">
                   <p class="font-serif italic text-xl sm:text-[22px] text-espresso leading-snug">
                     A sealed surprise awaits inside.
                   </p>
@@ -1306,12 +2368,11 @@
           `;
         }
 
-        // Standard / Unlocked Wish Card
         return `
           <article
             data-wish-id="${escapeHtml(wish.id)}"
             style="${delayStyle}"
-            class="card-enter ${revealAnimClass} relative bg-surface rounded-2xl border ${isWinner ? 'roulette-winner' : 'border-borderWarm hover:border-borderDeep'} shadow-editorial hover:shadow-editorialHover transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between gap-5"
+            class="card-enter ${revealAnimClass} relative bg-surface rounded-3xl border ${isWinner ? 'roulette-winner' : 'border-borderWarm hover:border-borderDeep'} shadow-editorial hover:shadow-editorialHover transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between gap-4"
           >
             ${isWinner ? `
               <div class="inline-flex items-center gap-1.5 self-start -mt-1 -mb-1 px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-semibold uppercase tracking-[0.14em]">
@@ -1322,7 +2383,6 @@
 
             <!-- Card Header -->
             <div class="flex items-start gap-1.5">
-              <!-- Complete Checkbox (44x44px Apple HIG tap target) -->
               <button
                 type="button"
                 data-action="toggle-complete"
@@ -1339,7 +2399,6 @@
                 </span>
               </button>
 
-              <!-- Title + Meta Pills -->
               <div class="min-w-0 flex-1">
                 <h3 class="font-serif text-[20px] sm:text-[22px] font-medium leading-[1.3] transition-colors ${
                   wish.isCompleted ? 'line-through text-espressoMuted decoration-sage/60' : 'text-espresso'
@@ -1368,23 +2427,34 @@
                 </div>
               </div>
 
-              <!-- Delete Button -->
-              <button
-                type="button"
-                data-action="delete"
-                data-id="${escapeHtml(wish.id)}"
-                title="Remove wish"
-                aria-label="Remove wish"
-                class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2.5 -mt-2 rounded-full flex items-center justify-center text-espressoMuted/70 hover:text-terracotta hover:bg-terracottaSoft/60 transition-all active:scale-[0.98] shrink-0"
-              >
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+              <div class="flex items-center -mr-2.5 -mt-2 shrink-0">
+                <button
+                  type="button"
+                  data-action="share-wish"
+                  data-id="${escapeHtml(wish.id)}"
+                  title="Share wish"
+                  aria-label="Share wish"
+                  class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full flex items-center justify-center text-espressoMuted/80 hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+                >
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                </button>
+                <button
+                  type="button"
+                  data-action="delete"
+                  data-id="${escapeHtml(wish.id)}"
+                  title="Remove wish"
+                  aria-label="Remove wish"
+                  class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full flex items-center justify-center text-espressoMuted/70 hover:text-terracotta hover:bg-terracottaSoft/60 transition-all active:scale-[0.98]"
+                >
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
 
             <!-- Future-Self Prediction Area -->
             ${hasPrediction ? (
               wish.isCompleted ? `
-                <div class="${memoryAnimClass} rounded-xl bg-cream border border-borderDeep/80 p-4 relative overflow-hidden">
+                <div class="${memoryAnimClass} rounded-2xl bg-cream border border-borderDeep/80 p-4 relative overflow-hidden">
                   <div class="absolute top-0 left-0 w-1 h-full bg-terracotta"></div>
                   <div class="flex items-center justify-between gap-2 mb-1.5 pl-1.5">
                     <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-semibold text-terracotta">
@@ -1398,8 +2468,8 @@
                   </p>
                 </div>
               ` : `
-                <div class="rounded-xl bg-cream/75 border border-dashed border-borderDeep px-4 py-3 flex items-center gap-3">
-                  <span class="w-7 h-7 rounded-full bg-white border border-borderWarm flex items-center justify-center text-sage shrink-0">
+                <div class="rounded-2xl bg-cream/75 border border-dashed border-borderDeep px-4 py-3 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-white border border-borderWarm flex items-center justify-center text-sageDark shrink-0">
                     <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                   </span>
                   <div class="min-w-0">
@@ -1410,10 +2480,13 @@
               `
             ) : ''}
 
+            <!-- Emoji Reaction Bar -->
+            ${renderReactionBar(wish)}
+
             <!-- Card Footer -->
             <div class="flex items-center justify-between pt-3 border-t border-borderWarm/80 text-xs text-espressoMuted">
               <span>Added by <strong class="font-medium text-espressoSoft">${escapeHtml(wish.addedBy)}</strong></span>
-              <span class="text-[11px] ${wish.isCompleted ? 'text-sage font-medium' : ''}">
+              <span class="text-[11px] ${wish.isCompleted ? 'text-sageDark font-medium' : ''}">
                 ${wish.isCompleted ? 'Completed' : 'Planned for 2027'}
               </span>
             </div>
@@ -1422,27 +2495,36 @@
       }
 
       function renderBoard() {
-        boardTitleEl.textContent = state.title;
-        document.title = `${state.title} — 2027 Wishlist`;
+        applyTheme(activeGroup.theme);
+        if (document.activeElement !== boardTitleEl) {
+          boardTitleEl.textContent = activeGroup.title;
+        }
+        document.title = `${activeGroup.title} — 2027 Wishlist`;
+        renderGroupSwitcher();
         renderStats();
         renderFilters();
 
+        const totalWishes = activeGroup.wishes.length;
         const filtered = getFilteredWishes();
-        if (filtered.length === 0) {
+
+        if (totalWishes === 0) {
           wishGridEl.innerHTML = '';
+          emptyBoardStateEl.classList.remove('hidden');
+          emptyStateEl.classList.add('hidden');
+        } else if (filtered.length === 0) {
+          wishGridEl.innerHTML = '';
+          emptyBoardStateEl.classList.add('hidden');
           emptyStateEl.classList.remove('hidden');
         } else {
+          emptyBoardStateEl.classList.add('hidden');
           emptyStateEl.classList.add('hidden');
-          // Keep uncompleted items first? No, preserve user order so roulette scanning feels natural,
-          // and cards stay stable when checked off.
           wishGridEl.innerHTML = filtered.map((w, idx) => renderCard(w, idx)).join('');
         }
 
         lucide.createIcons();
 
-        // Update roulette banner visibility
         if (rouletteWinnerId) {
-          const winner = state.wishes.find((w) => w.id === rouletteWinnerId);
+          const winner = activeGroup.wishes.find((w) => w.id === rouletteWinnerId);
           if (winner && filtered.some((f) => f.id === winner.id)) {
             rouletteBannerEl.classList.remove('hidden');
             rouletteWinnerTextEl.textContent = (winner.isMystery && !winner.isRevealed)
@@ -1455,21 +2537,28 @@
           rouletteBannerEl.classList.add('hidden');
         }
 
-        // Clear one-shot animation markers after render
         recentlyRevealedId = null;
         recentlyUnlockedMemoryId = null;
       }
 
-      // Actions
+      // =========================================================================
+      // 9. Wish Actions & Reactions
+      // =========================================================================
+      function persistActiveGroup({ updateHash = true } = {}) {
+        activeGroup = GroupStore.saveGroup(activeGroup, { updateHash });
+      }
+
       function unlockCapsule(id) {
-        const wish = state.wishes.find((w) => w.id === id);
+        const wish = activeGroup.wishes.find((w) => w.id === id);
         if (!wish || !wish.isMystery || wish.isRevealed) return;
         wish.isRevealed = true;
         recentlyRevealedId = id;
-        saveState();
+        persistActiveGroup();
+        updateGroupFieldsInFirebase(activeGroup.id, {
+          [`wishes/${id}/isRevealed`]: true,
+        });
         renderBoard();
 
-        // Celebrate with confetti positioned near the card if possible
         const cardEl = wishGridEl.querySelector(`[data-wish-id="${CSS.escape(id)}"]`);
         if (cardEl) {
           const rect = cardEl.getBoundingClientRect();
@@ -1488,7 +2577,7 @@
       }
 
       function toggleComplete(id) {
-        const wish = state.wishes.find((w) => w.id === id);
+        const wish = activeGroup.wishes.find((w) => w.id === id);
         if (!wish) return;
         wish.isCompleted = !wish.isCompleted;
         wish.completedAt = wish.isCompleted ? new Date().toISOString() : null;
@@ -1506,18 +2595,86 @@
           rouletteWinnerId = null;
         }
 
-        saveState();
+        persistActiveGroup();
+        updateGroupFieldsInFirebase(activeGroup.id, {
+          [`wishes/${id}/isCompleted`]: wish.isCompleted,
+          [`wishes/${id}/completedAt`]: wish.completedAt,
+        });
         renderBoard();
       }
 
+      function toggleReaction(wishId, emoji) {
+        const wish = activeGroup.wishes.find((w) => w.id === wishId);
+        if (!wish || !REACTION_EMOJIS.includes(emoji)) return;
+
+        wish.reactions = normalizeReactions(wish.reactions);
+        const userMap = GroupStore.getUserReactions(activeGroup.id);
+        const list = Array.isArray(userMap[wishId]) ? userMap[wishId] : [];
+        const idx = list.indexOf(emoji);
+        let delta = 0;
+
+        if (idx === -1) {
+          list.push(emoji);
+          wish.reactions[emoji] = (wish.reactions[emoji] || 0) + 1;
+          delta = 1;
+        } else {
+          list.splice(idx, 1);
+          wish.reactions[emoji] = Math.max(0, (wish.reactions[emoji] || 0) - 1);
+          delta = -1;
+        }
+
+        userMap[wishId] = list;
+        GroupStore.setUserReactions(activeGroup.id, userMap);
+        persistActiveGroup();
+
+        if (db && window.firebase?.database?.ServerValue?.increment) {
+          updateGroupFieldsInFirebase(activeGroup.id, {
+            [`wishes/${wishId}/reactions/${emoji}`]: window.firebase.database.ServerValue.increment(delta),
+          });
+        } else {
+          updateGroupFieldsInFirebase(activeGroup.id, {
+            [`wishes/${wishId}/reactions/${emoji}`]: wish.reactions[emoji],
+          });
+        }
+
+        renderBoard();
+      }
+
+      function shareIndividualWish(wishId) {
+        const wish = activeGroup.wishes.find((w) => w.id === wishId);
+        if (!wish) return;
+
+        const groupUrl = GroupStore.buildShareUrl(activeGroup);
+        const isLocked = wish.isMystery && !wish.isRevealed;
+        const snippet = isLocked
+          ? `🎁 ${wish.addedBy} sealed a Mystery Capsule in "${activeGroup.title}"! Unlock it here: ${groupUrl}`
+          : `✨ 2027 Wish from "${activeGroup.title}": "${wish.title}" (${wish.mood} · ${wish.budget})\nJoin & react: ${groupUrl}`;
+
+        if (navigator.share) {
+          navigator.share({
+            title: activeGroup.title + ' — 2027 Wish',
+            text: snippet,
+            url: groupUrl,
+          }).catch(() => {});
+          return;
+        }
+
+        copyToClipboard(snippet)
+          .then(() => showToast('Wish invite snippet copied!', { icon: 'share-2' }))
+          .catch(() => showToast('Could not copy snippet', { icon: 'info' }));
+      }
+
       function deleteWish(id) {
-        const idx = state.wishes.findIndex((w) => w.id === id);
+        const idx = activeGroup.wishes.findIndex((w) => w.id === id);
         if (idx === -1) return;
-        const removed = state.wishes[idx];
+        const removed = activeGroup.wishes[idx];
         lastDeleted = { wish: removed, index: idx };
-        state.wishes.splice(idx, 1);
+        activeGroup.wishes.splice(idx, 1);
         if (rouletteWinnerId === id) rouletteWinnerId = null;
-        saveState();
+        persistActiveGroup();
+        updateGroupFieldsInFirebase(activeGroup.id, {
+          [`wishes/${id}`]: null,
+        });
         renderBoard();
 
         showToast('Wish removed', {
@@ -1526,14 +2683,21 @@
           duration: 4500,
           onAction: () => {
             if (!lastDeleted) return;
-            state.wishes.splice(lastDeleted.index, 0, lastDeleted.wish);
+            const restored = lastDeleted.wish;
+            activeGroup.wishes.splice(lastDeleted.index, 0, restored);
             lastDeleted = null;
-            saveState();
+            persistActiveGroup();
+            updateGroupFieldsInFirebase(activeGroup.id, {
+              [`wishes/${restored.id}`]: restored,
+            });
             renderBoard();
           },
         });
       }
 
+      // =========================================================================
+      // 10. Vibe Roulette
+      // =========================================================================
       function spinVibeRoulette() {
         if (isSpinning) return;
         const filtered = getFilteredWishes();
@@ -1561,7 +2725,6 @@
           }))
           .filter((item) => item.el);
 
-        // Clear any previous highlights
         wishGridEl.querySelectorAll('.roulette-winner, .roulette-scanning').forEach((el) => {
           el.classList.remove('roulette-winner', 'roulette-scanning');
         });
@@ -1625,7 +2788,16 @@
         );
       }
 
-      // Modal controls
+      // =========================================================================
+      // 11. Modals (Add Wish, New Group, Group Settings, Share + QR)
+      // =========================================================================
+      function closeAllModals() {
+        [addWishModal, newGroupModal, groupSettingsModal, shareGroupModal].forEach((m) => {
+          m.classList.remove('open');
+        });
+        document.body.style.overflow = '';
+      }
+
       function setModalBudget(budget) {
         selectedModalBudget = budget;
         budgetOpts.forEach((btn) => {
@@ -1638,21 +2810,326 @@
         });
       }
 
-      function openModal() {
+      function openAddWishModal(prefill = null) {
         const lastAuthor = localStorage.getItem(AUTHOR_KEY) || '';
         wishAddedByInput.value = lastAuthor;
-        setModalBudget('Free');
+
+        if (prefill) {
+          wishTitleInput.value = prefill.title || '';
+          if (prefill.category) wishCategoryInput.value = prefill.category;
+          if (prefill.mood) wishMoodInput.value = prefill.mood;
+          setModalBudget(prefill.budget || 'Free');
+          wishMysteryToggle.checked = Boolean(prefill.isMystery);
+        } else {
+          setModalBudget('Free');
+        }
+
         addWishModal.classList.add('open');
         document.body.style.overflow = 'hidden';
         setTimeout(() => wishTitleInput.focus(), 120);
       }
 
-      function closeModal() {
-        addWishModal.classList.remove('open');
-        document.body.style.overflow = '';
+      function openNewGroupModal() {
+        newGroupSelectedTheme = 'daydream-cream';
+        newGroupNameInput.value = '';
+        renderThemeOptions(newGroupThemeGrid, newGroupSelectedTheme, 'data-new-theme');
+        newGroupModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => newGroupNameInput.focus(), 120);
       }
 
-      // Event Listeners
+      function openGroupSettingsModal() {
+        settingsGroupNameInput.value = activeGroup.title;
+        settingsGroupIdLabel.textContent = activeGroup.id;
+        renderThemeOptions(settingsThemeGrid, activeGroup.theme, 'data-settings-theme');
+
+        const canDelete = GroupStore.listGroups().length > 1;
+        deleteGroupBtn.classList.toggle('hidden', !canDelete);
+
+        groupSettingsModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderQRInto(containerEl, url, size) {
+        containerEl.innerHTML = '';
+        const theme = THEMES[activeGroup.theme] || THEMES['daydream-cream'];
+        const darkColor = theme.swatches[1] || '#2C2621';
+
+        if (typeof window.QRCode === 'function') {
+          try {
+            new window.QRCode(containerEl, {
+              text: url,
+              width: size,
+              height: size,
+              colorDark: darkColor,
+              colorLight: '#FFFFFF',
+              correctLevel: window.QRCode.CorrectLevel.M,
+            });
+            return;
+          } catch {
+            // Fallback below
+          }
+        }
+
+        const img = document.createElement('img');
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&data=' + encodeURIComponent(url);
+        img.alt = 'QR Code for ' + activeGroup.title;
+        img.width = size;
+        img.height = size;
+        img.className = 'rounded-lg';
+        containerEl.appendChild(img);
+      }
+
+      function openShareGroupModal() {
+        persistActiveGroup({ updateHash: true });
+        const shareUrl = GroupStore.buildShareUrl(activeGroup);
+        const theme = THEMES[activeGroup.theme] || THEMES['daydream-cream'];
+
+        shareGroupNameInlineEl.textContent = activeGroup.title;
+        inviteCardGroupNameEl.textContent = activeGroup.title;
+        inviteCardThemeBadgeEl.textContent = theme.name + ' Palette';
+
+        screenshotModeToggle.checked = false;
+        standardShareView.classList.remove('hidden');
+        screenshotShareView.classList.add('hidden');
+
+        renderQRInto(qrCodeStandardEl, shareUrl, 180);
+        renderQRInto(qrCodeInviteCardEl, shareUrl, 164);
+
+        nativeShareGroupBtn.classList.toggle('hidden', !navigator.share);
+
+        shareGroupModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lucide.createIcons({ nodes: [shareGroupModal] });
+      }
+
+      function downloadInviteCardPng() {
+        const theme = THEMES[activeGroup.theme] || THEMES['daydream-cream'];
+        const [bgHex, inkHex, primaryHex, secondaryHex] = theme.swatches;
+
+        const canvas = document.createElement('canvas');
+        const W = 720;
+        const H = 960;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = bgHex;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft outer card border
+        ctx.strokeStyle = primaryHex + '44';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(36, 36, W - 72, H - 72, 48);
+        ctx.stroke();
+
+        // Badge pill
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - 150, 96, 300, 44, 22);
+        ctx.fill();
+        ctx.fillStyle = primaryHex;
+        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✦  2027 WISHLIST · INVITE', W / 2, 125);
+
+        // Group Title
+        ctx.fillStyle = inkHex;
+        ctx.font = '600 46px "Playfair Display", Georgia, serif';
+        ctx.fillText(activeGroup.title.slice(0, 26), W / 2, 210);
+
+        // Theme subtitle
+        ctx.fillStyle = inkHex + '99';
+        ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(theme.name + ' Palette', W / 2, 250);
+
+        // White QR frame
+        const qrBoxSize = 360;
+        const qrBoxX = (W - qrBoxSize) / 2;
+        const qrBoxY = 300;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 36);
+        ctx.fill();
+
+        // Draw QR canvas/img inside box
+        const qrSource = qrCodeInviteCardEl.querySelector('canvas') || qrCodeInviteCardEl.querySelector('img');
+        if (qrSource) {
+          try {
+            ctx.drawImage(qrSource, qrBoxX + 30, qrBoxY + 30, qrBoxSize - 60, qrBoxSize - 60);
+          } catch {
+            // Ignore cross-origin draw if fallback img
+          }
+        }
+
+        // Caption
+        ctx.fillStyle = inkHex;
+        ctx.font = 'italic 30px "Playfair Display", Georgia, serif';
+        ctx.fillText('Scan to join our 2027 wishes', W / 2, 745);
+
+        // Palette dots
+        const dots = [bgHex, inkHex, primaryHex, secondaryHex];
+        dots.forEach((hex, idx) => {
+          const dx = W / 2 - 45 + idx * 30;
+          ctx.fillStyle = hex;
+          ctx.beginPath();
+          ctx.arc(dx, 805, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = inkHex + '33';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        });
+
+        const slug = activeGroup.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'group';
+        const link = document.createElement('a');
+        link.download = `${slug}-2027-invite.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Invite card downloaded!', { icon: 'download' });
+      }
+
+      // =========================================================================
+      // 12. Event Listeners
+      // =========================================================================
+      groupSwitcherListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-switch-group]');
+        if (!btn) return;
+        const targetId = btn.dataset.switchGroup;
+        if (targetId === activeGroup.id) return;
+        const nextGroup = GroupStore.getGroup(targetId);
+        if (!nextGroup) return;
+        activeGroup = nextGroup;
+        sharedSessionGroupId = null;
+        sharedBadgeEl.classList.add('hidden');
+        rouletteWinnerId = null;
+        activeMood = 'All';
+        activeBudget = 'All';
+        GroupStore.saveGroup(activeGroup, { updateHash: true });
+        subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+        renderBoard();
+        showToast(`Switched to "${activeGroup.title}"`, { icon: 'sparkles' });
+      });
+
+      newGroupBtn.addEventListener('click', openNewGroupModal);
+      groupSettingsBtn.addEventListener('click', openGroupSettingsModal);
+
+      closeNewGroupBtn.addEventListener('click', closeAllModals);
+      cancelNewGroupBtn.addEventListener('click', closeAllModals);
+      newGroupModal.addEventListener('click', (e) => {
+        if (e.target === newGroupModal) closeAllModals();
+      });
+
+      newGroupThemeGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-new-theme]');
+        if (!btn) return;
+        newGroupSelectedTheme = btn.dataset.newTheme;
+        renderThemeOptions(newGroupThemeGrid, newGroupSelectedTheme, 'data-new-theme');
+      });
+
+      newGroupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = newGroupNameInput.value.trim();
+        if (!name) return;
+        activeGroup = GroupStore.createGroup(name, newGroupSelectedTheme);
+        pushGroupToFirebase(activeGroup);
+        subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+        sharedSessionGroupId = null;
+        sharedBadgeEl.classList.add('hidden');
+        rouletteWinnerId = null;
+        activeMood = 'All';
+        activeBudget = 'All';
+        closeAllModals();
+        renderBoard();
+        showToast(`Created "${activeGroup.title}"`, { icon: 'sparkles' });
+      });
+
+      closeSettingsBtn.addEventListener('click', closeAllModals);
+      groupSettingsModal.addEventListener('click', (e) => {
+        if (e.target === groupSettingsModal) closeAllModals();
+      });
+
+      saveSettingsNameBtn.addEventListener('click', () => {
+        const name = settingsGroupNameInput.value.trim().slice(0, 60);
+        if (!name) return;
+        activeGroup.title = name;
+        persistActiveGroup();
+        updateGroupFieldsInFirebase(activeGroup.id, { title: activeGroup.title });
+        renderBoard();
+        showToast('Group renamed', { icon: 'pencil' });
+      });
+
+      settingsThemeGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-settings-theme]');
+        if (!btn) return;
+        activeGroup.theme = btn.dataset.settingsTheme;
+        persistActiveGroup();
+        updateGroupFieldsInFirebase(activeGroup.id, { theme: activeGroup.theme });
+        renderThemeOptions(settingsThemeGrid, activeGroup.theme, 'data-settings-theme');
+        renderBoard();
+        showToast(`Theme set to ${THEMES[activeGroup.theme].name}`, { icon: 'palette' });
+      });
+
+      deleteGroupBtn.addEventListener('click', () => {
+        const groups = GroupStore.listGroups();
+        if (groups.length <= 1) return;
+        if (!confirm(`Delete "${activeGroup.title}" and all its wishes? This cannot be undone.`)) return;
+        const deletedId = activeGroup.id;
+        const deletedName = activeGroup.title;
+        const remainingIds = GroupStore.deleteGroup(deletedId);
+        if (db) {
+          try {
+            db.ref('groups/' + deletedId).remove().catch(() => {});
+          } catch {
+            // Ignore remote delete errors
+          }
+        }
+        activeGroup = GroupStore.getGroup(remainingIds[0]) || GroupStore.createGroup('Our 2027 Edit', 'daydream-cream');
+        GroupStore.saveGroup(activeGroup, { updateHash: true });
+        subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+        sharedSessionGroupId = null;
+        rouletteWinnerId = null;
+        closeAllModals();
+        renderBoard();
+        showToast(`Deleted "${deletedName}"`, { icon: 'trash-2' });
+      });
+
+      // Share Modal Listeners
+      shareBoardBtn.addEventListener('click', openShareGroupModal);
+      if (mobileShareBtn) mobileShareBtn.addEventListener('click', openShareGroupModal);
+      closeShareModalBtn.addEventListener('click', closeAllModals);
+      shareGroupModal.addEventListener('click', (e) => {
+        if (e.target === shareGroupModal) closeAllModals();
+      });
+
+      screenshotModeToggle.addEventListener('change', () => {
+        const isCard = screenshotModeToggle.checked;
+        standardShareView.classList.toggle('hidden', isCard);
+        screenshotShareView.classList.toggle('hidden', !isCard);
+      });
+
+      downloadInviteCardBtn.addEventListener('click', downloadInviteCardPng);
+
+      copyInviteLinkBtn.addEventListener('click', () => {
+        const url = GroupStore.buildShareUrl(activeGroup);
+        copyToClipboard(url)
+          .then(() => showToast('Private group link copied!', { icon: 'link' }))
+          .catch(() => showToast('Copy the URL from your address bar', { icon: 'info' }));
+      });
+
+      nativeShareGroupBtn.addEventListener('click', () => {
+        const url = GroupStore.buildShareUrl(activeGroup);
+        if (navigator.share) {
+          navigator.share({
+            title: activeGroup.title + ' — 2027 Wishlist',
+            text: `Join "${activeGroup.title}" and add your 2027 wishes!`,
+            url,
+          }).catch(() => {});
+        }
+      });
+
+      // Board Title inline edit
       boardTitleEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -1661,16 +3138,18 @@
       });
 
       boardTitleEl.addEventListener('blur', () => {
-        const cleaned = boardTitleEl.textContent.trim().slice(0, 80);
+        const cleaned = boardTitleEl.textContent.trim().slice(0, 60);
         if (!cleaned) {
-          boardTitleEl.textContent = state.title;
+          boardTitleEl.textContent = activeGroup.title;
           return;
         }
-        if (cleaned !== state.title) {
-          state.title = cleaned;
-          saveState();
-          document.title = `${state.title} — 2027 Wishlist`;
-          showToast('Board title updated', { icon: 'pencil' });
+        if (cleaned !== activeGroup.title) {
+          activeGroup.title = cleaned;
+          persistActiveGroup();
+          updateGroupFieldsInFirebase(activeGroup.id, { title: activeGroup.title });
+          renderGroupSwitcher();
+          document.title = `${activeGroup.title} — 2027 Wishlist`;
+          showToast('Group title updated', { icon: 'pencil' });
         }
       });
 
@@ -1683,35 +3162,33 @@
         sel.addRange(range);
       });
 
-      function handleShareBoard() {
-        const url = buildShareUrl();
-        saveState();
-        copyToClipboard(url)
-          .then(() => {
-            showToast('Shareable board link copied!', { icon: 'link' });
-          })
-          .catch(() => {
-            showToast('Link updated in address bar — copy it to share', { icon: 'info' });
-          });
-      }
-
-      shareBoardBtn.addEventListener('click', handleShareBoard);
-      if (mobileShareBtn) mobileShareBtn.addEventListener('click', handleShareBoard);
-
-      openAddModalBtn.addEventListener('click', openModal);
-      if (mobileAddModalBtn) mobileAddModalBtn.addEventListener('click', openModal);
-      emptyAddBtn.addEventListener('click', openModal);
-      closeModalBtn.addEventListener('click', closeModal);
-      cancelModalBtn.addEventListener('click', closeModal);
+      // Add Wish Modal Listeners
+      openAddModalBtn.addEventListener('click', () => openAddWishModal());
+      if (mobileAddModalBtn) mobileAddModalBtn.addEventListener('click', () => openAddWishModal());
+      emptyAddBtn.addEventListener('click', () => openAddWishModal());
+      emptyBoardAddBtn.addEventListener('click', () => openAddWishModal());
+      closeModalBtn.addEventListener('click', closeAllModals);
+      cancelModalBtn.addEventListener('click', closeAllModals);
 
       addWishModal.addEventListener('click', (e) => {
-        if (e.target === addWishModal) closeModal();
+        if (e.target === addWishModal) closeAllModals();
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && addWishModal.classList.contains('open')) {
-          closeModal();
-        }
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // Empty State Inspiration Tips
+      document.querySelectorAll('.empty-tip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openAddWishModal({
+            title: btn.dataset.tipTitle || '',
+            category: btn.dataset.tipCategory || 'Adventure',
+            mood: btn.dataset.tipMood || 'Chill',
+            budget: btn.dataset.tipBudget || 'Free',
+            isMystery: btn.dataset.tipMystery === 'true',
+          });
+        });
       });
 
       budgetOpts.forEach((btn) => {
@@ -1728,7 +3205,7 @@
 
         const isMystery = wishMysteryToggle.checked;
         const newWish = {
-          id: generateId(),
+          id: generateId('w'),
           title,
           category: wishCategoryInput.value,
           mood: wishMoodInput.value,
@@ -1740,26 +3217,29 @@
           isCompleted: false,
           completedAt: null,
           createdAt: new Date().toISOString(),
+          reactions: createEmptyReactions(),
         };
 
-        state.wishes.unshift(newWish);
-        saveState();
+        activeGroup.wishes.unshift(newWish);
+        persistActiveGroup();
+        updateGroupFieldsInFirebase(activeGroup.id, {
+          [`wishes/${newWish.id}`]: newWish,
+        });
 
-        // Reset filters if the new wish would be hidden
         if (activeMood !== 'All' && activeMood !== newWish.mood) activeMood = 'All';
         if (activeBudget !== 'All' && activeBudget !== newWish.budget) activeBudget = 'All';
 
         addWishForm.reset();
         setModalBudget('Free');
-        closeModal();
+        closeAllModals();
         renderBoard();
 
-        showToast(isMystery ? 'Mystery Capsule sealed & added!' : 'Wish added to your 2027 board', {
+        showToast(isMystery ? 'Mystery Capsule sealed & added!' : 'Wish added to ' + activeGroup.title, {
           icon: isMystery ? 'lock' : 'sparkles',
         });
       });
 
-      // Delegated filter clicks
+      // Filters & Roulette
       moodFiltersEl.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-filter-mood]');
         if (!btn) return;
@@ -1793,51 +3273,69 @@
         renderBoard();
       });
 
-      resetDemoBtn.addEventListener('click', () => {
-        if (confirm('Restore the 4 sample demo wishes? This will replace your current board.')) {
-          state = {
-            title: 'Our 2027 Edit',
-            wishes: JSON.parse(JSON.stringify(DEFAULT_WISHES)),
-          };
+      clearGroupWishesBtn.addEventListener('click', () => {
+        if (activeGroup.wishes.length === 0) {
+          showToast('This group is already clean and empty', { icon: 'info' });
+          return;
+        }
+        if (confirm(`Clear all wishes in "${activeGroup.title}"?`)) {
+          activeGroup.wishes = [];
           rouletteWinnerId = null;
           activeMood = 'All';
           activeBudget = 'All';
-          sharedBadgeEl.classList.add('hidden');
-          saveState();
+          persistActiveGroup();
+          updateGroupFieldsInFirebase(activeGroup.id, { wishes: null });
           renderBoard();
-          showToast('Demo board restored', { icon: 'rotate-ccw' });
+          showToast('Group wishes cleared', { icon: 'rotate-ccw' });
         }
       });
 
-      // Delegated card actions
+      // Delegated Card Actions
       wishGridEl.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-action]');
         if (!btn) return;
-        const { action, id } = btn.dataset;
+        const { action, id, emoji } = btn.dataset;
         if (action === 'unlock') unlockCapsule(id);
         if (action === 'toggle-complete') toggleComplete(id);
         if (action === 'delete') deleteWish(id);
+        if (action === 'react') toggleReaction(id, emoji);
+        if (action === 'share-wish') shareIndividualWish(id);
       });
 
-      // Sync if someone pastes a different #board= link in the same tab
+      // Sync if someone pastes a different #group= or #board= link in the same tab
       window.addEventListener('hashchange', () => {
-        const match = (window.location.hash || '').match(/#board=([^&]+)/);
-        if (!match) return;
-        try {
-          const decoded = normalizeState(decodeStateFromHash(match[1]));
-          if (decoded) {
-            state = decoded;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            sharedBadgeEl.classList.remove('hidden');
+        const hash = window.location.hash || '';
+        const groupMatch = hash.match(/#group=([^&]+)/);
+        if (groupMatch && groupMatch[1]) {
+          if (openSharedGroupId(groupMatch[1])) {
+            rouletteWinnerId = null;
             renderBoard();
           }
-        } catch {
-          // Ignore malformed hash edits
+          return;
+        }
+
+        const boardMatch = hash.match(/#board=([^&]+)/);
+        if (boardMatch && boardMatch[1]) {
+          try {
+            const legacy = decodePayload(boardMatch[1]);
+            const migrated = normalizeGroup(legacy, generateId('grp'));
+            if (migrated) {
+              activeGroup = GroupStore.saveGroup(migrated, { updateHash: true });
+              sharedSessionGroupId = activeGroup.id;
+              sharedBadgeEl.classList.remove('hidden');
+              rouletteWinnerId = null;
+              subscribeToGroup(activeGroup.id, { seedIfMissing: true });
+              renderBoard();
+            }
+          } catch {
+            // Ignore malformed hash edits
+          }
         }
       });
 
       // Boot
-      loadState();
+      initConnectionMonitor();
+      loadInitialState();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       renderBoard();
