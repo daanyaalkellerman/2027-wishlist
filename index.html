@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Our 2027 Edit — Collaborative Bucket List & Wishlist</title>
 
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
@@ -57,21 +57,51 @@
   <style>
     :root {
       color-scheme: light;
+      --bg-cream: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --border-warm: #EAE5DC;
+      --border-deep: #DDD5C7;
+      --ink-espresso: #2C2621;
+      --ink-soft: #5C5249;
+      --ink-muted: #8B8075;
+      --accent-terracotta: #C86D51;
+      --accent-terracotta-dark: #B35D43;
+      --accent-terracotta-soft: #F6EAE5;
+      --accent-sage: #6E8275;
+      --accent-sage-dark: #5B6E62;
+      --accent-sage-soft: #ECF1EE;
+      --radius-card: 1.25rem;
     }
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
-      background-color: #FAF8F5;
-      color: #2C2621;
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-image:
         radial-gradient(ellipse 80% 45% at 50% -10%, rgba(200, 109, 81, 0.06), transparent 65%),
         radial-gradient(ellipse 60% 35% at 95% 10%, rgba(110, 130, 117, 0.055), transparent 60%);
-      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fluid editorial typography */
+    .fluid-board-title {
+      font-size: clamp(1.85rem, 5.5vw, 3.125rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .fluid-countdown-num {
+      font-size: clamp(1.35rem, 4.5vw, 1.875rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Custom subtle scrollbar */
@@ -184,7 +214,7 @@
       animation: winnerPulse 2.2s ease-in-out infinite;
     }
 
-    /* Modal transitions */
+    /* Modal & Bottom-Sheet transitions */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -196,12 +226,20 @@
     }
     .modal-panel {
       opacity: 0;
-      transform: translateY(14px) scale(0.98);
-      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(100%);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .modal-backdrop.open .modal-panel {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
+    }
+    @media (min-width: 768px) {
+      .modal-panel {
+        transform: translateY(14px) scale(0.98);
+      }
+      .modal-backdrop.open .modal-panel {
+        transform: translateY(0) scale(1);
+      }
     }
 
     /* Toast animation */
@@ -224,12 +262,18 @@
     }
 
     /* Subtle filter scrollbar hiding on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Sticky mobile floating action bar safe-area */
+    .mobile-fab-bar {
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
     }
 
     /* Switch toggle */
@@ -250,26 +294,28 @@
 <body class="selection:bg-terracottaSoft selection:text-espresso">
 
   <!-- Main Container -->
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-12 pb-28 md:pb-16">
 
     <!-- Top Editorial Bar -->
-    <header class="mb-10 sm:mb-12">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-borderWarm">
+    <header class="mb-8 sm:mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 sm:pb-6 border-b border-borderWarm">
         <!-- Brand / Eyebrow -->
-        <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-espressoMuted font-medium">
-          <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
-          <span>2027 Edition · Shared Board</span>
-          <span id="sharedBadge" class="hidden ml-1 px-2 py-0.5 rounded-full bg-sageSoft text-sageDark tracking-normal normal-case text-[11px] font-medium">
+        <div class="flex items-center justify-between sm:justify-start gap-2.5 text-xs uppercase tracking-[0.2em] text-espressoMuted font-medium">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+            <span>2027 Edition · Shared Board</span>
+          </div>
+          <span id="sharedBadge" class="hidden ml-1 px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark tracking-normal normal-case text-[11px] font-medium">
             Synced via link
           </span>
         </div>
 
-        <!-- Primary Actions -->
-        <div class="flex items-center gap-2.5">
+        <!-- Primary Actions (Desktop; mobile uses sticky bottom Floating Action Bar) -->
+        <div class="hidden md:flex items-center gap-2.5">
           <button
             id="shareBoardBtn"
             type="button"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-surface border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
           >
             <i data-lucide="share-2" class="w-4 h-4 text-espressoSoft"></i>
             <span>Share Board</span>
@@ -278,7 +324,7 @@
           <button
             id="openAddModalBtn"
             type="button"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Add Wish</span>
@@ -287,44 +333,44 @@
       </div>
 
       <!-- Editable Title + Countdown Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-8 sm:pt-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end pt-6 sm:pt-10">
         <!-- Title Block -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 group max-w-full">
+        <div class="lg:col-span-7 min-w-0">
+          <div class="inline-flex items-center gap-1.5 group max-w-full">
             <h1
               id="boardTitle"
               contenteditable="true"
               spellcheck="false"
               title="Click to rename your board"
               aria-label="Editable board title"
-              class="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-espresso leading-[1.12] px-1 -ml-1"
+              class="fluid-board-title font-serif font-medium text-espresso px-1 -ml-1 break-words max-w-full"
             >Our 2027 Edit</h1>
             <button
               id="editTitleHint"
               type="button"
               aria-label="Rename board"
-              class="opacity-40 group-hover:opacity-100 transition-opacity p-1.5 rounded-full hover:bg-surface text-espressoMuted hover:text-terracotta shrink-0"
+              class="opacity-50 group-hover:opacity-100 transition-all min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-surface text-espressoMuted hover:text-terracotta shrink-0 active:scale-[0.98]"
             >
               <i data-lucide="pencil" class="w-4 h-4"></i>
             </button>
           </div>
-          <p class="mt-3 text-espressoSoft text-base sm:text-[17px] leading-relaxed max-w-xl">
+          <p class="mt-2.5 sm:mt-3 text-espressoSoft text-[15px] sm:text-[17px] leading-relaxed max-w-xl">
             A calm, shared collection of adventures, rituals, and sealed future-self memories for the year ahead.
           </p>
 
           <!-- Subtle Progress Meta -->
-          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-espressoMuted">
+          <div class="mt-5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-espressoMuted">
             <span class="inline-flex items-center gap-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta"></i>
-              <strong id="statTotal" class="text-espresso font-semibold">0</strong> wishes
+              <strong id="statTotal" class="text-espresso font-semibold tabular-nums">0</strong> wishes
             </span>
             <span class="inline-flex items-center gap-1.5">
               <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-sage"></i>
-              <strong id="statCompleted" class="text-espresso font-semibold">0</strong> completed
+              <strong id="statCompleted" class="text-espresso font-semibold tabular-nums">0</strong> completed
             </span>
             <span class="inline-flex items-center gap-1.5">
               <i data-lucide="lock" class="w-3.5 h-3.5 text-espressoSoft"></i>
-              <strong id="statCapsules" class="text-espresso font-semibold">0</strong> sealed
+              <strong id="statCapsules" class="text-espresso font-semibold tabular-nums">0</strong> sealed
             </span>
             <div class="flex items-center gap-2 ml-auto sm:ml-2">
               <div class="w-24 h-1.5 bg-borderWarm rounded-full overflow-hidden">
@@ -337,8 +383,8 @@
 
         <!-- Countdown Card -->
         <div class="lg:col-span-5">
-          <div class="bg-surface border border-borderWarm rounded-2xl p-5 sm:p-6 shadow-editorial">
-            <div class="flex items-center justify-between mb-3.5">
+          <div class="bg-surface border border-borderWarm rounded-2xl p-4 sm:p-6 shadow-editorial">
+            <div class="flex items-center justify-between mb-3">
               <span id="countdownLabel" class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">
                 Countdown to 2027
               </span>
@@ -349,19 +395,19 @@
             </div>
             <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
               <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
-                <div id="cdDays" class="font-serif text-2xl sm:text-3xl font-medium text-espresso tabular-nums leading-none">00</div>
+                <div id="cdDays" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Days</div>
               </div>
               <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
-                <div id="cdHours" class="font-serif text-2xl sm:text-3xl font-medium text-espresso tabular-nums leading-none">00</div>
+                <div id="cdHours" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Hrs</div>
               </div>
               <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
-                <div id="cdMinutes" class="font-serif text-2xl sm:text-3xl font-medium text-espresso tabular-nums leading-none">00</div>
+                <div id="cdMinutes" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Min</div>
               </div>
               <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
-                <div id="cdSeconds" class="font-serif text-2xl sm:text-3xl font-medium text-terracotta tabular-nums leading-none">00</div>
+                <div id="cdSeconds" class="fluid-countdown-num font-serif font-medium text-terracotta tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Sec</div>
               </div>
             </div>
@@ -375,38 +421,38 @@
     </header>
 
     <!-- Vibe Roulette & Filter Bar -->
-    <section class="bg-surface border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-editorial mb-8">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <section class="bg-surface/95 backdrop-blur-md border border-borderWarm rounded-2xl p-3.5 sm:p-5 shadow-editorial mb-7 sm:mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 lg:gap-4">
         <!-- Filters -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0">
+        <div class="flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3.5 min-w-0">
           <!-- Mood Filter -->
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
-            <span class="text-[11px] uppercase tracking-[0.14em] text-espressoMuted font-semibold shrink-0 mr-1">Mood</span>
+          <div class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory no-scrollbar py-0.5">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-espressoMuted font-semibold shrink-0 mr-0.5">Mood</span>
             <div id="moodFilters" class="flex items-center gap-1.5 shrink-0"></div>
           </div>
 
-          <span class="hidden sm:inline-block w-px h-5 bg-borderWarm shrink-0"></span>
+          <span class="hidden md:inline-block w-px h-5 bg-borderWarm shrink-0"></span>
 
           <!-- Budget Filter -->
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
-            <span class="text-[11px] uppercase tracking-[0.14em] text-espressoMuted font-semibold shrink-0 mr-1">Budget</span>
+          <div class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory no-scrollbar py-0.5">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-espressoMuted font-semibold shrink-0 mr-0.5">Budget</span>
             <div id="budgetFilters" class="flex items-center gap-1.5 shrink-0"></div>
           </div>
         </div>
 
-        <!-- Spin Vibe Roulette CTA -->
+        <!-- Spin Vibe Roulette CTA (Desktop; mobile uses bottom Floating Action Bar) -->
         <div class="flex items-center gap-2 shrink-0">
           <button
             id="clearFiltersBtn"
             type="button"
-            class="hidden text-xs font-medium text-espressoMuted hover:text-espresso px-2.5 py-2 rounded-full transition-colors"
+            class="hidden min-h-[44px] text-xs font-medium text-espressoMuted hover:text-espresso px-3.5 py-2 rounded-full border border-borderWarm md:border-transparent transition-all active:scale-[0.98]"
           >
-            Reset
+            Reset filters
           </button>
           <button
             id="spinRouletteBtn"
             type="button"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+            class="hidden md:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
           >
             <i data-lucide="dices" class="w-4 h-4"></i>
             <span>Spin Vibe Roulette</span>
@@ -415,20 +461,20 @@
       </div>
 
       <!-- Roulette Result Banner -->
-      <div id="rouletteBanner" class="hidden mt-4 pt-4 border-t border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0">
+      <div id="rouletteBanner" class="hidden mt-3.5 pt-3.5 border-t border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
           </span>
-          <div>
+          <div class="min-w-0">
             <p class="text-[11px] uppercase tracking-[0.15em] font-semibold text-terracotta">Your Next Outing</p>
-            <p id="rouletteWinnerText" class="text-sm font-medium text-espresso"></p>
+            <p id="rouletteWinnerText" class="text-sm font-medium text-espresso truncate"></p>
           </div>
         </div>
         <button
           id="dismissRouletteBtn"
           type="button"
-          class="text-xs font-medium text-espressoMuted hover:text-espresso px-3 py-1.5 rounded-full border border-borderWarm hover:border-borderDeep transition-colors self-start sm:self-center"
+          class="min-h-[44px] text-xs font-medium text-espressoMuted hover:text-espresso px-4 py-2 rounded-full border border-borderWarm hover:border-borderDeep transition-all active:scale-[0.98] self-start sm:self-center shrink-0"
         >
           Clear highlight
         </button>
@@ -437,10 +483,10 @@
 
     <!-- Wish Cards Grid -->
     <main>
-      <div id="wishGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+      <div id="wishGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"></div>
 
       <!-- Empty State -->
-      <div id="emptyState" class="hidden bg-surface border border-borderWarm border-dashed rounded-2xl py-16 px-6 text-center">
+      <div id="emptyState" class="hidden bg-surface border border-borderWarm border-dashed rounded-2xl py-14 sm:py-16 px-6 text-center">
         <div class="w-12 h-12 mx-auto rounded-full bg-cream border border-borderWarm flex items-center justify-center mb-4">
           <i data-lucide="compass" class="w-5 h-5 text-espressoMuted"></i>
         </div>
@@ -448,18 +494,18 @@
         <p class="mt-2 text-sm text-espressoMuted max-w-sm mx-auto">
           Try widening your mood or budget filters, or add a fresh idea for 2027.
         </p>
-        <div class="mt-6 flex items-center justify-center gap-3">
+        <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <button
             id="emptyResetBtn"
             type="button"
-            class="px-4 py-2 rounded-full bg-cream border border-borderWarm text-sm font-medium text-espresso hover:border-borderDeep transition-colors"
+            class="min-h-[44px] px-5 py-2.5 rounded-full bg-cream border border-borderWarm text-sm font-medium text-espresso hover:border-borderDeep transition-all active:scale-[0.98]"
           >
             Show all wishes
           </button>
           <button
             id="emptyAddBtn"
             type="button"
-            class="px-4 py-2 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-[#3B332C] transition-colors"
+            class="min-h-[44px] px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-[#3B332C] transition-all active:scale-[0.98]"
           >
             Add a wish
           </button>
@@ -470,21 +516,21 @@
     <!-- Subtle Board Footer Controls -->
     <div class="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-espressoMuted px-1">
       <p class="inline-flex items-center gap-1.5">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage"></i>
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage shrink-0"></i>
         Saved automatically in your browser · Shareable via URL hash
       </p>
       <button
         id="resetDemoBtn"
         type="button"
-        class="hover:text-terracotta underline underline-offset-4 decoration-borderDeep hover:decoration-terracotta transition-colors"
+        class="min-h-[44px] px-2 hover:text-terracotta underline underline-offset-4 decoration-borderDeep hover:decoration-terracotta transition-all active:scale-[0.98]"
       >
         Restore demo wishes
       </button>
     </div>
 
     <!-- Support the Creator Footer Card -->
-    <footer class="mt-12">
-      <div class="bg-surface border border-borderWarm rounded-3xl p-7 sm:p-9 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <footer class="mt-8 sm:mt-12">
+      <div class="bg-surface border border-borderWarm rounded-3xl p-6 sm:p-9 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="max-w-lg">
           <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-terracotta mb-2">Support the Creator</p>
           <h2 class="font-serif text-2xl sm:text-[28px] font-medium text-espresso leading-tight">
@@ -494,12 +540,12 @@
             No accounts, no ads, no paywalls—just a thoughtful place to plan the year with the people you love. If this brought you a spark of joy, feel free to explore my work or leave a coffee.
           </p>
         </div>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
           <a
             href="https://daanyaalkellerman.co.za"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium transition-all hover:shadow active:scale-[0.98]"
+            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium transition-all hover:shadow active:scale-[0.98]"
           >
             <i data-lucide="globe" class="w-4 h-4"></i>
             <span>View My Portfolio</span>
@@ -508,7 +554,7 @@
             href="https://paypal.me/daanyaalkellerman"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracottaSoft hover:bg-[#EEDCD5] border border-terracotta/25 text-terracottaDark text-sm font-medium transition-all active:scale-[0.98]"
+            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracottaSoft hover:bg-[#EEDCD5] border border-terracotta/25 text-terracottaDark text-sm font-medium transition-all active:scale-[0.98]"
           >
             <i data-lucide="heart" class="w-4 h-4"></i>
             <span>Support via PayPal</span>
@@ -518,162 +564,207 @@
     </footer>
   </div>
 
-  <!-- Add Wish Modal -->
+  <!-- Mobile Sticky Bottom Floating Action Bar (< 768px) -->
+  <nav
+    aria-label="Quick actions"
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 px-4 pt-2.5 mobile-fab-bar bg-gradient-to-t from-cream via-cream/95 to-cream/0 pointer-events-none"
+  >
+    <div class="pointer-events-auto max-w-md mx-auto bg-surface/95 backdrop-blur-md border border-borderWarm rounded-full p-1.5 shadow-modal flex items-center gap-1.5">
+      <button
+        id="mobileShareBtn"
+        type="button"
+        aria-label="Share board"
+        title="Share board"
+        class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center shrink-0 transition-all active:scale-[0.98]"
+      >
+        <i data-lucide="share-2" class="w-4 h-4"></i>
+      </button>
+
+      <button
+        id="mobileAddModalBtn"
+        type="button"
+        class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+      >
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>Add Wish</span>
+      </button>
+
+      <button
+        id="mobileSpinBtn"
+        type="button"
+        aria-label="Spin Vibe Roulette"
+        title="Spin Vibe Roulette"
+        class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-terracotta hover:bg-terracottaDark text-white flex items-center justify-center shrink-0 shadow-sm transition-all active:scale-[0.98]"
+      >
+        <i data-lucide="dices" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add Wish Modal (Bottom Sheet on Mobile, Centered Dialog on Desktop) -->
   <div
     id="addWishModal"
-    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/40 backdrop-blur-[3px]"
+    class="modal-backdrop fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-espresso/40 backdrop-blur-[3px]"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <div class="modal-panel w-full max-w-lg bg-surface border border-borderWarm rounded-3xl shadow-modal max-h-[92vh] overflow-y-auto">
-      <div class="sticky top-0 bg-surface/95 backdrop-blur px-6 sm:px-7 pt-6 pb-4 border-b border-borderWarm flex items-center justify-between z-10">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">New Entry</p>
-          <h2 id="modalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Add a 2027 Wish</h2>
+    <div class="modal-panel w-full max-w-lg bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[92dvh] md:max-h-[88dvh] flex flex-col overflow-hidden">
+      <!-- Sticky Sheet Header -->
+      <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
+        <!-- Mobile Drag Handle -->
+        <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto mb-3" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">New Entry</p>
+            <h2 id="modalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Add a 2027 Wish</h2>
+          </div>
+          <button
+            id="closeModalBtn"
+            type="button"
+            aria-label="Close modal"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
         </div>
-        <button
-          id="closeModalBtn"
-          type="button"
-          aria-label="Close modal"
-          class="w-9 h-9 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-colors"
-        >
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
       </div>
 
-      <form id="addWishForm" class="px-6 sm:px-7 py-5 space-y-5">
-        <!-- Title -->
-        <div>
-          <label for="wishTitleInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
-            Wish Title <span class="text-terracotta">*</span>
-          </label>
-          <input
-            id="wishTitleInput"
-            type="text"
-            required
-            maxlength="120"
-            placeholder="e.g., Sunset picnic overlooking the coast"
-            class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
-          />
-        </div>
-
-        <!-- Category & Mood -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form id="addWishForm" class="flex-1 flex flex-col min-h-0">
+        <!-- Scrollable Form Body -->
+        <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5">
+          <!-- Title -->
           <div>
-            <label for="wishCategoryInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
-              Category
-            </label>
-            <select
-              id="wishCategoryInput"
-              class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso transition-colors"
-            >
-              <option value="Adventure">Adventure</option>
-              <option value="Food">Food</option>
-              <option value="Creative">Creative</option>
-              <option value="Wellness">Wellness</option>
-              <option value="Milestone">Milestone</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="wishMoodInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
-              Mood Tag
-            </label>
-            <select
-              id="wishMoodInput"
-              class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso transition-colors"
-            >
-              <option value="Chill">Chill</option>
-              <option value="Chaotic">Chaotic</option>
-              <option value="Romantic">Romantic</option>
-              <option value="Solo">Solo</option>
-              <option value="Group">Group</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Budget & Added By -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
-              Budget Tier
-            </label>
-            <div id="budgetRadioGroup" class="grid grid-cols-4 gap-1.5 bg-cream p-1 rounded-xl border border-borderWarm">
-              <button type="button" data-budget="Free" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all bg-white text-espresso shadow-sm">Free</button>
-              <button type="button" data-budget="$" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all text-espressoMuted hover:text-espresso">$</button>
-              <button type="button" data-budget="$$" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all text-espressoMuted hover:text-espresso">$$</button>
-              <button type="button" data-budget="$$$" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all text-espressoMuted hover:text-espresso">$$$</button>
-            </div>
-          </div>
-
-          <div>
-            <label for="wishAddedByInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
-              Added By
+            <label for="wishTitleInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+              Wish Title <span class="text-terracotta">*</span>
             </label>
             <input
-              id="wishAddedByInput"
+              id="wishTitleInput"
               type="text"
-              maxlength="40"
-              placeholder="Your name"
-              class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+              required
+              maxlength="120"
+              placeholder="e.g., Sunset picnic overlooking the coast"
+              class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
             />
           </div>
-        </div>
 
-        <!-- Lock as Mystery Capsule Toggle -->
-        <label for="wishMysteryToggle" class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-cream border border-borderWarm cursor-pointer hover:border-borderDeep transition-colors">
-          <div class="flex items-start gap-3">
-            <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0 mt-0.5">
-              <i data-lucide="lock" class="w-4 h-4"></i>
-            </span>
+          <!-- Category & Mood -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <span class="block text-sm font-semibold text-espresso">Lock as Mystery Capsule</span>
-              <span class="block text-xs text-espressoMuted mt-0.5 leading-relaxed">
-                Hides the wish behind frosted glass showing only your name and mood until someone unlocks it.
+              <label for="wishCategoryInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+                Category
+              </label>
+              <select
+                id="wishCategoryInput"
+                class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
+              >
+                <option value="Adventure">Adventure</option>
+                <option value="Food">Food</option>
+                <option value="Creative">Creative</option>
+                <option value="Wellness">Wellness</option>
+                <option value="Milestone">Milestone</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="wishMoodInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+                Mood Tag
+              </label>
+              <select
+                id="wishMoodInput"
+                class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
+              >
+                <option value="Chill">Chill</option>
+                <option value="Chaotic">Chaotic</option>
+                <option value="Romantic">Romantic</option>
+                <option value="Solo">Solo</option>
+                <option value="Group">Group</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Budget & Added By -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+                Budget Tier
+              </label>
+              <div id="budgetRadioGroup" class="grid grid-cols-4 gap-1.5 bg-cream p-1 rounded-xl border border-borderWarm">
+                <button type="button" data-budget="Free" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] bg-white text-espresso shadow-sm">Free</button>
+                <button type="button" data-budget="$" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] text-espressoMuted hover:text-espresso">$</button>
+                <button type="button" data-budget="$$" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] text-espressoMuted hover:text-espresso">$$</button>
+                <button type="button" data-budget="$$$" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] text-espressoMuted hover:text-espresso">$$$</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="wishAddedByInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+                Added By
+              </label>
+              <input
+                id="wishAddedByInput"
+                type="text"
+                maxlength="40"
+                placeholder="Your name"
+                class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Lock as Mystery Capsule Toggle -->
+          <label for="wishMysteryToggle" class="flex items-start justify-between gap-4 min-h-[44px] p-4 rounded-2xl bg-cream border border-borderWarm cursor-pointer hover:border-borderDeep transition-all active:scale-[0.99]">
+            <div class="flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <span class="block text-sm font-semibold text-espresso">Lock as Mystery Capsule</span>
+                <span class="block text-xs text-espressoMuted mt-0.5 leading-relaxed">
+                  Hides the wish behind frosted glass showing only your name and mood until someone unlocks it.
+                </span>
+              </div>
+            </div>
+            <div class="relative shrink-0 mt-1">
+              <input id="wishMysteryToggle" type="checkbox" class="sr-only" />
+              <div class="toggle-track w-11 h-6 bg-borderDeep rounded-full relative">
+                <div class="toggle-thumb w-5 h-5 bg-white rounded-full shadow-sm absolute top-0.5 left-0.5"></div>
+              </div>
+            </div>
+          </label>
+
+          <!-- Future-Self Prediction -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="wishPredictionInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft">
+                Future-Self Prediction <span class="font-normal normal-case tracking-normal text-espressoMuted">(optional)</span>
+              </label>
+              <span class="inline-flex items-center gap-1 text-[11px] text-sage font-medium">
+                <i data-lucide="mail" class="w-3 h-3"></i>
+                Unlocks on completion
               </span>
             </div>
+            <textarea
+              id="wishPredictionInput"
+              rows="3"
+              maxlength="300"
+              placeholder="Write a note to your future self — e.g., “We’ll definitely laugh about getting lost on the way there.”"
+              class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 resize-none transition-colors leading-relaxed"
+            ></textarea>
           </div>
-          <div class="relative shrink-0 mt-1">
-            <input id="wishMysteryToggle" type="checkbox" class="sr-only" />
-            <div class="toggle-track w-11 h-6 bg-borderDeep rounded-full relative">
-              <div class="toggle-thumb w-5 h-5 bg-white rounded-full shadow-sm absolute top-0.5 left-0.5"></div>
-            </div>
-          </div>
-        </label>
-
-        <!-- Future-Self Prediction -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <label for="wishPredictionInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft">
-              Future-Self Prediction <span class="font-normal normal-case tracking-normal text-espressoMuted">(optional)</span>
-            </label>
-            <span class="inline-flex items-center gap-1 text-[11px] text-sage font-medium">
-              <i data-lucide="mail" class="w-3 h-3"></i>
-              Unlocks on completion
-            </span>
-          </div>
-          <textarea
-            id="wishPredictionInput"
-            rows="3"
-            maxlength="300"
-            placeholder="Write a note to your future self — e.g., “We’ll definitely laugh about getting lost on the way there.”"
-            class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso placeholder:text-espressoMuted/70 resize-none transition-colors leading-relaxed"
-          ></textarea>
         </div>
 
-        <!-- Submit Row -->
-        <div class="pt-2 flex items-center justify-end gap-2.5">
+        <!-- Sticky Bottom Submit Bar (stays visible above iOS keyboard) -->
+        <div class="shrink-0 bg-surface/95 backdrop-blur-md border-t border-borderWarm px-5 sm:px-7 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] md:pb-5 flex items-center justify-end gap-2.5">
           <button
             id="cancelModalBtn"
             type="button"
-            class="px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-colors"
+            class="min-h-[44px] px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Save Wish</span>
@@ -686,7 +777,7 @@
   <!-- Toast Container -->
   <div
     id="toastContainer"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-md"
+    class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-md"
     aria-live="polite"
   ></div>
 
@@ -794,6 +885,9 @@
       const sharedBadgeEl = document.getElementById('sharedBadge');
       const shareBoardBtn = document.getElementById('shareBoardBtn');
       const openAddModalBtn = document.getElementById('openAddModalBtn');
+      const mobileShareBtn = document.getElementById('mobileShareBtn');
+      const mobileAddModalBtn = document.getElementById('mobileAddModalBtn');
+      const mobileSpinBtn = document.getElementById('mobileSpinBtn');
       const wishGridEl = document.getElementById('wishGrid');
       const emptyStateEl = document.getElementById('emptyState');
       const moodFiltersEl = document.getElementById('moodFilters');
@@ -1022,7 +1116,7 @@
         el.innerHTML = `
           <i data-lucide="${icon}" class="w-4 h-4 text-terracotta shrink-0"></i>
           <span class="font-medium leading-tight">${escapeHtml(message)}</span>
-          ${actionLabel ? `<button type="button" class="toast-action ml-1 text-xs font-semibold text-terracotta hover:text-[#E59279] underline underline-offset-2 shrink-0">${escapeHtml(actionLabel)}</button>` : ''}
+          ${actionLabel ? `<button type="button" class="toast-action ml-1 min-h-[44px] px-2 -my-2 text-xs font-semibold text-terracotta hover:text-[#E59279] underline underline-offset-2 shrink-0 active:scale-[0.98]">${escapeHtml(actionLabel)}</button>` : ''}
         `;
         toastContainer.appendChild(el);
         lucide.createIcons({ nodes: [el] });
@@ -1082,7 +1176,7 @@
             <button
               type="button"
               data-filter-mood="${mood}"
-              class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+              class="snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all active:scale-[0.98] ${
                 active
                   ? 'bg-espresso text-cream shadow-sm'
                   : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
@@ -1097,7 +1191,7 @@
             <button
               type="button"
               data-filter-budget="${budget}"
-              class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+              class="snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all active:scale-[0.98] ${
                 active
                   ? 'bg-espresso text-cream shadow-sm'
                   : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
@@ -1178,7 +1272,7 @@
                     data-id="${escapeHtml(wish.id)}"
                     title="Delete capsule"
                     aria-label="Delete capsule"
-                    class="p-1.5 rounded-full text-espressoMuted hover:text-terracotta hover:bg-white/70 transition-colors"
+                    class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 -mt-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-terracotta hover:bg-white/70 transition-all active:scale-[0.98] shrink-0"
                   >
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
@@ -1198,12 +1292,12 @@
                     type="button"
                     data-action="unlock"
                     data-id="${escapeHtml(wish.id)}"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs sm:text-sm font-medium shadow-sm transition-all duration-200 active:scale-[0.97]"
+                    class="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs sm:text-sm font-medium shadow-sm transition-all duration-200 active:scale-[0.98]"
                   >
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
                     <span>Unlock Capsule</span>
                   </button>
-                  <span class="w-9 h-9 rounded-full border border-terracotta/30 bg-terracottaSoft/80 flex items-center justify-center text-terracotta">
+                  <span class="w-11 h-11 rounded-full border border-terracotta/30 bg-terracottaSoft/80 flex items-center justify-center text-terracotta shrink-0">
                     <i data-lucide="gift" class="w-4 h-4"></i>
                   </span>
                 </div>
@@ -1227,20 +1321,22 @@
             ` : ''}
 
             <!-- Card Header -->
-            <div class="flex items-start gap-3.5">
-              <!-- Complete Checkbox -->
+            <div class="flex items-start gap-1.5">
+              <!-- Complete Checkbox (44x44px Apple HIG tap target) -->
               <button
                 type="button"
                 data-action="toggle-complete"
                 data-id="${escapeHtml(wish.id)}"
                 aria-label="${wish.isCompleted ? 'Mark wish incomplete' : 'Mark wish completed'}"
-                class="wish-checkbox mt-0.5 w-6 h-6 rounded-full border-[1.5px] shrink-0 flex items-center justify-center ${
+                class="min-w-[44px] min-h-[44px] w-11 h-11 -ml-2.5 -mt-2 rounded-full shrink-0 flex items-center justify-center transition-all active:scale-[0.98] group"
+              >
+                <span class="wish-checkbox w-6 h-6 rounded-full border-[1.5px] flex items-center justify-center ${
                   wish.isCompleted
                     ? 'bg-sage border-sage text-white'
-                    : 'bg-cream border-borderDeep hover:border-sage text-transparent'
-                }"
-              >
-                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.75]"></i>
+                    : 'bg-cream border-borderDeep group-hover:border-sage text-transparent'
+                }">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.75]"></i>
+                </span>
               </button>
 
               <!-- Title + Meta Pills -->
@@ -1279,7 +1375,7 @@
                 data-id="${escapeHtml(wish.id)}"
                 title="Remove wish"
                 aria-label="Remove wish"
-                class="p-1.5 rounded-full text-espressoMuted/70 hover:text-terracotta hover:bg-terracottaSoft/60 transition-colors shrink-0 -mr-1.5 -mt-1"
+                class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2.5 -mt-2 rounded-full flex items-center justify-center text-espressoMuted/70 hover:text-terracotta hover:bg-terracottaSoft/60 transition-all active:scale-[0.98] shrink-0"
               >
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
@@ -1453,6 +1549,10 @@
         rouletteBannerEl.classList.add('hidden');
         spinRouletteBtn.disabled = true;
         spinRouletteBtn.classList.add('opacity-80');
+        if (mobileSpinBtn) {
+          mobileSpinBtn.disabled = true;
+          mobileSpinBtn.classList.add('opacity-80');
+        }
 
         const cards = pool
           .map((w) => ({
@@ -1504,6 +1604,10 @@
         isSpinning = false;
         spinRouletteBtn.disabled = false;
         spinRouletteBtn.classList.remove('opacity-80');
+        if (mobileSpinBtn) {
+          mobileSpinBtn.disabled = false;
+          mobileSpinBtn.classList.remove('opacity-80');
+        }
         rouletteWinnerId = winnerObj.id;
         renderBoard();
 
@@ -1526,7 +1630,7 @@
         selectedModalBudget = budget;
         budgetOpts.forEach((btn) => {
           const active = btn.dataset.budget === budget;
-          btn.className = `budget-opt py-2 rounded-lg text-xs font-semibold transition-all ${
+          btn.className = `budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] ${
             active
               ? 'bg-white text-espresso shadow-sm'
               : 'text-espressoMuted hover:text-espresso'
@@ -1579,7 +1683,7 @@
         sel.addRange(range);
       });
 
-      shareBoardBtn.addEventListener('click', () => {
+      function handleShareBoard() {
         const url = buildShareUrl();
         saveState();
         copyToClipboard(url)
@@ -1589,9 +1693,13 @@
           .catch(() => {
             showToast('Link updated in address bar — copy it to share', { icon: 'info' });
           });
-      });
+      }
+
+      shareBoardBtn.addEventListener('click', handleShareBoard);
+      if (mobileShareBtn) mobileShareBtn.addEventListener('click', handleShareBoard);
 
       openAddModalBtn.addEventListener('click', openModal);
+      if (mobileAddModalBtn) mobileAddModalBtn.addEventListener('click', openModal);
       emptyAddBtn.addEventListener('click', openModal);
       closeModalBtn.addEventListener('click', closeModal);
       cancelModalBtn.addEventListener('click', closeModal);
@@ -1678,6 +1786,7 @@
       clearFiltersBtn.addEventListener('click', resetFilters);
       emptyResetBtn.addEventListener('click', resetFilters);
       spinRouletteBtn.addEventListener('click', spinVibeRoulette);
+      if (mobileSpinBtn) mobileSpinBtn.addEventListener('click', spinVibeRoulette);
 
       dismissRouletteBtn.addEventListener('click', () => {
         rouletteWinnerId = null;
