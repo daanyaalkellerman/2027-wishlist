@@ -39,9 +39,9 @@
             sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
           boxShadow: {
-            editorial: '0 2px 6px rgba(var(--rgb-espresso), 0.03), 0 12px 32px -12px rgba(var(--rgb-espresso), 0.08)',
-            editorialHover: '0 4px 12px rgba(var(--rgb-espresso), 0.05), 0 18px 38px -12px rgba(var(--rgb-espresso), 0.13)',
-            modal: '0 24px 70px -20px rgba(var(--rgb-espresso), 0.25)',
+            editorial: '0 4px 14px rgba(var(--rgb-espresso), 0.04), 0 14px 36px -14px rgba(var(--rgb-espresso), 0.09)',
+            editorialHover: '0 8px 20px rgba(var(--rgb-espresso), 0.06), 0 22px 44px -14px rgba(var(--rgb-espresso), 0.14)',
+            modal: '0 24px 70px -20px rgba(var(--rgb-espresso), 0.28)',
           },
         },
       },
@@ -65,6 +65,11 @@
     :root,
     [data-theme="daydream-cream"] {
       color-scheme: light;
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --accent: #C86D51;
+      --accent-2: #6E8275;
+      --ink: #2C2621;
       --rgb-cream: 250 248 245;
       --rgb-surface: 255 255 255;
       --rgb-border-warm: 234 229 220;
@@ -78,15 +83,20 @@
       --rgb-secondary: 110 130 117;
       --rgb-secondary-dark: 91 110 98;
       --rgb-secondary-soft: 236 241 238;
-      --bg-cream: #FAF8F5;
-      --bg-surface: #FFFFFF;
-      --ink-espresso: #2C2621;
-      --accent-primary: #C86D51;
-      --accent-secondary: #6E8275;
+      --bg-cream: var(--bg);
+      --bg-surface: var(--card);
+      --ink-espresso: var(--ink);
+      --accent-primary: var(--accent);
+      --accent-secondary: var(--accent-2);
     }
 
     [data-theme="lavender-dusk"] {
       color-scheme: light;
+      --bg: #F5F2FA;
+      --card: #FFFFFF;
+      --accent: #8B72BE;
+      --accent-2: #E8C587;
+      --ink: #2E243B;
       --rgb-cream: 245 242 250;
       --rgb-surface: 255 255 255;
       --rgb-border-warm: 230 223 240;
@@ -100,15 +110,20 @@
       --rgb-secondary: 232 197 135;
       --rgb-secondary-dark: 166 125 56;
       --rgb-secondary-soft: 250 242 225;
-      --bg-cream: #F5F2FA;
-      --bg-surface: #FFFFFF;
-      --ink-espresso: #2E243B;
-      --accent-primary: #8B72BE;
-      --accent-secondary: #E8C587;
+      --bg-cream: var(--bg);
+      --bg-surface: var(--card);
+      --ink-espresso: var(--ink);
+      --accent-primary: var(--accent);
+      --accent-secondary: var(--accent-2);
     }
 
     [data-theme="peach-garden"] {
       color-scheme: light;
+      --bg: #FDF5F0;
+      --card: #FFFFFF;
+      --accent: #E08A73;
+      --accent-2: #7C9A82;
+      --ink: #3B2822;
       --rgb-cream: 253 245 240;
       --rgb-surface: 255 255 255;
       --rgb-border-warm: 240 223 213;
@@ -122,15 +137,20 @@
       --rgb-secondary: 124 154 130;
       --rgb-secondary-dark: 96 126 102;
       --rgb-secondary-soft: 236 243 237;
-      --bg-cream: #FDF5F0;
-      --bg-surface: #FFFFFF;
-      --ink-espresso: #3B2822;
-      --accent-primary: #E08A73;
-      --accent-secondary: #7C9A82;
+      --bg-cream: var(--bg);
+      --bg-surface: var(--card);
+      --ink-espresso: var(--ink);
+      --accent-primary: var(--accent);
+      --accent-secondary: var(--accent-2);
     }
 
     [data-theme="coastal-mist"] {
       color-scheme: light;
+      --bg: #F2F7F9;
+      --card: #FFFFFF;
+      --accent: #5B9AA9;
+      --accent-2: #D9B99B;
+      --ink: #1F3242;
       --rgb-cream: 242 247 249;
       --rgb-surface: 255 255 255;
       --rgb-border-warm: 220 232 237;
@@ -144,30 +164,87 @@
       --rgb-secondary: 217 185 155;
       --rgb-secondary-dark: 156 118 83;
       --rgb-secondary-soft: 247 239 231;
-      --bg-cream: #F2F7F9;
-      --bg-surface: #FFFFFF;
-      --ink-espresso: #1F3242;
-      --accent-primary: #5B9AA9;
-      --accent-secondary: #D9B99B;
+      --bg-cream: var(--bg);
+      --bg-surface: var(--card);
+      --ink-espresso: var(--ink);
+      --accent-primary: var(--accent);
+      --accent-secondary: var(--accent-2);
+    }
+
+    /* Cohesive auto-adjusted borders using CSS color-mix() */
+    :root {
+      --border-soft: color-mix(in srgb, var(--ink) 12%, transparent);
+      --border-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+    }
+
+    .border-borderWarm {
+      border-color: var(--border-soft) !important;
+    }
+
+    .border-borderDeep {
+      border-color: var(--border-strong) !important;
     }
 
     html {
       scroll-behavior: smooth;
       overflow-x: hidden;
+      min-height: 100dvh;
     }
 
     body {
-      background-color: rgb(var(--rgb-cream));
-      color: rgb(var(--rgb-espresso));
+      background-color: var(--bg);
+      color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(var(--rgb-primary), 0.08), transparent 65%),
-        radial-gradient(ellipse 60% 35% at 95% 10%, rgba(var(--rgb-secondary), 0.08), transparent 60%);
+        radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 95% 10%, color-mix(in srgb, var(--accent-2) 11%, transparent), transparent 60%);
       min-height: 100dvh;
       overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Soft scalloped edge accent for storybook editorial dividers */
+    .scallop-divider {
+      height: 10px;
+      width: 100%;
+      background-image: radial-gradient(circle at 10px 0, transparent 7px, var(--border-soft) 7.5px, transparent 8.5px);
+      background-size: 20px 10px;
+      background-repeat: repeat-x;
+      opacity: 0.7;
+    }
+
+    /* Native color picker swatch styling (44px+ tap target) */
+    .custom-color-input {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 9999px;
+      border: 2px solid var(--border-strong);
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .custom-color-input:active {
+      transform: scale(0.95);
+    }
+    .custom-color-input::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    .custom-color-input::-webkit-color-swatch {
+      border: none;
+      border-radius: 9999px;
+    }
+    .custom-color-input::-moz-color-swatch {
+      border: none;
+      border-radius: 9999px;
     }
 
     /* Whimsical floating & twinkle micro-animations */
@@ -404,15 +481,15 @@
 
     <!-- Group Switcher Bar (Isolated Groups) -->
     <div class="mb-5 sm:mb-7">
-      <div class="bg-surface/90 backdrop-blur-md border border-borderWarm rounded-3xl px-3 py-2.5 sm:px-4 sm:py-3 shadow-editorial flex items-center justify-between gap-2">
+      <div class="bg-surface/85 backdrop-blur-md border border-borderWarm rounded-3xl px-3 py-2.5 sm:px-4 sm:py-3 shadow-editorial flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 min-w-0 flex-1" id="groupSwitcherList" role="tablist" aria-label="Wishlist groups">
           <!-- Group pills injected by JS -->
         </div>
-        <div class="flex items-center gap-1.5 shrink-0 pl-1 border-l border-borderWarm">
+        <div class="flex items-center gap-1.5 shrink-0 pl-1.5 border-l border-borderWarm">
           <button
             id="newGroupBtn"
             type="button"
-            class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-cream hover:bg-terracottaSoft/60 border border-borderWarm hover:border-terracotta/40 text-xs font-semibold text-espresso transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-cream/90 hover:bg-terracottaSoft/60 border border-borderWarm hover:border-terracotta/40 text-xs font-semibold text-espresso transition-all active:scale-95"
           >
             <i data-lucide="plus" class="w-3.5 h-3.5 text-terracotta"></i>
             <span>New Group</span>
@@ -421,10 +498,19 @@
             id="groupSettingsBtn"
             type="button"
             aria-label="Group settings and theme"
-            title="Group settings & theme"
-            class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream hover:bg-terracottaSoft/60 border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center transition-all active:scale-[0.98]"
+            title="Theme & settings"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream/90 hover:bg-terracottaSoft/60 border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center transition-all active:scale-95"
           >
             <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+          <button
+            id="openTutorialBtn"
+            type="button"
+            aria-label="Quick tutorial"
+            title="Quick tutorial"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream/90 hover:bg-terracottaSoft/60 border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center transition-all active:scale-95 font-serif text-base font-semibold"
+          >
+            ?
           </button>
         </div>
       </div>
@@ -439,7 +525,7 @@
             <svg class="w-4 h-4 text-terracotta twinkle-soft shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
             </svg>
-            <span>2027 Edition · Private Group</span>
+            <span>2027 Edition</span>
             <span
               id="syncStatusPill"
               title="Real-time sync status"
@@ -450,7 +536,7 @@
             </span>
           </div>
           <span id="sharedBadge" class="hidden ml-1 px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark tracking-normal normal-case text-[11px] font-medium">
-            Joined via invite link
+            Invited
           </span>
         </div>
 
@@ -459,7 +545,7 @@
           <button
             id="shareBoardBtn"
             type="button"
-            class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-surface border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-surface/90 backdrop-blur-md border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium shadow-sm hover:shadow transition-all active:scale-95"
           >
             <i data-lucide="qr-code" class="w-4 h-4 text-terracotta"></i>
             <span>Share Group</span>
@@ -468,18 +554,24 @@
           <button
             id="openAddModalBtn"
             type="button"
-            class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+            class="relative inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm hover:shadow transition-all active:scale-95"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Add Wish</span>
+            <svg class="w-3.5 h-3.5 text-terracotta twinkle-soft -mr-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
           </button>
         </div>
       </div>
 
       <!-- Editable Title + Countdown Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end pt-6 sm:pt-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end pt-6 sm:pt-9">
         <!-- Title Block -->
-        <div class="lg:col-span-7 min-w-0">
+        <div class="lg:col-span-7 min-w-0 relative">
+          <svg class="hidden sm:block absolute -top-4 -left-4 w-5 h-5 text-terracotta/45 twinkle-soft pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+          </svg>
           <div class="inline-flex items-center gap-1.5 group max-w-full">
             <h1
               id="boardTitle"
@@ -493,74 +585,70 @@
               id="editTitleHint"
               type="button"
               aria-label="Rename group"
-              class="opacity-50 group-hover:opacity-100 transition-all min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-surface text-espressoMuted hover:text-terracotta shrink-0 active:scale-[0.98]"
+              class="opacity-50 group-hover:opacity-100 transition-all min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-surface text-espressoMuted hover:text-terracotta shrink-0 active:scale-95"
             >
               <i data-lucide="pencil" class="w-4 h-4"></i>
             </button>
           </div>
-          <p class="mt-2.5 sm:mt-3 text-espressoSoft text-[15px] sm:text-[17px] leading-relaxed max-w-xl">
-            A dreamy, isolated space for your group’s 2027 adventures, rituals, and sealed future-self memories.
-          </p>
 
           <!-- Subtle Progress Meta -->
-          <div class="mt-5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-espressoMuted">
-            <span class="inline-flex items-center gap-1.5">
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-espressoMuted">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/80 backdrop-blur-md border border-borderWarm">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta"></i>
               <strong id="statTotal" class="text-espresso font-semibold tabular-nums">0</strong> wishes
             </span>
-            <span class="inline-flex items-center gap-1.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/80 backdrop-blur-md border border-borderWarm">
               <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-sage"></i>
-              <strong id="statCompleted" class="text-espresso font-semibold tabular-nums">0</strong> completed
+              <strong id="statCompleted" class="text-espresso font-semibold tabular-nums">0</strong> done
             </span>
-            <span class="inline-flex items-center gap-1.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/80 backdrop-blur-md border border-borderWarm">
               <i data-lucide="lock" class="w-3.5 h-3.5 text-espressoSoft"></i>
               <strong id="statCapsules" class="text-espresso font-semibold tabular-nums">0</strong> sealed
             </span>
             <div class="flex items-center gap-2 ml-auto sm:ml-2">
-              <div class="w-24 h-1.5 bg-borderWarm rounded-full overflow-hidden">
+              <div class="w-24 h-2 bg-borderWarm rounded-full overflow-hidden">
                 <div id="progressBar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
               </div>
-              <span id="statPercent" class="tabular-nums font-medium text-espressoSoft">0%</span>
+              <span id="statPercent" class="tabular-nums font-semibold text-espressoSoft">0%</span>
             </div>
           </div>
         </div>
 
         <!-- Countdown Card -->
         <div class="lg:col-span-5">
-          <div class="bg-surface border border-borderWarm rounded-3xl p-4 sm:p-6 shadow-editorial relative overflow-hidden">
-            <svg class="absolute -top-2 -right-2 w-14 h-14 text-terracotta/10 pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <div class="bg-surface/90 backdrop-blur-md border border-borderWarm rounded-3xl p-4 sm:p-6 shadow-editorial relative overflow-hidden">
+            <svg class="absolute -top-2 -right-2 w-14 h-14 text-terracotta/15 pointer-events-none float-gentle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
             </svg>
             <div class="flex items-center justify-between mb-3 relative">
               <span id="countdownLabel" class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">
                 Countdown to 2027
               </span>
-              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-sageDark">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sageSoft/70 text-[11px] font-medium text-sageDark">
                 <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span>
                 Jan 1, 2027
               </span>
             </div>
             <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center relative">
-              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
+              <div class="bg-cream/90 rounded-2xl py-2.5 px-1 border border-borderWarm">
                 <div id="cdDays" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Days</div>
               </div>
-              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
+              <div class="bg-cream/90 rounded-2xl py-2.5 px-1 border border-borderWarm">
                 <div id="cdHours" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Hrs</div>
               </div>
-              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
+              <div class="bg-cream/90 rounded-2xl py-2.5 px-1 border border-borderWarm">
                 <div id="cdMinutes" class="fluid-countdown-num font-serif font-medium text-espresso tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Min</div>
               </div>
-              <div class="bg-cream rounded-2xl py-2.5 px-1 border border-borderWarm/70">
+              <div class="bg-cream/90 rounded-2xl py-2.5 px-1 border border-borderWarm">
                 <div id="cdSeconds" class="fluid-countdown-num font-serif font-medium text-terracotta tabular-nums">00</div>
                 <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Sec</div>
               </div>
             </div>
             <div id="countdownCelebration" class="hidden py-2 text-center relative">
-              <p class="font-serif italic text-xl text-espresso">Happy 2027 — let’s make it unforgettable.</p>
-              <p class="text-xs text-espressoMuted mt-1">Check off wishes as you go to unlock your sealed predictions.</p>
+              <p class="font-serif italic text-xl text-espresso">Happy 2027 ✨</p>
             </div>
           </div>
         </div>
@@ -568,7 +656,7 @@
     </header>
 
     <!-- Vibe Roulette & Filter Bar -->
-    <section class="bg-surface/95 backdrop-blur-md border border-borderWarm rounded-3xl p-3.5 sm:p-5 shadow-editorial mb-7 sm:mb-8">
+    <section class="bg-surface/90 backdrop-blur-md border border-borderWarm rounded-3xl p-3.5 sm:p-5 shadow-editorial mb-7 sm:mb-8">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 lg:gap-4">
         <!-- Filters -->
         <div class="flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3.5 min-w-0">
@@ -592,17 +680,20 @@
           <button
             id="clearFiltersBtn"
             type="button"
-            class="hidden min-h-[44px] text-xs font-medium text-espressoMuted hover:text-espresso px-3.5 py-2 rounded-full border border-borderWarm md:border-transparent transition-all active:scale-[0.98]"
+            class="hidden min-h-[44px] text-xs font-medium text-espressoMuted hover:text-espresso px-3.5 py-2 rounded-full border border-borderWarm md:border-transparent transition-all active:scale-95"
           >
-            Reset filters
+            Reset
           </button>
           <button
             id="spinRouletteBtn"
             type="button"
-            class="hidden md:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+            class="hidden md:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm hover:shadow transition-all active:scale-95"
           >
             <i data-lucide="dices" class="w-4 h-4"></i>
-            <span>Spin Vibe Roulette</span>
+            <span>Vibe Roulette</span>
+            <svg class="w-3.5 h-3.5 text-white/90 twinkle-soft" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
           </button>
         </div>
       </div>
@@ -614,16 +705,16 @@
             <i data-lucide="sparkles" class="w-4 h-4"></i>
           </span>
           <div class="min-w-0">
-            <p class="text-[11px] uppercase tracking-[0.15em] font-semibold text-terracotta">Your Next Outing</p>
+            <p class="text-[11px] uppercase tracking-[0.15em] font-semibold text-terracotta">Next Outing</p>
             <p id="rouletteWinnerText" class="text-sm font-medium text-espresso truncate"></p>
           </div>
         </div>
         <button
           id="dismissRouletteBtn"
           type="button"
-          class="min-h-[44px] text-xs font-medium text-espressoMuted hover:text-espresso px-4 py-2 rounded-full border border-borderWarm hover:border-borderDeep transition-all active:scale-[0.98] self-start sm:self-center shrink-0"
+          class="min-h-[44px] text-xs font-medium text-espressoMuted hover:text-espresso px-4 py-2 rounded-full border border-borderWarm hover:border-borderDeep transition-all active:scale-95 self-start sm:self-center shrink-0"
         >
-          Clear highlight
+          Clear
         </button>
       </div>
     </section>
@@ -633,9 +724,9 @@
       <div id="wishGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"></div>
 
       <!-- Whimsical Empty State (Brand New / Empty Group) -->
-      <div id="emptyBoardState" class="hidden relative bg-surface/90 border-2 border-dashed border-borderDeep rounded-3xl py-10 sm:py-14 px-5 sm:px-8 text-center overflow-hidden">
+      <div id="emptyBoardState" class="hidden relative bg-surface/85 backdrop-blur-md border-2 border-dashed border-borderDeep rounded-3xl py-10 sm:py-14 px-5 sm:px-8 text-center overflow-hidden shadow-editorial">
         <!-- Decorative floating stars -->
-        <svg class="hidden sm:block absolute top-6 left-8 w-6 h-6 text-terracotta/40 float-gentle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg class="hidden sm:block absolute top-6 left-8 w-6 h-6 text-terracotta/45 float-gentle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
         </svg>
         <svg class="hidden sm:block absolute bottom-8 right-10 w-5 h-5 text-sage/60 twinkle-soft" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -646,9 +737,6 @@
           <i data-lucide="sparkles" class="w-6 h-6 text-terracotta"></i>
         </div>
         <h3 class="font-serif text-2xl sm:text-3xl text-espresso font-medium">A blank page for 2027</h3>
-        <p class="mt-2 text-sm sm:text-[15px] text-espressoSoft max-w-md mx-auto leading-relaxed">
-          Start this group’s wishlist by tapping a dreamy idea below, or craft your own wish.
-        </p>
 
         <!-- 3 Tappable Inspiration Tips -->
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-left">
@@ -659,13 +747,13 @@
             data-tip-mood="Chill"
             data-tip-budget="$"
             data-tip-mystery="false"
-            class="empty-tip-btn min-h-[44px] p-4 rounded-2xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-[0.98] flex items-start gap-3 group"
+            class="empty-tip-btn min-h-[44px] p-4 rounded-3xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-95 flex items-start gap-3 group"
           >
             <span class="w-8 h-8 rounded-full bg-surface border border-borderWarm flex items-center justify-center text-terracotta shrink-0 mt-0.5">
               <i data-lucide="coffee" class="w-4 h-4"></i>
             </span>
             <span class="min-w-0">
-              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">A cozy coffee date or picnic</span>
+              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">Cozy coffee date</span>
               <span class="block text-[11px] text-espressoMuted mt-0.5">Food · Chill · $</span>
             </span>
           </button>
@@ -677,13 +765,13 @@
             data-tip-mood="Group"
             data-tip-budget="$$"
             data-tip-mystery="false"
-            class="empty-tip-btn min-h-[44px] p-4 rounded-2xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-[0.98] flex items-start gap-3 group"
+            class="empty-tip-btn min-h-[44px] p-4 rounded-3xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-95 flex items-start gap-3 group"
           >
             <span class="w-8 h-8 rounded-full bg-surface border border-borderWarm flex items-center justify-center text-sageDark shrink-0 mt-0.5">
               <i data-lucide="compass" class="w-4 h-4"></i>
             </span>
             <span class="min-w-0">
-              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">A weekend road trip</span>
+              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">Weekend road trip</span>
               <span class="block text-[11px] text-espressoMuted mt-0.5">Adventure · Group · $$</span>
             </span>
           </button>
@@ -695,31 +783,24 @@
             data-tip-mood="Romantic"
             data-tip-budget="Free"
             data-tip-mystery="true"
-            class="empty-tip-btn min-h-[44px] p-4 rounded-2xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-[0.98] flex items-start gap-3 group"
+            class="empty-tip-btn min-h-[44px] p-4 rounded-3xl bg-cream/90 hover:bg-terracottaSoft/50 border border-dashed border-borderDeep hover:border-terracotta/50 transition-all active:scale-95 flex items-start gap-3 group"
           >
             <span class="w-8 h-8 rounded-full bg-surface border border-borderWarm flex items-center justify-center text-terracotta shrink-0 mt-0.5">
               <i data-lucide="lock" class="w-4 h-4"></i>
             </span>
             <span class="min-w-0">
-              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">Lock a Mystery Capsule for a surprise</span>
-              <span class="block text-[11px] text-espressoMuted mt-0.5">Sealed until unlocked</span>
+              <span class="block text-xs font-semibold text-espresso group-hover:text-terracottaDark transition-colors">Mystery Capsule</span>
+              <span class="block text-[11px] text-espressoMuted mt-0.5">Sealed surprise</span>
             </span>
           </button>
         </div>
 
-        <!-- Gentle Arrow Nudge + Primary Add Button -->
-        <div class="mt-7 flex flex-col items-center gap-2">
-          <div class="inline-flex items-center gap-2 text-xs font-medium text-terracotta">
-            <svg class="w-5 h-5 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 5v14" />
-              <path d="m19 12-7 7-7-7" />
-            </svg>
-            <span>Tap here to add your first wish</span>
-          </div>
+        <!-- Primary Add Button -->
+        <div class="mt-7 flex flex-col items-center">
           <button
             id="emptyBoardAddBtn"
             type="button"
-            class="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+            class="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-95"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Add First Wish</span>
@@ -728,51 +809,46 @@
       </div>
 
       <!-- Filtered Empty State (When wishes exist, but filters hide them) -->
-      <div id="emptyState" class="hidden bg-surface border border-borderWarm border-dashed rounded-3xl py-14 sm:py-16 px-6 text-center">
+      <div id="emptyState" class="hidden bg-surface/90 backdrop-blur-md border border-borderWarm border-dashed rounded-3xl py-14 sm:py-16 px-6 text-center">
         <div class="w-12 h-12 mx-auto rounded-full bg-cream border border-borderWarm flex items-center justify-center mb-4">
           <i data-lucide="compass" class="w-5 h-5 text-espressoMuted"></i>
         </div>
-        <h3 class="font-serif text-2xl text-espresso font-medium">No wishes match this vibe yet</h3>
-        <p class="mt-2 text-sm text-espressoMuted max-w-sm mx-auto">
-          Try widening your mood or budget filters, or add a fresh idea for 2027.
-        </p>
+        <h3 class="font-serif text-2xl text-espresso font-medium">No matching wishes</h3>
         <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <button
             id="emptyResetBtn"
             type="button"
-            class="min-h-[44px] px-5 py-2.5 rounded-full bg-cream border border-borderWarm text-sm font-medium text-espresso hover:border-borderDeep transition-all active:scale-[0.98]"
+            class="min-h-[44px] px-5 py-2.5 rounded-full bg-cream border border-borderWarm text-sm font-medium text-espresso hover:border-borderDeep transition-all active:scale-95"
           >
-            Show all wishes
+            Show all
           </button>
           <button
             id="emptyAddBtn"
             type="button"
-            class="min-h-[44px] px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:opacity-90 transition-all active:scale-[0.98]"
+            class="min-h-[44px] px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:opacity-90 transition-all active:scale-95"
           >
-            Add a wish
+            Add Wish
           </button>
         </div>
       </div>
     </main>
 
     <!-- Subtle Board Footer Controls -->
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-espressoMuted px-1">
-      <p class="inline-flex items-center gap-1.5">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sageDark shrink-0"></i>
-        Each group is stored & shared in strict isolation · Saved in your browser
-      </p>
+    <div class="mt-8 flex items-center justify-end px-1">
       <button
         id="clearGroupWishesBtn"
         type="button"
-        class="min-h-[44px] px-2 hover:text-terracotta underline underline-offset-4 decoration-borderDeep hover:decoration-terracotta transition-all active:scale-[0.98]"
+        class="min-h-[44px] px-3 text-xs text-espressoMuted hover:text-terracotta underline underline-offset-4 decoration-borderDeep hover:decoration-terracotta transition-all active:scale-95"
       >
-        Clear group wishes
+        Clear Wishes
       </button>
     </div>
 
+    <div class="scallop-divider my-6" aria-hidden="true"></div>
+
     <!-- Support the Creator Footer Card -->
-    <footer class="mt-8 sm:mt-12">
-      <div class="bg-surface border border-borderWarm rounded-3xl p-6 sm:p-9 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <footer class="mt-4 sm:mt-6">
+      <div class="bg-surface/90 backdrop-blur-md border border-borderWarm rounded-3xl p-6 sm:p-9 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="max-w-lg">
           <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-terracotta mb-2">Support the Creator</p>
           <h2 class="font-serif text-2xl sm:text-[28px] font-medium text-espresso leading-tight">
@@ -787,7 +863,7 @@
             href="https://daanyaalkellerman.co.za"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium transition-all hover:shadow active:scale-[0.98]"
+            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium transition-all hover:shadow active:scale-95"
           >
             <i data-lucide="globe" class="w-4 h-4"></i>
             <span>View My Portfolio</span>
@@ -796,7 +872,7 @@
             href="https://paypal.me/daanyaalkellerman"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracottaSoft hover:opacity-90 border border-terracotta/25 text-terracottaDark text-sm font-medium transition-all active:scale-[0.98]"
+            class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracottaSoft hover:opacity-90 border border-terracotta/25 text-terracottaDark text-sm font-medium transition-all active:scale-95"
           >
             <i data-lucide="heart" class="w-4 h-4"></i>
             <span>Support via PayPal</span>
@@ -811,13 +887,13 @@
     aria-label="Quick actions"
     class="md:hidden fixed bottom-0 inset-x-0 z-40 px-4 pt-2.5 mobile-fab-bar bg-gradient-to-t from-cream via-cream/95 to-cream/0 pointer-events-none"
   >
-    <div class="pointer-events-auto max-w-md mx-auto bg-surface/95 backdrop-blur-md border border-borderWarm rounded-full p-1.5 shadow-modal flex items-center gap-1.5">
+    <div class="pointer-events-auto max-w-md mx-auto bg-surface/90 backdrop-blur-md border border-borderWarm rounded-full p-1.5 shadow-modal flex items-center gap-1.5">
       <button
         id="mobileShareBtn"
         type="button"
         aria-label="Share group"
         title="Share group"
-        class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center shrink-0 transition-all active:scale-[0.98]"
+        class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-cream border border-borderWarm text-espressoSoft hover:text-espresso flex items-center justify-center shrink-0 transition-all active:scale-95"
       >
         <i data-lucide="qr-code" class="w-4 h-4"></i>
       </button>
@@ -825,7 +901,7 @@
       <button
         id="mobileAddModalBtn"
         type="button"
-        class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+        class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-95"
       >
         <i data-lucide="plus" class="w-4 h-4"></i>
         <span>Add Wish</span>
@@ -836,7 +912,7 @@
         type="button"
         aria-label="Spin Vibe Roulette"
         title="Spin Vibe Roulette"
-        class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-terracotta hover:bg-terracottaDark text-white flex items-center justify-center shrink-0 shadow-sm transition-all active:scale-[0.98]"
+        class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-terracotta hover:bg-terracottaDark text-white flex items-center justify-center shrink-0 shadow-sm transition-all active:scale-95"
       >
         <i data-lucide="dices" class="w-4 h-4"></i>
       </button>
@@ -851,7 +927,7 @@
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <div class="modal-panel w-full max-w-lg bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[92dvh] md:max-h-[88dvh] flex flex-col overflow-hidden">
+    <div class="modal-panel w-full max-w-lg bg-surface/95 backdrop-blur-md border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[92dvh] md:max-h-[88dvh] flex flex-col overflow-hidden">
       <!-- Sticky Sheet Header -->
       <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
         <!-- Mobile Drag Handle -->
@@ -865,7 +941,7 @@
             id="closeModalBtn"
             type="button"
             aria-label="Close modal"
-            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-95"
           >
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
@@ -886,7 +962,7 @@
               required
               maxlength="120"
               placeholder="e.g., Sunset picnic overlooking the coast"
-              class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+              class="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
             />
           </div>
 
@@ -898,7 +974,7 @@
               </label>
               <select
                 id="wishCategoryInput"
-                class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
+                class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
               >
                 <option value="Adventure">Adventure</option>
                 <option value="Food">Food</option>
@@ -914,7 +990,7 @@
               </label>
               <select
                 id="wishMoodInput"
-                class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
+                class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
               >
                 <option value="Chill">Chill</option>
                 <option value="Chaotic">Chaotic</option>
@@ -931,11 +1007,11 @@
               <label class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
                 Budget Tier
               </label>
-              <div id="budgetRadioGroup" class="grid grid-cols-4 gap-1.5 bg-cream p-1 rounded-xl border border-borderWarm">
-                <button type="button" data-budget="Free" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] bg-white text-espresso shadow-sm">Free</button>
-                <button type="button" data-budget="$" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] text-espressoMuted hover:text-espresso">$</button>
-                <button type="button" data-budget="$$" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] text-espressoMuted hover:text-espresso">$$</button>
-                <button type="button" data-budget="$$$" class="budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] text-espressoMuted hover:text-espresso">$$$</button>
+              <div id="budgetRadioGroup" class="grid grid-cols-4 gap-1.5 bg-cream p-1 rounded-2xl border border-borderWarm">
+                <button type="button" data-budget="Free" class="budget-opt min-h-[44px] py-2 rounded-xl text-xs font-semibold transition-all active:scale-95 bg-white text-espresso shadow-sm">Free</button>
+                <button type="button" data-budget="$" class="budget-opt min-h-[44px] py-2 rounded-xl text-xs font-semibold transition-all active:scale-95 text-espressoMuted hover:text-espresso">$</button>
+                <button type="button" data-budget="$$" class="budget-opt min-h-[44px] py-2 rounded-xl text-xs font-semibold transition-all active:scale-95 text-espressoMuted hover:text-espresso">$$</button>
+                <button type="button" data-budget="$$$" class="budget-opt min-h-[44px] py-2 rounded-xl text-xs font-semibold transition-all active:scale-95 text-espressoMuted hover:text-espresso">$$$</button>
               </div>
             </div>
 
@@ -948,25 +1024,23 @@
                 type="text"
                 maxlength="40"
                 placeholder="Your name"
-                class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+                class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
               />
             </div>
           </div>
 
           <!-- Lock as Mystery Capsule Toggle -->
-          <label for="wishMysteryToggle" class="flex items-start justify-between gap-4 min-h-[44px] p-4 rounded-2xl bg-cream border border-borderWarm cursor-pointer hover:border-borderDeep transition-all active:scale-[0.99]">
-            <div class="flex items-start gap-3">
-              <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+          <label for="wishMysteryToggle" class="flex items-center justify-between gap-4 min-h-[44px] p-4 rounded-2xl bg-cream border border-borderWarm cursor-pointer hover:border-borderDeep transition-all active:scale-[0.99]">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0">
                 <i data-lucide="lock" class="w-4 h-4"></i>
               </span>
               <div>
-                <span class="block text-sm font-semibold text-espresso">Lock as Mystery Capsule</span>
-                <span class="block text-xs text-espressoMuted mt-0.5 leading-relaxed">
-                  Hides the wish behind frosted glass showing only your name and mood until someone unlocks it.
-                </span>
+                <span class="block text-sm font-semibold text-espresso">Mystery Capsule</span>
+                <span class="block text-xs text-espressoMuted">Sealed until unlocked</span>
               </div>
             </div>
-            <div class="relative shrink-0 mt-1">
+            <div class="relative shrink-0">
               <input id="wishMysteryToggle" type="checkbox" class="sr-only" />
               <div class="toggle-track w-11 h-6 bg-borderDeep rounded-full relative">
                 <div class="toggle-thumb w-5 h-5 bg-white rounded-full shadow-sm absolute top-0.5 left-0.5"></div>
@@ -978,19 +1052,19 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <label for="wishPredictionInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft">
-                Future-Self Prediction <span class="font-normal normal-case tracking-normal text-espressoMuted">(optional)</span>
+                Future-Self Prediction
               </label>
               <span class="inline-flex items-center gap-1 text-[11px] text-sage font-medium">
                 <i data-lucide="mail" class="w-3 h-3"></i>
-                Unlocks on completion
+                Unlocks when done
               </span>
             </div>
             <textarea
               id="wishPredictionInput"
               rows="3"
               maxlength="300"
-              placeholder="Write a note to your future self — e.g., “We’ll definitely laugh about getting lost on the way there.”"
-              class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 resize-none transition-colors leading-relaxed"
+              placeholder="A sealed note for your future self…"
+              class="w-full px-4 py-3 rounded-2xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 resize-none transition-colors leading-relaxed"
             ></textarea>
           </div>
         </div>
@@ -1000,13 +1074,13 @@
           <button
             id="cancelModalBtn"
             type="button"
-            class="min-h-[44px] px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+            class="min-h-[44px] px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-all active:scale-95"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-95"
           >
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Save Wish</span>
@@ -1024,19 +1098,19 @@
     aria-modal="true"
     aria-labelledby="newGroupModalTitle"
   >
-    <div class="modal-panel w-full max-w-md bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[90dvh] flex flex-col overflow-hidden">
+    <div class="modal-panel w-full max-w-md bg-surface/95 backdrop-blur-md border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[90dvh] flex flex-col overflow-hidden">
       <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
         <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto mb-3" aria-hidden="true"></div>
         <div class="flex items-center justify-between">
           <div>
             <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">Private Space</p>
-            <h2 id="newGroupModalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Create a New Group</h2>
+            <h2 id="newGroupModalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">New Group</h2>
           </div>
           <button
             id="closeNewGroupBtn"
             type="button"
             aria-label="Close modal"
-            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-95"
           >
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
@@ -1054,21 +1128,16 @@
               type="text"
               required
               maxlength="60"
-              placeholder="e.g., Me &amp; Husband, Sisterhood 2027"
-              class="w-full min-h-[44px] px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+              placeholder="e.g., Sisterhood 2027"
+              class="w-full min-h-[44px] px-4 py-3 rounded-2xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
             />
           </div>
 
           <div>
             <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2.5">
-              Choose Theme Palette
+              Theme Palette
             </span>
             <div id="newGroupThemeGrid" class="grid grid-cols-2 gap-2.5"></div>
-          </div>
-
-          <div class="rounded-2xl bg-cream border border-borderWarm p-3.5 flex items-start gap-2.5 text-xs text-espressoSoft leading-relaxed">
-            <i data-lucide="shield-check" class="w-4 h-4 text-sageDark shrink-0 mt-0.5"></i>
-            <span>Each group is completely isolated. Its wishes, reactions, and share link never mix with your other groups.</span>
           </div>
         </div>
 
@@ -1076,13 +1145,13 @@
           <button
             id="cancelNewGroupBtn"
             type="button"
-            class="min-h-[44px] px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+            class="min-h-[44px] px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-all active:scale-95"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+            class="flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-95"
           >
             <i data-lucide="sparkles" class="w-4 h-4"></i>
             <span>Create Group</span>
@@ -1092,7 +1161,7 @@
     </div>
   </div>
 
-  <!-- Group Settings & Theme Palette Modal -->
+  <!-- Group Settings & Theme Customizer Modal (Bottom Sheet on Mobile) -->
   <div
     id="groupSettingsModal"
     class="modal-backdrop fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-espresso/40 backdrop-blur-[3px]"
@@ -1100,26 +1169,26 @@
     aria-modal="true"
     aria-labelledby="groupSettingsTitle"
   >
-    <div class="modal-panel w-full max-w-md bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[90dvh] flex flex-col overflow-hidden">
+    <div class="modal-panel w-full max-w-md bg-surface/95 backdrop-blur-md border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[90dvh] flex flex-col overflow-hidden">
       <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
         <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto mb-3" aria-hidden="true"></div>
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">Group Preferences</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">Group Vibe</p>
             <h2 id="groupSettingsTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Theme &amp; Settings</h2>
           </div>
           <button
             id="closeSettingsBtn"
             type="button"
             aria-label="Close modal"
-            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-95"
           >
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5">
+      <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-6 space-y-5">
         <div>
           <label for="settingsGroupNameInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
             Group Name
@@ -1129,12 +1198,12 @@
               id="settingsGroupNameInput"
               type="text"
               maxlength="60"
-              class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
+              class="flex-1 min-h-[44px] px-4 py-2.5 rounded-2xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-base sm:text-sm text-espresso transition-colors"
             />
             <button
               id="saveSettingsNameBtn"
               type="button"
-              class="min-h-[44px] px-4 py-2.5 rounded-xl bg-espresso hover:opacity-90 text-cream text-xs font-semibold transition-all active:scale-[0.98]"
+              class="min-h-[44px] px-4 py-2.5 rounded-2xl bg-espresso hover:opacity-90 text-cream text-xs font-semibold transition-all active:scale-95"
             >
               Rename
             </button>
@@ -1143,17 +1212,57 @@
 
         <div>
           <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2.5">
-            Theme Palette (Saved to this Group)
+            Preset Palettes
           </span>
           <div id="settingsThemeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
 
+        <!-- Custom Palette Panel -->
+        <div class="rounded-3xl bg-cream/85 border border-borderWarm p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-terracotta"></i>
+              <span class="text-xs font-semibold uppercase tracking-[0.12em] text-espresso">Custom Palette</span>
+            </div>
+            <button
+              id="resetCustomThemeBtn"
+              type="button"
+              class="min-h-[44px] px-3 rounded-full text-xs font-medium text-espressoMuted hover:text-espresso hover:bg-surface border border-transparent hover:border-borderWarm transition-all active:scale-95"
+            >
+              Reset Theme
+            </button>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2 text-center">
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer">
+              <input id="customColorBg" type="color" class="custom-color-input" aria-label="Background color" />
+              <span class="text-[11px] font-medium text-espressoSoft">Bg</span>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer">
+              <input id="customColorCard" type="color" class="custom-color-input" aria-label="Card surface color" />
+              <span class="text-[11px] font-medium text-espressoSoft">Card</span>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer">
+              <input id="customColorAccent" type="color" class="custom-color-input" aria-label="Primary accent color" />
+              <span class="text-[11px] font-medium text-espressoSoft">Accent</span>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer">
+              <input id="customColorAccent2" type="color" class="custom-color-input" aria-label="Secondary accent color" />
+              <span class="text-[11px] font-medium text-espressoSoft">Accent 2</span>
+            </label>
+            <label class="flex flex-col items-center gap-1.5 cursor-pointer">
+              <input id="customColorInk" type="color" class="custom-color-input" aria-label="Text ink color" />
+              <span class="text-[11px] font-medium text-espressoSoft">Ink</span>
+            </label>
+          </div>
+        </div>
+
         <div class="pt-3 border-t border-borderWarm flex items-center justify-between gap-3">
-          <span class="text-[11px] text-espressoMuted">Group ID: <code id="settingsGroupIdLabel" class="font-mono text-espressoSoft"></code></span>
+          <span class="text-[11px] text-espressoMuted">ID: <code id="settingsGroupIdLabel" class="font-mono text-espressoSoft"></code></span>
           <button
             id="deleteGroupBtn"
             type="button"
-            class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold text-terracottaDark hover:bg-terracottaSoft/70 transition-all active:scale-[0.98]"
+            class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold text-terracottaDark hover:bg-terracottaSoft/70 transition-all active:scale-95"
           >
             Delete Group
           </button>
@@ -1170,36 +1279,33 @@
     aria-modal="true"
     aria-labelledby="shareModalTitle"
   >
-    <div class="modal-panel w-full max-w-lg bg-surface border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[92dvh] flex flex-col overflow-hidden">
+    <div class="modal-panel w-full max-w-lg bg-surface/95 backdrop-blur-md border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[92dvh] flex flex-col overflow-hidden">
       <div class="bg-surface/95 backdrop-blur-md px-5 sm:px-7 pt-3 md:pt-6 pb-4 border-b border-borderWarm shrink-0">
         <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto mb-3" aria-hidden="true"></div>
         <div class="flex items-center justify-between">
           <div>
             <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">Private Invite</p>
-            <h2 id="shareModalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Share This Group</h2>
+            <h2 id="shareModalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Share Group</h2>
           </div>
           <button
             id="closeShareModalBtn"
             type="button"
             aria-label="Close modal"
-            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-[0.98]"
+            class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-95"
           >
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5">
+      <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-6 space-y-5">
         <!-- Screenshot Invite Card Toggle -->
         <label for="screenshotModeToggle" class="flex items-center justify-between gap-4 min-h-[44px] px-4 py-3 rounded-2xl bg-cream border border-borderWarm cursor-pointer hover:border-borderDeep transition-all">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0">
               <i data-lucide="camera" class="w-4 h-4"></i>
             </span>
-            <div>
-              <span class="block text-sm font-semibold text-espresso">Screenshot Invite Card</span>
-              <span class="block text-[11px] text-espressoMuted">Aesthetic card framed for iPhone screenshots &amp; Stories</span>
-            </div>
+            <span class="text-sm font-semibold text-espresso">Invite Card Mode</span>
           </div>
           <div class="relative shrink-0">
             <input id="screenshotModeToggle" type="checkbox" class="sr-only" />
@@ -1210,14 +1316,13 @@
         </label>
 
         <!-- Standard QR View -->
-        <div id="standardShareView" class="flex flex-col items-center text-center space-y-4 py-2">
+        <div id="standardShareView" class="flex flex-col items-center text-center space-y-3 py-2">
           <div class="p-4 rounded-3xl bg-white border border-borderWarm shadow-editorial">
             <div id="qrCodeStandard" class="w-[180px] h-[180px] flex items-center justify-center"></div>
           </div>
-          <div>
-            <p class="text-sm font-medium text-espresso">Only <span id="shareGroupNameInline" class="font-semibold text-terracotta"></span> is included in this invite.</p>
-            <p class="text-xs text-espressoMuted mt-1">Other private groups stay completely hidden on your device.</p>
-          </div>
+          <p class="text-sm font-medium text-espresso">
+            <span id="shareGroupNameInline" class="font-semibold text-terracotta"></span>
+          </p>
         </div>
 
         <!-- Aesthetic Screenshot Invite Card View -->
@@ -1264,10 +1369,10 @@
           <button
             id="downloadInviteCardBtn"
             type="button"
-            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm transition-all active:scale-95"
           >
             <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download Invite Card (PNG)</span>
+            <span>Download PNG</span>
           </button>
         </div>
 
@@ -1276,20 +1381,110 @@
           <button
             id="copyInviteLinkBtn"
             type="button"
-            class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+            class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-95"
           >
             <i data-lucide="link" class="w-4 h-4"></i>
-            <span>Copy Group Link</span>
+            <span>Copy Link</span>
           </button>
           <button
             id="nativeShareGroupBtn"
             type="button"
-            class="hidden min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-cream border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium transition-all active:scale-[0.98]"
+            class="hidden min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-cream border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium transition-all active:scale-95"
           >
             <i data-lucide="share" class="w-4 h-4"></i>
             <span>Share</span>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Tutorial Pop-Up Modal (3-Step Swipeable Bottom Sheet on Mobile) -->
+  <div
+    id="tutorialModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4 bg-espresso/40 backdrop-blur-[3px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tutorialModalTitle"
+  >
+    <div class="modal-panel w-full max-w-md bg-surface/95 backdrop-blur-md border border-borderWarm rounded-t-3xl md:rounded-3xl shadow-modal max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-5 sm:px-7 pt-3 md:pt-5 pb-2 flex items-center justify-between shrink-0">
+        <div class="md:hidden w-10 h-1 rounded-full bg-borderDeep mx-auto absolute left-1/2 -translate-x-1/2 top-3" aria-hidden="true"></div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-terracotta">
+          <svg class="w-3.5 h-3.5 twinkle-soft" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+          </svg>
+          Quick Guide
+        </span>
+        <button
+          id="closeTutorialBtn"
+          type="button"
+          aria-label="Close tutorial"
+          class="min-w-[44px] min-h-[44px] w-11 h-11 -mr-2 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-all active:scale-95"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Swipeable Slide Track -->
+      <div id="tutorialSwipeArea" class="overflow-hidden px-5 sm:px-7 py-4 select-none">
+        <div id="tutorialSlides" class="flex transition-transform duration-300 ease-out" style="transform: translateX(0%);">
+          <!-- Slide 1 -->
+          <div class="w-full shrink-0 text-center px-2 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-terracottaSoft border border-terracotta/25 flex items-center justify-center text-terracotta float-gentle">
+              <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+            <h2 id="tutorialModalTitle" class="font-serif text-2xl font-medium text-espresso">Add &amp; Dream</h2>
+            <p class="text-sm text-espressoSoft leading-relaxed max-w-xs mx-auto">
+              Tap <strong>+</strong> to add a 2027 wish or lock a Mystery Capsule.
+            </p>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="w-full shrink-0 text-center px-2 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-sageSoft border border-sage/25 flex items-center justify-center text-sageDark float-gentle">
+              <i data-lucide="qr-code" class="w-7 h-7"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-medium text-espresso">Share Your Group</h2>
+            <p class="text-sm text-espressoSoft leading-relaxed max-w-xs mx-auto">
+              Send the link or QR card; each group stays private and syncs live.
+            </p>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="w-full shrink-0 text-center px-2 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-terracottaSoft border border-terracotta/25 flex items-center justify-center text-terracotta float-gentle">
+              <i data-lucide="dices" class="w-7 h-7"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-medium text-espresso">Spin &amp; React</h2>
+            <p class="text-sm text-espressoSoft leading-relaxed max-w-xs mx-auto">
+              Use Vibe Roulette, react with emojis, and customize your colors.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dots + Navigation -->
+      <div class="px-5 sm:px-7 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-6 flex items-center justify-between gap-3 border-t border-borderWarm">
+        <div class="flex items-center gap-1" role="tablist" aria-label="Tutorial slides">
+          <button type="button" data-tutorial-dot="0" aria-label="Slide 1" class="min-w-[44px] min-h-[44px] flex items-center justify-center active:scale-95 transition-transform">
+            <span class="tutorial-dot w-2.5 h-2.5 rounded-full bg-espresso transition-all"></span>
+          </button>
+          <button type="button" data-tutorial-dot="1" aria-label="Slide 2" class="min-w-[44px] min-h-[44px] flex items-center justify-center active:scale-95 transition-transform">
+            <span class="tutorial-dot w-2.5 h-2.5 rounded-full bg-borderDeep transition-all"></span>
+          </button>
+          <button type="button" data-tutorial-dot="2" aria-label="Slide 3" class="min-w-[44px] min-h-[44px] flex items-center justify-center active:scale-95 transition-transform">
+            <span class="tutorial-dot w-2.5 h-2.5 rounded-full bg-borderDeep transition-all"></span>
+          </button>
+        </div>
+
+        <button
+          id="tutorialNextBtn"
+          type="button"
+          class="min-h-[44px] px-6 py-2.5 rounded-full bg-espresso hover:opacity-90 text-cream text-sm font-medium shadow-sm transition-all active:scale-95"
+        >
+          Next
+        </button>
       </div>
     </div>
   </div>
@@ -1468,6 +1663,24 @@
         };
       }
 
+      function normalizeHexColor(val, fallback) {
+        if (typeof val !== 'string') return fallback;
+        const trimmed = val.trim();
+        return /^#[0-9a-fA-F]{6}$/.test(trimmed) ? trimmed.toUpperCase() : fallback;
+      }
+
+      function normalizeCustomColors(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        if (!raw.bg && !raw.card && !raw.accent && !raw.accent2 && !raw.ink) return null;
+        return {
+          bg: normalizeHexColor(raw.bg, '#FAF8F5'),
+          card: normalizeHexColor(raw.card, '#FFFFFF'),
+          accent: normalizeHexColor(raw.accent, '#C86D51'),
+          accent2: normalizeHexColor(raw.accent2, '#6E8275'),
+          ink: normalizeHexColor(raw.ink, '#2C2621'),
+        };
+      }
+
       function normalizeGroup(raw, fallbackId = null) {
         if (!raw || typeof raw !== 'object') return null;
         const id = typeof raw.id === 'string' && raw.id.trim()
@@ -1477,6 +1690,7 @@
           ? raw.title.trim().slice(0, 60)
           : 'Our 2027 Edit';
         const theme = THEMES[raw.theme] ? raw.theme : 'daydream-cream';
+        const customColors = normalizeCustomColors(raw.customColors);
         const wishes = Array.isArray(raw.wishes)
           ? raw.wishes.map(normalizeWish).filter(Boolean)
           : [];
@@ -1484,6 +1698,7 @@
           id,
           title,
           theme,
+          customColors,
           wishes,
           updatedAt: raw.updatedAt || new Date().toISOString(),
         };
@@ -1560,6 +1775,7 @@
           return {
             title: group.title,
             theme: group.theme,
+            customColors: group.customColors || null,
             updatedAt: group.updatedAt || new Date().toISOString(),
             wishes: wishesMap,
           };
@@ -1582,6 +1798,7 @@
             id: groupId,
             title: data.title,
             theme: data.theme,
+            customColors: data.customColors || null,
             updatedAt: data.updatedAt,
             wishes: wishesArr,
           }, groupId);
@@ -1599,6 +1816,7 @@
                 id: g.id,
                 title: g.title,
                 theme: g.theme,
+                customColors: g.customColors || null,
                 wishCount: g.wishes.length,
               });
             }
@@ -1761,6 +1979,22 @@
       const settingsThemeGrid = document.getElementById('settingsThemeGrid');
       const settingsGroupIdLabel = document.getElementById('settingsGroupIdLabel');
       const deleteGroupBtn = document.getElementById('deleteGroupBtn');
+      const customColorBgInput = document.getElementById('customColorBg');
+      const customColorCardInput = document.getElementById('customColorCard');
+      const customColorAccentInput = document.getElementById('customColorAccent');
+      const customColorAccent2Input = document.getElementById('customColorAccent2');
+      const customColorInkInput = document.getElementById('customColorInk');
+      const resetCustomThemeBtn = document.getElementById('resetCustomThemeBtn');
+
+      // Quick Tutorial Modal refs
+      const openTutorialBtn = document.getElementById('openTutorialBtn');
+      const tutorialModal = document.getElementById('tutorialModal');
+      const closeTutorialBtn = document.getElementById('closeTutorialBtn');
+      const tutorialSwipeArea = document.getElementById('tutorialSwipeArea');
+      const tutorialSlidesEl = document.getElementById('tutorialSlides');
+      const tutorialNextBtn = document.getElementById('tutorialNextBtn');
+      const tutorialDotBtns = document.querySelectorAll('[data-tutorial-dot]');
+      const tutorialDots = document.querySelectorAll('.tutorial-dot');
 
       // Share Group Modal refs
       const shareGroupModal = document.getElementById('shareGroupModal');
@@ -1878,11 +2112,13 @@
             const currentSerialized = JSON.stringify({
               title: activeGroup.title,
               theme: activeGroup.theme,
+              customColors: activeGroup.customColors || null,
               wishes: activeGroup.wishes,
             });
             const remoteSerialized = JSON.stringify({
               title: remoteGroup.title,
               theme: remoteGroup.theme,
+              customColors: remoteGroup.customColors || null,
               wishes: remoteGroup.wishes,
             });
 
@@ -1899,15 +2135,100 @@
         }
       }
 
-      function applyTheme(themeId) {
+      const CUSTOM_CSS_VARS = [
+        '--bg', '--card', '--accent', '--accent-2', '--ink',
+        '--rgb-cream', '--rgb-surface', '--rgb-primary', '--rgb-secondary', '--rgb-espresso',
+        '--rgb-ink-soft', '--rgb-ink-muted',
+        '--rgb-primary-dark', '--rgb-primary-soft',
+        '--rgb-secondary-dark', '--rgb-secondary-soft',
+        '--rgb-border-warm', '--rgb-border-deep',
+      ];
+
+      function hexToRgbObj(hex) {
+        const clean = String(hex || '').replace('#', '');
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 44, g: 38, b: 33 };
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16),
+        };
+      }
+
+      function mixRgbObj(a, b, weightB) {
+        const w = Math.max(0, Math.min(1, weightB));
+        return {
+          r: Math.round(a.r * (1 - w) + b.r * w),
+          g: Math.round(a.g * (1 - w) + b.g * w),
+          b: Math.round(a.b * (1 - w) + b.b * w),
+        };
+      }
+
+      function rgbTuple(c) {
+        return `${c.r} ${c.g} ${c.b}`;
+      }
+
+      function getActivePaletteSwatches() {
+        const cc = activeGroup?.customColors;
+        if (cc) {
+          return [cc.bg, cc.ink, cc.accent, cc.accent2, cc.card];
+        }
+        const theme = THEMES[activeGroup?.theme] || THEMES['daydream-cream'];
+        return [...theme.swatches, '#FFFFFF'];
+      }
+
+      function applyTheme(themeId, customColors = null) {
         const valid = THEMES[themeId] ? themeId : 'daydream-cream';
-        document.documentElement.setAttribute('data-theme', valid);
+        const root = document.documentElement;
+        root.setAttribute('data-theme', valid);
+
+        const cc = normalizeCustomColors(customColors);
+        if (!cc) {
+          CUSTOM_CSS_VARS.forEach((v) => root.style.removeProperty(v));
+          return;
+        }
+
+        const bgRgb = hexToRgbObj(cc.bg);
+        const cardRgb = hexToRgbObj(cc.card);
+        const accentRgb = hexToRgbObj(cc.accent);
+        const accent2Rgb = hexToRgbObj(cc.accent2);
+        const inkRgb = hexToRgbObj(cc.ink);
+
+        root.style.setProperty('--bg', cc.bg);
+        root.style.setProperty('--card', cc.card);
+        root.style.setProperty('--accent', cc.accent);
+        root.style.setProperty('--accent-2', cc.accent2);
+        root.style.setProperty('--ink', cc.ink);
+
+        root.style.setProperty('--rgb-cream', rgbTuple(bgRgb));
+        root.style.setProperty('--rgb-surface', rgbTuple(cardRgb));
+        root.style.setProperty('--rgb-primary', rgbTuple(accentRgb));
+        root.style.setProperty('--rgb-secondary', rgbTuple(accent2Rgb));
+        root.style.setProperty('--rgb-espresso', rgbTuple(inkRgb));
+
+        root.style.setProperty('--rgb-ink-soft', rgbTuple(mixRgbObj(inkRgb, bgRgb, 0.28)));
+        root.style.setProperty('--rgb-ink-muted', rgbTuple(mixRgbObj(inkRgb, bgRgb, 0.48)));
+        root.style.setProperty('--rgb-primary-dark', rgbTuple(mixRgbObj(accentRgb, inkRgb, 0.18)));
+        root.style.setProperty('--rgb-primary-soft', rgbTuple(mixRgbObj(accentRgb, cardRgb, 0.84)));
+        root.style.setProperty('--rgb-secondary-dark', rgbTuple(mixRgbObj(accent2Rgb, inkRgb, 0.18)));
+        root.style.setProperty('--rgb-secondary-soft', rgbTuple(mixRgbObj(accent2Rgb, cardRgb, 0.84)));
+        root.style.setProperty('--rgb-border-warm', rgbTuple(mixRgbObj(bgRgb, inkRgb, 0.12)));
+        root.style.setProperty('--rgb-border-deep', rgbTuple(mixRgbObj(bgRgb, inkRgb, 0.22)));
+      }
+
+      function syncCustomColorInputs() {
+        const theme = THEMES[activeGroup?.theme] || THEMES['daydream-cream'];
+        const cc = activeGroup?.customColors;
+        if (customColorBgInput) customColorBgInput.value = cc ? cc.bg : theme.swatches[0];
+        if (customColorCardInput) customColorCardInput.value = cc ? cc.card : '#FFFFFF';
+        if (customColorAccentInput) customColorAccentInput.value = cc ? cc.accent : theme.swatches[2];
+        if (customColorAccent2Input) customColorAccent2Input.value = cc ? cc.accent2 : theme.swatches[3];
+        if (customColorInkInput) customColorInkInput.value = cc ? cc.ink : theme.swatches[1];
       }
 
       function fireConfetti(options = {}) {
         if (typeof confetti !== 'function') return;
-        const theme = THEMES[activeGroup?.theme] || THEMES['daydream-cream'];
-        const colors = [...theme.swatches, '#FFFFFF'];
+        const swatches = getActivePaletteSwatches();
+        const colors = [...swatches.slice(0, 4), '#FFFFFF'];
         confetti(Object.assign({
           particleCount: 70,
           spread: 68,
@@ -2141,19 +2462,20 @@
         groupSwitcherListEl.innerHTML = groups.map((g) => {
           const isActive = activeGroup && g.id === activeGroup.id;
           const themeObj = THEMES[g.theme] || THEMES['daydream-cream'];
+          const dotColor = g.customColors ? g.customColors.accent : themeObj.swatches[2];
           return `
             <button
               type="button"
               role="tab"
               aria-selected="${isActive ? 'true' : 'false'}"
               data-switch-group="${escapeHtml(g.id)}"
-              class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center gap-2 transition-all active:scale-[0.98] shrink-0 ${
+              class="min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap inline-flex items-center gap-2 transition-all active:scale-95 shrink-0 ${
                 isActive
                   ? 'bg-espresso text-cream shadow-sm'
                   : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
               }"
             >
-              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40" style="background-color: ${themeObj.swatches[2]}"></span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40" style="background-color: ${dotColor}"></span>
               <span class="max-w-[140px] truncate">${escapeHtml(g.title)}</span>
               <span class="text-[10px] opacity-75 tabular-nums">${g.wishCount}</span>
             </button>
@@ -2168,7 +2490,7 @@
             <button
               type="button"
               ${dataAttr}="${theme.id}"
-              class="min-h-[44px] p-3 rounded-2xl border text-left transition-all active:scale-[0.98] flex items-center justify-between gap-2 ${
+              class="min-h-[44px] p-3 rounded-2xl border text-left transition-all active:scale-95 flex items-center justify-between gap-2 ${
                 active
                   ? 'bg-terracottaSoft/70 border-terracotta shadow-sm'
                   : 'bg-cream border-borderWarm hover:border-borderDeep'
@@ -2196,7 +2518,7 @@
             <button
               type="button"
               data-filter-mood="${mood}"
-              class="snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all active:scale-[0.98] ${
+              class="snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all active:scale-95 ${
                 active
                   ? 'bg-espresso text-cream shadow-sm'
                   : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
@@ -2211,7 +2533,7 @@
             <button
               type="button"
               data-filter-budget="${budget}"
-              class="snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all active:scale-[0.98] ${
+              class="snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all active:scale-95 ${
                 active
                   ? 'bg-espresso text-cream shadow-sm'
                   : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
@@ -2264,7 +2586,7 @@
                   data-emoji="${emoji}"
                   aria-pressed="${reacted ? 'true' : 'false'}"
                   aria-label="React with ${emoji}"
-                  class="min-h-[36px] sm:min-h-[34px] px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 border transition-all active:scale-[0.94] ${
+                  class="min-h-[44px] min-w-[44px] px-3 py-1.5 rounded-full text-xs inline-flex items-center justify-center gap-1 border transition-all active:scale-95 ${
                     reacted
                       ? 'bg-terracottaSoft border-terracotta/40 text-espresso font-semibold shadow-sm'
                       : 'bg-cream/80 border-borderWarm text-espressoSoft hover:border-borderDeep hover:bg-cream'
@@ -2495,7 +2817,10 @@
       }
 
       function renderBoard() {
-        applyTheme(activeGroup.theme);
+        applyTheme(activeGroup.theme, activeGroup.customColors);
+        if (groupSettingsModal.classList.contains('open')) {
+          syncCustomColorInputs();
+        }
         if (document.activeElement !== boardTitleEl) {
           boardTitleEl.textContent = activeGroup.title;
         }
@@ -2792,8 +3117,8 @@
       // 11. Modals (Add Wish, New Group, Group Settings, Share + QR)
       // =========================================================================
       function closeAllModals() {
-        [addWishModal, newGroupModal, groupSettingsModal, shareGroupModal].forEach((m) => {
-          m.classList.remove('open');
+        [addWishModal, newGroupModal, groupSettingsModal, shareGroupModal, tutorialModal].forEach((m) => {
+          if (m) m.classList.remove('open');
         });
         document.body.style.overflow = '';
       }
@@ -2802,7 +3127,7 @@
         selectedModalBudget = budget;
         budgetOpts.forEach((btn) => {
           const active = btn.dataset.budget === budget;
-          btn.className = `budget-opt min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] ${
+          btn.className = `budget-opt min-h-[44px] py-2 rounded-xl text-xs font-semibold transition-all active:scale-95 ${
             active
               ? 'bg-white text-espresso shadow-sm'
               : 'text-espressoMuted hover:text-espresso'
@@ -2841,7 +3166,8 @@
       function openGroupSettingsModal() {
         settingsGroupNameInput.value = activeGroup.title;
         settingsGroupIdLabel.textContent = activeGroup.id;
-        renderThemeOptions(settingsThemeGrid, activeGroup.theme, 'data-settings-theme');
+        renderThemeOptions(settingsThemeGrid, activeGroup.customColors ? '' : activeGroup.theme, 'data-settings-theme');
+        syncCustomColorInputs();
 
         const canDelete = GroupStore.listGroups().length > 1;
         deleteGroupBtn.classList.toggle('hidden', !canDelete);
@@ -2853,7 +3179,7 @@
       function renderQRInto(containerEl, url, size) {
         containerEl.innerHTML = '';
         const theme = THEMES[activeGroup.theme] || THEMES['daydream-cream'];
-        const darkColor = theme.swatches[1] || '#2C2621';
+        const darkColor = activeGroup.customColors?.ink || theme.swatches[1] || '#2C2621';
 
         if (typeof window.QRCode === 'function') {
           try {
@@ -2905,7 +3231,10 @@
 
       function downloadInviteCardPng() {
         const theme = THEMES[activeGroup.theme] || THEMES['daydream-cream'];
-        const [bgHex, inkHex, primaryHex, secondaryHex] = theme.swatches;
+        const cc = activeGroup.customColors;
+        const [bgHex, inkHex, primaryHex, secondaryHex] = cc
+          ? [cc.bg, cc.ink, cc.accent, cc.accent2]
+          : theme.swatches;
 
         const canvas = document.createElement('canvas');
         const W = 720;
