@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our 2027 Edit — Collaborative Bucket List & Wishlist</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            surface: '#FFFFFF',
+            borderWarm: '#EAE5DC',
+            borderDeep: '#DDD5C7',
+            espresso: '#2C2621',
+            espressoSoft: '#5C5249',
+            espressoMuted: '#8B8075',
+            terracotta: '#C86D51',
+            terracottaDark: '#B35D43',
+            terracottaSoft: '#F6EAE5',
+            sage: '#6E8275',
+            sageDark: '#5B6E62',
+            sageSoft: '#ECF1EE',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 1px 2px rgba(44, 38, 33, 0.03), 0 8px 28px -12px rgba(44, 38, 33, 0.07)',
+            editorialHover: '0 2px 6px rgba(44, 38, 33, 0.04), 0 14px 34px -12px rgba(44, 38, 33, 0.11)',
+            modal: '0 24px 70px -20px rgba(44, 38, 33, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      color: #2C2621;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(200, 109, 81, 0.06), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 95% 10%, rgba(110, 130, 117, 0.055), transparent 60%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DDD5C7;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C9BFAE;
+    }
+
+    /* Editable Board Title */
+    #boardTitle {
+      outline: none;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      border-radius: 6px;
+    }
+    #boardTitle:hover {
+      border-bottom-color: #DDD5C7;
+    }
+    #boardTitle:focus {
+      border-bottom-color: #C86D51;
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Card entrance animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-enter {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Capsule frosted overlay */
+    .capsule-frosted {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(246, 234, 229, 0.72));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Capsule unlock reveal animation */
+    @keyframes capsuleReveal {
+      0% {
+        opacity: 0.4;
+        transform: scale(0.97);
+        filter: blur(6px);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(1.015);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
+    }
+    .capsule-revealed-anim {
+      animation: capsuleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Memory card unlock animation */
+    @keyframes memoryOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .memory-unlock-anim {
+      animation: memoryOpen 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Roulette highlight states */
+    .roulette-scanning {
+      border-color: #C86D51 !important;
+      box-shadow: 0 0 0 2px rgba(200, 109, 81, 0.25), 0 12px 30px -12px rgba(200, 109, 81, 0.25) !important;
+      transform: translateY(-2px);
+    }
+    @keyframes winnerPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(200, 109, 81, 0.45), 0 16px 38px -12px rgba(200, 109, 81, 0.32);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(200, 109, 81, 0.14), 0 20px 42px -12px rgba(200, 109, 81, 0.38);
+      }
+    }
+    .roulette-winner {
+      border-color: #C86D51 !important;
+      animation: winnerPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast animation */
+    .toast-el {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-el.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom checkbox check transition */
+    .wish-checkbox {
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .wish-checkbox:active {
+      transform: scale(0.9);
+    }
+
+    /* Subtle filter scrollbar hiding on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Switch toggle */
+    .toggle-track {
+      transition: background-color 0.2s ease;
+    }
+    .toggle-thumb {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input:checked + .toggle-track {
+      background-color: #C86D51;
+    }
+    input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(18px);
+    }
+  </style>
+</head>
+<body class="selection:bg-terracottaSoft selection:text-espresso">
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Top Editorial Bar -->
+    <header class="mb-10 sm:mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-borderWarm">
+        <!-- Brand / Eyebrow -->
+        <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-espressoMuted font-medium">
+          <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+          <span>2027 Edition · Shared Board</span>
+          <span id="sharedBadge" class="hidden ml-1 px-2 py-0.5 rounded-full bg-sageSoft text-sageDark tracking-normal normal-case text-[11px] font-medium">
+            Synced via link
+          </span>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="shareBoardBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface border border-borderWarm hover:border-borderDeep text-espresso text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="share-2" class="w-4 h-4 text-espressoSoft"></i>
+            <span>Share Board</span>
+          </button>
+
+          <button
+            id="openAddModalBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Wish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable Title + Countdown Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-8 sm:pt-10">
+        <!-- Title Block -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 group max-w-full">
+            <h1
+              id="boardTitle"
+              contenteditable="true"
+              spellcheck="false"
+              title="Click to rename your board"
+              aria-label="Editable board title"
+              class="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-espresso leading-[1.12] px-1 -ml-1"
+            >Our 2027 Edit</h1>
+            <button
+              id="editTitleHint"
+              type="button"
+              aria-label="Rename board"
+              class="opacity-40 group-hover:opacity-100 transition-opacity p-1.5 rounded-full hover:bg-surface text-espressoMuted hover:text-terracotta shrink-0"
+            >
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p class="mt-3 text-espressoSoft text-base sm:text-[17px] leading-relaxed max-w-xl">
+            A calm, shared collection of adventures, rituals, and sealed future-self memories for the year ahead.
+          </p>
+
+          <!-- Subtle Progress Meta -->
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-espressoMuted">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-terracotta"></i>
+              <strong id="statTotal" class="text-espresso font-semibold">0</strong> wishes
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-sage"></i>
+              <strong id="statCompleted" class="text-espresso font-semibold">0</strong> completed
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-espressoSoft"></i>
+              <strong id="statCapsules" class="text-espresso font-semibold">0</strong> sealed
+            </span>
+            <div class="flex items-center gap-2 ml-auto sm:ml-2">
+              <div class="w-24 h-1.5 bg-borderWarm rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <span id="statPercent" class="tabular-nums font-medium text-espressoSoft">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-surface border border-borderWarm rounded-2xl p-5 sm:p-6 shadow-editorial">
+            <div class="flex items-center justify-between mb-3.5">
+              <span id="countdownLabel" class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">
+                Countdown to 2027
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-sage">
+                <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span>
+                Jan 1, 2027
+              </span>
+            </div>
+            <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+                <div id="cdDays" class="font-serif text-2xl sm:text-3xl font-medium text-espresso tabular-nums leading-none">00</div>
+                <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Days</div>
+              </div>
+              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+                <div id="cdHours" class="font-serif text-2xl sm:text-3xl font-medium text-espresso tabular-nums leading-none">00</div>
+                <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Hrs</div>
+              </div>
+              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+                <div id="cdMinutes" class="font-serif text-2xl sm:text-3xl font-medium text-espresso tabular-nums leading-none">00</div>
+                <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Min</div>
+              </div>
+              <div class="bg-cream rounded-xl py-2.5 px-1 border border-borderWarm/70">
+                <div id="cdSeconds" class="font-serif text-2xl sm:text-3xl font-medium text-terracotta tabular-nums leading-none">00</div>
+                <div class="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-espressoMuted">Sec</div>
+              </div>
+            </div>
+            <div id="countdownCelebration" class="hidden py-2 text-center">
+              <p class="font-serif italic text-xl text-espresso">Happy 2027 — let’s make it unforgettable.</p>
+              <p class="text-xs text-espressoMuted mt-1">Check off wishes as you go to unlock your sealed predictions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Vibe Roulette & Filter Bar -->
+    <section class="bg-surface border border-borderWarm rounded-2xl p-4 sm:p-5 shadow-editorial mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Filters -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 min-w-0">
+          <!-- Mood Filter -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-espressoMuted font-semibold shrink-0 mr-1">Mood</span>
+            <div id="moodFilters" class="flex items-center gap-1.5 shrink-0"></div>
+          </div>
+
+          <span class="hidden sm:inline-block w-px h-5 bg-borderWarm shrink-0"></span>
+
+          <!-- Budget Filter -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-espressoMuted font-semibold shrink-0 mr-1">Budget</span>
+            <div id="budgetFilters" class="flex items-center gap-1.5 shrink-0"></div>
+          </div>
+        </div>
+
+        <!-- Spin Vibe Roulette CTA -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="clearFiltersBtn"
+            type="button"
+            class="hidden text-xs font-medium text-espressoMuted hover:text-espresso px-2.5 py-2 rounded-full transition-colors"
+          >
+            Reset
+          </button>
+          <button
+            id="spinRouletteBtn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-medium shadow-sm hover:shadow transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="dices" class="w-4 h-4"></i>
+            <span>Spin Vibe Roulette</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Roulette Result Banner -->
+      <div id="rouletteBanner" class="hidden mt-4 pt-4 border-t border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.15em] font-semibold text-terracotta">Your Next Outing</p>
+            <p id="rouletteWinnerText" class="text-sm font-medium text-espresso"></p>
+          </div>
+        </div>
+        <button
+          id="dismissRouletteBtn"
+          type="button"
+          class="text-xs font-medium text-espressoMuted hover:text-espresso px-3 py-1.5 rounded-full border border-borderWarm hover:border-borderDeep transition-colors self-start sm:self-center"
+        >
+          Clear highlight
+        </button>
+      </div>
+    </section>
+
+    <!-- Wish Cards Grid -->
+    <main>
+      <div id="wishGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-surface border border-borderWarm border-dashed rounded-2xl py-16 px-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-cream border border-borderWarm flex items-center justify-center mb-4">
+          <i data-lucide="compass" class="w-5 h-5 text-espressoMuted"></i>
+        </div>
+        <h3 class="font-serif text-2xl text-espresso font-medium">No wishes match this vibe yet</h3>
+        <p class="mt-2 text-sm text-espressoMuted max-w-sm mx-auto">
+          Try widening your mood or budget filters, or add a fresh idea for 2027.
+        </p>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <button
+            id="emptyResetBtn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-cream border border-borderWarm text-sm font-medium text-espresso hover:border-borderDeep transition-colors"
+          >
+            Show all wishes
+          </button>
+          <button
+            id="emptyAddBtn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-[#3B332C] transition-colors"
+          >
+            Add a wish
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Subtle Board Footer Controls -->
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-espressoMuted px-1">
+      <p class="inline-flex items-center gap-1.5">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage"></i>
+        Saved automatically in your browser · Shareable via URL hash
+      </p>
+      <button
+        id="resetDemoBtn"
+        type="button"
+        class="hover:text-terracotta underline underline-offset-4 decoration-borderDeep hover:decoration-terracotta transition-colors"
+      >
+        Restore demo wishes
+      </button>
+    </div>
+
+    <!-- Support the Creator Footer Card -->
+    <footer class="mt-12">
+      <div class="bg-surface border border-borderWarm rounded-3xl p-7 sm:p-9 shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-lg">
+          <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-terracotta mb-2">Support the Creator</p>
+          <h2 class="font-serif text-2xl sm:text-[28px] font-medium text-espresso leading-tight">
+            Built free for everyone’s 2027 dreams.
+          </h2>
+          <p class="mt-2 text-sm text-espressoSoft leading-relaxed">
+            No accounts, no ads, no paywalls—just a thoughtful place to plan the year with the people you love. If this brought you a spark of joy, feel free to explore my work or leave a coffee.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <a
+            href="https://daanyaalkellerman.co.za"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium transition-all hover:shadow active:scale-[0.98]"
+          >
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>View My Portfolio</span>
+          </a>
+          <a
+            href="https://paypal.me/daanyaalkellerman"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-terracottaSoft hover:bg-[#EEDCD5] border border-terracotta/25 text-terracottaDark text-sm font-medium transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="heart" class="w-4 h-4"></i>
+            <span>Support via PayPal</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add Wish Modal -->
+  <div
+    id="addWishModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/40 backdrop-blur-[3px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-panel w-full max-w-lg bg-surface border border-borderWarm rounded-3xl shadow-modal max-h-[92vh] overflow-y-auto">
+      <div class="sticky top-0 bg-surface/95 backdrop-blur px-6 sm:px-7 pt-6 pb-4 border-b border-borderWarm flex items-center justify-between z-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espressoMuted">New Entry</p>
+          <h2 id="modalTitle" class="font-serif text-2xl font-medium text-espresso mt-0.5">Add a 2027 Wish</h2>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close modal"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-espressoMuted hover:text-espresso hover:bg-cream transition-colors"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="addWishForm" class="px-6 sm:px-7 py-5 space-y-5">
+        <!-- Title -->
+        <div>
+          <label for="wishTitleInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+            Wish Title <span class="text-terracotta">*</span>
+          </label>
+          <input
+            id="wishTitleInput"
+            type="text"
+            required
+            maxlength="120"
+            placeholder="e.g., Sunset picnic overlooking the coast"
+            class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+          />
+        </div>
+
+        <!-- Category & Mood -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="wishCategoryInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+              Category
+            </label>
+            <select
+              id="wishCategoryInput"
+              class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso transition-colors"
+            >
+              <option value="Adventure">Adventure</option>
+              <option value="Food">Food</option>
+              <option value="Creative">Creative</option>
+              <option value="Wellness">Wellness</option>
+              <option value="Milestone">Milestone</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="wishMoodInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+              Mood Tag
+            </label>
+            <select
+              id="wishMoodInput"
+              class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso transition-colors"
+            >
+              <option value="Chill">Chill</option>
+              <option value="Chaotic">Chaotic</option>
+              <option value="Romantic">Romantic</option>
+              <option value="Solo">Solo</option>
+              <option value="Group">Group</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Budget & Added By -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+              Budget Tier
+            </label>
+            <div id="budgetRadioGroup" class="grid grid-cols-4 gap-1.5 bg-cream p-1 rounded-xl border border-borderWarm">
+              <button type="button" data-budget="Free" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all bg-white text-espresso shadow-sm">Free</button>
+              <button type="button" data-budget="$" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all text-espressoMuted hover:text-espresso">$</button>
+              <button type="button" data-budget="$$" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all text-espressoMuted hover:text-espresso">$$</button>
+              <button type="button" data-budget="$$$" class="budget-opt py-2 rounded-lg text-xs font-semibold transition-all text-espressoMuted hover:text-espresso">$$$</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="wishAddedByInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft mb-2">
+              Added By
+            </label>
+            <input
+              id="wishAddedByInput"
+              type="text"
+              maxlength="40"
+              placeholder="Your name"
+              class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso placeholder:text-espressoMuted/70 transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Lock as Mystery Capsule Toggle -->
+        <label for="wishMysteryToggle" class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-cream border border-borderWarm cursor-pointer hover:border-borderDeep transition-colors">
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-full bg-terracottaSoft text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <span class="block text-sm font-semibold text-espresso">Lock as Mystery Capsule</span>
+              <span class="block text-xs text-espressoMuted mt-0.5 leading-relaxed">
+                Hides the wish behind frosted glass showing only your name and mood until someone unlocks it.
+              </span>
+            </div>
+          </div>
+          <div class="relative shrink-0 mt-1">
+            <input id="wishMysteryToggle" type="checkbox" class="sr-only" />
+            <div class="toggle-track w-11 h-6 bg-borderDeep rounded-full relative">
+              <div class="toggle-thumb w-5 h-5 bg-white rounded-full shadow-sm absolute top-0.5 left-0.5"></div>
+            </div>
+          </div>
+        </label>
+
+        <!-- Future-Self Prediction -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="wishPredictionInput" class="block text-xs font-semibold uppercase tracking-[0.12em] text-espressoSoft">
+              Future-Self Prediction <span class="font-normal normal-case tracking-normal text-espressoMuted">(optional)</span>
+            </label>
+            <span class="inline-flex items-center gap-1 text-[11px] text-sage font-medium">
+              <i data-lucide="mail" class="w-3 h-3"></i>
+              Unlocks on completion
+            </span>
+          </div>
+          <textarea
+            id="wishPredictionInput"
+            rows="3"
+            maxlength="300"
+            placeholder="Write a note to your future self — e.g., “We’ll definitely laugh about getting lost on the way there.”"
+            class="w-full px-4 py-3 rounded-xl bg-cream border border-borderWarm focus:border-terracotta focus:bg-white focus:outline-none text-sm text-espresso placeholder:text-espressoMuted/70 resize-none transition-colors leading-relaxed"
+          ></textarea>
+        </div>
+
+        <!-- Submit Row -->
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            id="cancelModalBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-full text-sm font-medium text-espressoSoft hover:text-espresso hover:bg-cream transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-espresso hover:bg-[#3B332C] text-cream text-sm font-medium shadow-sm transition-all active:scale-[0.98]"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Save Wish</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-md"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'edit2027_board_state_v1';
+      const AUTHOR_KEY = 'edit2027_last_author_v1';
+      const MOODS = ['All', 'Chill', 'Chaotic', 'Romantic', 'Solo', 'Group'];
+      const BUDGETS = ['All', 'Free', '$', '$$', '$$$'];
+
+      const CATEGORY_META = {
+        Adventure: { icon: 'mountain', className: 'bg-sageSoft text-sageDark' },
+        Food: { icon: 'utensils', className: 'bg-terracottaSoft text-terracottaDark' },
+        Creative: { icon: 'palette', className: 'bg-[#F2EFE9] text-[#5B5046]' },
+        Wellness: { icon: 'leaf', className: 'bg-sageSoft text-sageDark' },
+        Milestone: { icon: 'flag', className: 'bg-[#F4ECE0] text-[#7A5934]' },
+      };
+
+      const MOOD_ICONS = {
+        Chill: 'coffee',
+        Chaotic: 'zap',
+        Romantic: 'heart',
+        Solo: 'headphones',
+        Group: 'users',
+      };
+
+      const DEFAULT_WISHES = [
+        {
+          id: 'demo-1',
+          title: 'Watch the sunrise from a hilltop with thermoses of spiced coffee',
+          category: 'Adventure',
+          mood: 'Chill',
+          budget: 'Free',
+          addedBy: 'Daanyaal',
+          isMystery: false,
+          isRevealed: true,
+          prediction: 'We will definitely snooze the first alarm, pack way too many pastries, and somehow arrive right as the sky turns apricot.',
+          isCompleted: false,
+          completedAt: null,
+          createdAt: '2026-12-28T09:00:00Z',
+        },
+        {
+          id: 'demo-2',
+          title: 'Host a candlelit handmade pasta & vinyl night for six',
+          category: 'Food',
+          mood: 'Group',
+          budget: '$$',
+          addedBy: 'Maya',
+          isMystery: false,
+          isRevealed: true,
+          prediction: '',
+          isCompleted: false,
+          completedAt: null,
+          createdAt: '2026-12-28T14:20:00Z',
+        },
+        {
+          id: 'demo-3',
+          title: 'Book a spontaneous coastal train ride with no set itinerary',
+          category: 'Adventure',
+          mood: 'Romantic',
+          budget: '$$',
+          addedBy: 'Sam',
+          isMystery: true,
+          isRevealed: false,
+          prediction: 'I bet we abandon the map in the first hour and stumble onto the coziest bookshop by the harbor.',
+          isCompleted: false,
+          completedAt: null,
+          createdAt: '2026-12-29T11:10:00Z',
+        },
+        {
+          id: 'demo-4',
+          title: 'Shoot one roll of 35mm film each season and print a 2027 zine',
+          category: 'Creative',
+          mood: 'Solo',
+          budget: '$',
+          addedBy: 'Elena',
+          isMystery: false,
+          isRevealed: true,
+          prediction: '',
+          isCompleted: false,
+          completedAt: null,
+          createdAt: '2026-12-29T17:45:00Z',
+        },
+      ];
+
+      // App State
+      let state = {
+        title: 'Our 2027 Edit',
+        wishes: [],
+      };
+      let activeMood = 'All';
+      let activeBudget = 'All';
+      let selectedModalBudget = 'Free';
+      let rouletteWinnerId = null;
+      let isSpinning = false;
+      let recentlyRevealedId = null;
+      let recentlyUnlockedMemoryId = null;
+      let lastDeleted = null;
+
+      // DOM References
+      const boardTitleEl = document.getElementById('boardTitle');
+      const editTitleHintBtn = document.getElementById('editTitleHint');
+      const sharedBadgeEl = document.getElementById('sharedBadge');
+      const shareBoardBtn = document.getElementById('shareBoardBtn');
+      const openAddModalBtn = document.getElementById('openAddModalBtn');
+      const wishGridEl = document.getElementById('wishGrid');
+      const emptyStateEl = document.getElementById('emptyState');
+      const moodFiltersEl = document.getElementById('moodFilters');
+      const budgetFiltersEl = document.getElementById('budgetFilters');
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      const spinRouletteBtn = document.getElementById('spinRouletteBtn');
+      const rouletteBannerEl = document.getElementById('rouletteBanner');
+      const rouletteWinnerTextEl = document.getElementById('rouletteWinnerText');
+      const dismissRouletteBtn = document.getElementById('dismissRouletteBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const emptyAddBtn = document.getElementById('emptyAddBtn');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+      const statTotalEl = document.getElementById('statTotal');
+      const statCompletedEl = document.getElementById('statCompleted');
+      const statCapsulesEl = document.getElementById('statCapsules');
+      const statPercentEl = document.getElementById('statPercent');
+      const progressBarEl = document.getElementById('progressBar');
+
+      // Modal refs
+      const addWishModal = document.getElementById('addWishModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const addWishForm = document.getElementById('addWishForm');
+      const wishTitleInput = document.getElementById('wishTitleInput');
+      const wishCategoryInput = document.getElementById('wishCategoryInput');
+      const wishMoodInput = document.getElementById('wishMoodInput');
+      const wishAddedByInput = document.getElementById('wishAddedByInput');
+      const wishMysteryToggle = document.getElementById('wishMysteryToggle');
+      const wishPredictionInput = document.getElementById('wishPredictionInput');
+      const budgetOpts = document.querySelectorAll('.budget-opt');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // Countdown refs
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const countdownGrid = document.getElementById('countdownGrid');
+      const countdownCelebration = document.getElementById('countdownCelebration');
+      const countdownLabel = document.getElementById('countdownLabel');
+
+      // Helpers
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function generateId() {
+        return 'w-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function formatMemoryDate(iso) {
+        if (!iso) return 'Just now';
+        try {
+          return new Date(iso).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          });
+        } catch {
+          return '2027';
+        }
+      }
+
+      function fireConfetti(options = {}) {
+        if (typeof confetti !== 'function') return;
+        const colors = ['#C86D51', '#6E8275', '#E6B89C', '#D8CFC2', '#2C2621'];
+        confetti(Object.assign({
+          particleCount: 70,
+          spread: 68,
+          origin: { y: 0.65 },
+          colors,
+          ticks: 180,
+          scalar: 0.95,
+        }, options));
+      }
+
+      // Base64 UTF-8 safe encode / decode for URL hash
+      function encodeStateToHash(data) {
+        const json = JSON.stringify(data);
+        const bytes = new TextEncoder().encode(json);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeStateFromHash(hashValue) {
+        let base64 = hashValue.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      }
+
+      function normalizeState(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const title = typeof raw.title === 'string' && raw.title.trim()
+          ? raw.title.trim().slice(0, 80)
+          : 'Our 2027 Edit';
+        if (!Array.isArray(raw.wishes)) return null;
+        const wishes = raw.wishes
+          .filter((w) => w && typeof w === 'object' && typeof w.title === 'string')
+          .map((w) => ({
+            id: typeof w.id === 'string' ? w.id : generateId(),
+            title: w.title.slice(0, 140),
+            category: CATEGORY_META[w.category] ? w.category : 'Adventure',
+            mood: MOODS.includes(w.mood) && w.mood !== 'All' ? w.mood : 'Chill',
+            budget: BUDGETS.includes(w.budget) && w.budget !== 'All' ? w.budget : 'Free',
+            addedBy: typeof w.addedBy === 'string' && w.addedBy.trim() ? w.addedBy.trim().slice(0, 40) : 'Someone',
+            isMystery: Boolean(w.isMystery),
+            isRevealed: w.isMystery ? Boolean(w.isRevealed) : true,
+            prediction: typeof w.prediction === 'string' ? w.prediction.slice(0, 350) : '',
+            isCompleted: Boolean(w.isCompleted),
+            completedAt: w.completedAt || null,
+            createdAt: w.createdAt || new Date().toISOString(),
+          }));
+        return { title, wishes };
+      }
+
+      function loadState() {
+        // 1. Check URL hash (#board=...)
+        const hash = window.location.hash || '';
+        const match = hash.match(/#board=([^&]+)/);
+        if (match && match[1]) {
+          try {
+            const decoded = normalizeState(decodeStateFromHash(match[1]));
+            if (decoded) {
+              state = decoded;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              sharedBadgeEl.classList.remove('hidden');
+              return;
+            }
+          } catch (err) {
+            console.warn('Could not decode board hash:', err);
+          }
+        }
+
+        // 2. Check localStorage
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = normalizeState(JSON.parse(saved));
+            if (parsed) {
+              state = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.warn('Could not read localStorage:', err);
+        }
+
+        // 3. Default demo data
+        state = {
+          title: 'Our 2027 Edit',
+          wishes: JSON.parse(JSON.stringify(DEFAULT_WISHES)),
+        };
+        saveState({ updateHash: false });
+      }
+
+      function saveState({ updateHash = true } = {}) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Could not persist to localStorage:', err);
+        }
+
+        if (updateHash) {
+          try {
+            const encoded = encodeStateToHash(state);
+            const newUrl = window.location.pathname + window.location.search + '#board=' + encoded;
+            window.history.replaceState(null, '', newUrl);
+          } catch (err) {
+            console.warn('Could not update URL hash:', err);
+          }
+        }
+      }
+
+      function buildShareUrl() {
+        const encoded = encodeStateToHash(state);
+        const base = window.location.href.split('#')[0];
+        return base + '#board=' + encoded;
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            resolve();
+          } catch (e) {
+            reject(e);
+          } finally {
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      // Toast notifications
+      function showToast(message, options = {}) {
+        const { icon = 'check', actionLabel = null, onAction = null, duration = 3200 } = options;
+        const el = document.createElement('div');
+        el.className = 'toast-el pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-full bg-espresso text-cream text-sm shadow-modal border border-white/10';
+        el.innerHTML = `
+          <i data-lucide="${icon}" class="w-4 h-4 text-terracotta shrink-0"></i>
+          <span class="font-medium leading-tight">${escapeHtml(message)}</span>
+          ${actionLabel ? `<button type="button" class="toast-action ml-1 text-xs font-semibold text-terracotta hover:text-[#E59279] underline underline-offset-2 shrink-0">${escapeHtml(actionLabel)}</button>` : ''}
+        `;
+        toastContainer.appendChild(el);
+        lucide.createIcons({ nodes: [el] });
+
+        requestAnimationFrame(() => {
+          el.classList.add('show');
+        });
+
+        let timer = setTimeout(dismiss, duration);
+
+        function dismiss() {
+          clearTimeout(timer);
+          el.classList.remove('show');
+          setTimeout(() => el.remove(), 260);
+        }
+
+        if (actionLabel && onAction) {
+          el.querySelector('.toast-action').addEventListener('click', () => {
+            onAction();
+            dismiss();
+          });
+        }
+      }
+
+      // Countdown Timer to Jan 1, 2027 (local time)
+      function updateCountdown() {
+        const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        const now = Date.now();
+        const diff = target - now;
+
+        if (diff <= 0) {
+          countdownGrid.classList.add('hidden');
+          countdownCelebration.classList.remove('hidden');
+          countdownLabel.textContent = 'We Made It';
+          return;
+        }
+
+        countdownGrid.classList.remove('hidden');
+        countdownCelebration.classList.add('hidden');
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      // Rendering Filters
+      function renderFilters() {
+        moodFiltersEl.innerHTML = MOODS.map((mood) => {
+          const active = activeMood === mood;
+          return `
+            <button
+              type="button"
+              data-filter-mood="${mood}"
+              class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+                active
+                  ? 'bg-espresso text-cream shadow-sm'
+                  : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
+              }"
+            >${mood}</button>
+          `;
+        }).join('');
+
+        budgetFiltersEl.innerHTML = BUDGETS.map((budget) => {
+          const active = activeBudget === budget;
+          return `
+            <button
+              type="button"
+              data-filter-budget="${budget}"
+              class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+                active
+                  ? 'bg-espresso text-cream shadow-sm'
+                  : 'bg-cream text-espressoSoft border border-borderWarm hover:border-borderDeep hover:text-espresso'
+              }"
+            >${budget}</button>
+          `;
+        }).join('');
+
+        const hasActiveFilter = activeMood !== 'All' || activeBudget !== 'All';
+        clearFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
+      }
+
+      function getFilteredWishes() {
+        return state.wishes.filter((w) => {
+          const moodMatch = activeMood === 'All' || w.mood === activeMood;
+          // For sealed capsules, hide budget filtering mismatch unless they chose All?
+          // Keep budget filtering transparent so roulette & filters stay predictable.
+          const budgetMatch = activeBudget === 'All' || w.budget === activeBudget;
+          return moodMatch && budgetMatch;
+        });
+      }
+
+      function renderStats() {
+        const total = state.wishes.length;
+        const completed = state.wishes.filter((w) => w.isCompleted).length;
+        const sealed = state.wishes.filter((w) => w.isMystery && !w.isRevealed).length;
+        const pct = total ? Math.round((completed / total) * 100) : 0;
+
+        statTotalEl.textContent = total;
+        statCompletedEl.textContent = completed;
+        statCapsulesEl.textContent = sealed;
+        statPercentEl.textContent = pct + '%';
+        progressBarEl.style.width = pct + '%';
+      }
+
+      function renderCard(wish, index) {
+        const isLockedCapsule = wish.isMystery && !wish.isRevealed;
+        const isWinner = rouletteWinnerId === wish.id;
+        const catMeta = CATEGORY_META[wish.category] || CATEGORY_META.Adventure;
+        const moodIcon = MOOD_ICONS[wish.mood] || 'sparkles';
+        const hasPrediction = Boolean(wish.prediction && wish.prediction.trim());
+        const revealAnimClass = recentlyRevealedId === wish.id ? 'capsule-revealed-anim' : '';
+        const memoryAnimClass = recentlyUnlockedMemoryId === wish.id ? 'memory-unlock-anim' : '';
+        const delayStyle = `animation-delay: ${Math.min(index * 45, 220)}ms;`;
+
+        if (isLockedCapsule) {
+          return `
+            <article
+              data-wish-id="${escapeHtml(wish.id)}"
+              style="${delayStyle}"
+              class="card-enter relative overflow-hidden rounded-2xl border border-borderWarm shadow-editorial hover:shadow-editorialHover transition-all duration-300 min-h-[224px] flex flex-col justify-between p-6 sm:p-7 ${isWinner ? 'roulette-winner' : ''}"
+            >
+              <!-- Decorative blurred dummy text underneath frosted layer -->
+              <div class="pointer-events-none select-none opacity-25 blur-[6px] space-y-3" aria-hidden="true">
+                <div class="h-4 w-28 bg-espresso/40 rounded-full"></div>
+                <div class="h-6 w-5/6 bg-espresso/60 rounded"></div>
+                <div class="h-6 w-2/3 bg-espresso/50 rounded"></div>
+                <div class="h-12 w-full bg-terracotta/30 rounded-xl mt-4"></div>
+              </div>
+
+              <!-- Frosted Seal Overlay -->
+              <div class="capsule-frosted absolute inset-0 p-6 sm:p-7 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 border border-borderWarm text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
+                      <i data-lucide="lock" class="w-3 h-3"></i>
+                      Mystery Capsule
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 border border-borderWarm text-xs font-medium text-espressoSoft">
+                      <i data-lucide="${moodIcon}" class="w-3 h-3"></i>
+                      ${escapeHtml(wish.mood)}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${escapeHtml(wish.id)}"
+                    title="Delete capsule"
+                    aria-label="Delete capsule"
+                    class="p-1.5 rounded-full text-espressoMuted hover:text-terracotta hover:bg-white/70 transition-colors"
+                  >
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div class="my-4">
+                  <p class="font-serif italic text-xl sm:text-[22px] text-espresso leading-snug">
+                    A sealed surprise awaits inside.
+                  </p>
+                  <p class="mt-1.5 text-xs text-espressoSoft">
+                    Sealed by <strong class="font-semibold text-espresso">${escapeHtml(wish.addedBy)}</strong> · Tap below to break the seal
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    data-action="unlock"
+                    data-id="${escapeHtml(wish.id)}"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-cream text-xs sm:text-sm font-medium shadow-sm transition-all duration-200 active:scale-[0.97]"
+                  >
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Unlock Capsule</span>
+                  </button>
+                  <span class="w-9 h-9 rounded-full border border-terracotta/30 bg-terracottaSoft/80 flex items-center justify-center text-terracotta">
+                    <i data-lucide="gift" class="w-4 h-4"></i>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // Standard / Unlocked Wish Card
+        return `
+          <article
+            data-wish-id="${escapeHtml(wish.id)}"
+            style="${delayStyle}"
+            class="card-enter ${revealAnimClass} relative bg-surface rounded-2xl border ${isWinner ? 'roulette-winner' : 'border-borderWarm hover:border-borderDeep'} shadow-editorial hover:shadow-editorialHover transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between gap-5"
+          >
+            ${isWinner ? `
+              <div class="inline-flex items-center gap-1.5 self-start -mt-1 -mb-1 px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-semibold uppercase tracking-[0.14em]">
+                <i data-lucide="dices" class="w-3 h-3"></i>
+                Roulette Pick
+              </div>
+            ` : ''}
+
+            <!-- Card Header -->
+            <div class="flex items-start gap-3.5">
+              <!-- Complete Checkbox -->
+              <button
+                type="button"
+                data-action="toggle-complete"
+                data-id="${escapeHtml(wish.id)}"
+                aria-label="${wish.isCompleted ? 'Mark wish incomplete' : 'Mark wish completed'}"
+                class="wish-checkbox mt-0.5 w-6 h-6 rounded-full border-[1.5px] shrink-0 flex items-center justify-center ${
+                  wish.isCompleted
+                    ? 'bg-sage border-sage text-white'
+                    : 'bg-cream border-borderDeep hover:border-sage text-transparent'
+                }"
+              >
+                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.75]"></i>
+              </button>
+
+              <!-- Title + Meta Pills -->
+              <div class="min-w-0 flex-1">
+                <h3 class="font-serif text-[20px] sm:text-[22px] font-medium leading-[1.3] transition-colors ${
+                  wish.isCompleted ? 'line-through text-espressoMuted decoration-sage/60' : 'text-espresso'
+                }">
+                  ${escapeHtml(wish.title)}
+                </h3>
+
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${catMeta.className}">
+                    <i data-lucide="${catMeta.icon}" class="w-3 h-3"></i>
+                    ${escapeHtml(wish.category)}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-cream border border-borderWarm text-[11px] font-medium text-espressoSoft">
+                    <i data-lucide="${moodIcon}" class="w-3 h-3"></i>
+                    ${escapeHtml(wish.mood)}
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-cream border border-borderWarm text-[11px] font-semibold text-espressoSoft">
+                    ${escapeHtml(wish.budget)}
+                  </span>
+                  ${wish.isMystery ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-terracottaSoft/70 text-[10px] font-semibold uppercase tracking-[0.1em] text-terracotta">
+                      <i data-lucide="unlock" class="w-2.5 h-2.5"></i>
+                      Unboxed
+                    </span>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Delete Button -->
+              <button
+                type="button"
+                data-action="delete"
+                data-id="${escapeHtml(wish.id)}"
+                title="Remove wish"
+                aria-label="Remove wish"
+                class="p-1.5 rounded-full text-espressoMuted/70 hover:text-terracotta hover:bg-terracottaSoft/60 transition-colors shrink-0 -mr-1.5 -mt-1"
+              >
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Future-Self Prediction Area -->
+            ${hasPrediction ? (
+              wish.isCompleted ? `
+                <div class="${memoryAnimClass} rounded-xl bg-cream border border-borderDeep/80 p-4 relative overflow-hidden">
+                  <div class="absolute top-0 left-0 w-1 h-full bg-terracotta"></div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5 pl-1.5">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-semibold text-terracotta">
+                      <i data-lucide="mail-open" class="w-3 h-3"></i>
+                      Memory Card · Prediction Unlocked
+                    </span>
+                    <span class="text-[10px] text-espressoMuted">${escapeHtml(formatMemoryDate(wish.completedAt))}</span>
+                  </div>
+                  <p class="font-serif italic text-[15px] text-espresso leading-relaxed pl-1.5">
+                    “${escapeHtml(wish.prediction)}”
+                  </p>
+                </div>
+              ` : `
+                <div class="rounded-xl bg-cream/75 border border-dashed border-borderDeep px-4 py-3 flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-white border border-borderWarm flex items-center justify-center text-sage shrink-0">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-espressoSoft">Sealed Future-Self Prediction</p>
+                    <p class="text-[11px] text-espressoMuted">Check off this wish to unlock the note inside.</p>
+                  </div>
+                </div>
+              `
+            ) : ''}
+
+            <!-- Card Footer -->
+            <div class="flex items-center justify-between pt-3 border-t border-borderWarm/80 text-xs text-espressoMuted">
+              <span>Added by <strong class="font-medium text-espressoSoft">${escapeHtml(wish.addedBy)}</strong></span>
+              <span class="text-[11px] ${wish.isCompleted ? 'text-sage font-medium' : ''}">
+                ${wish.isCompleted ? 'Completed' : 'Planned for 2027'}
+              </span>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderBoard() {
+        boardTitleEl.textContent = state.title;
+        document.title = `${state.title} — 2027 Wishlist`;
+        renderStats();
+        renderFilters();
+
+        const filtered = getFilteredWishes();
+        if (filtered.length === 0) {
+          wishGridEl.innerHTML = '';
+          emptyStateEl.classList.remove('hidden');
+        } else {
+          emptyStateEl.classList.add('hidden');
+          // Keep uncompleted items first? No, preserve user order so roulette scanning feels natural,
+          // and cards stay stable when checked off.
+          wishGridEl.innerHTML = filtered.map((w, idx) => renderCard(w, idx)).join('');
+        }
+
+        lucide.createIcons();
+
+        // Update roulette banner visibility
+        if (rouletteWinnerId) {
+          const winner = state.wishes.find((w) => w.id === rouletteWinnerId);
+          if (winner && filtered.some((f) => f.id === winner.id)) {
+            rouletteBannerEl.classList.remove('hidden');
+            rouletteWinnerTextEl.textContent = (winner.isMystery && !winner.isRevealed)
+              ? `Unlock ${winner.addedBy}'s ${winner.mood} Mystery Capsule!`
+              : winner.title;
+          } else {
+            rouletteBannerEl.classList.add('hidden');
+          }
+        } else {
+          rouletteBannerEl.classList.add('hidden');
+        }
+
+        // Clear one-shot animation markers after render
+        recentlyRevealedId = null;
+        recentlyUnlockedMemoryId = null;
+      }
+
+      // Actions
+      function unlockCapsule(id) {
+        const wish = state.wishes.find((w) => w.id === id);
+        if (!wish || !wish.isMystery || wish.isRevealed) return;
+        wish.isRevealed = true;
+        recentlyRevealedId = id;
+        saveState();
+        renderBoard();
+
+        // Celebrate with confetti positioned near the card if possible
+        const cardEl = wishGridEl.querySelector(`[data-wish-id="${CSS.escape(id)}"]`);
+        if (cardEl) {
+          const rect = cardEl.getBoundingClientRect();
+          fireConfetti({
+            origin: {
+              x: (rect.left + rect.width / 2) / window.innerWidth,
+              y: Math.max(0.2, Math.min(0.8, (rect.top + rect.height / 2) / window.innerHeight)),
+            },
+            particleCount: 85,
+            spread: 75,
+          });
+        } else {
+          fireConfetti();
+        }
+        showToast('Mystery Capsule unlocked!', { icon: 'sparkles' });
+      }
+
+      function toggleComplete(id) {
+        const wish = state.wishes.find((w) => w.id === id);
+        if (!wish) return;
+        wish.isCompleted = !wish.isCompleted;
+        wish.completedAt = wish.isCompleted ? new Date().toISOString() : null;
+
+        if (wish.isCompleted && wish.prediction && wish.prediction.trim()) {
+          recentlyUnlockedMemoryId = id;
+          fireConfetti({ particleCount: 55, spread: 60 });
+          showToast('Memory card unlocked!', { icon: 'mail-open' });
+        } else if (wish.isCompleted) {
+          fireConfetti({ particleCount: 35, spread: 50, origin: { y: 0.7 } });
+          showToast('Marked as completed', { icon: 'check-circle-2' });
+        }
+
+        if (wish.isCompleted && rouletteWinnerId === id) {
+          rouletteWinnerId = null;
+        }
+
+        saveState();
+        renderBoard();
+      }
+
+      function deleteWish(id) {
+        const idx = state.wishes.findIndex((w) => w.id === id);
+        if (idx === -1) return;
+        const removed = state.wishes[idx];
+        lastDeleted = { wish: removed, index: idx };
+        state.wishes.splice(idx, 1);
+        if (rouletteWinnerId === id) rouletteWinnerId = null;
+        saveState();
+        renderBoard();
+
+        showToast('Wish removed', {
+          icon: 'trash-2',
+          actionLabel: 'Undo',
+          duration: 4500,
+          onAction: () => {
+            if (!lastDeleted) return;
+            state.wishes.splice(lastDeleted.index, 0, lastDeleted.wish);
+            lastDeleted = null;
+            saveState();
+            renderBoard();
+          },
+        });
+      }
+
+      function spinVibeRoulette() {
+        if (isSpinning) return;
+        const filtered = getFilteredWishes();
+        const pool = filtered.filter((w) => !w.isCompleted);
+
+        if (pool.length === 0) {
+          showToast('No open wishes match your current filters', { icon: 'info' });
+          return;
+        }
+
+        isSpinning = true;
+        rouletteWinnerId = null;
+        rouletteBannerEl.classList.add('hidden');
+        spinRouletteBtn.disabled = true;
+        spinRouletteBtn.classList.add('opacity-80');
+
+        const cards = pool
+          .map((w) => ({
+            id: w.id,
+            el: wishGridEl.querySelector(`[data-wish-id="${CSS.escape(w.id)}"]`),
+          }))
+          .filter((item) => item.el);
+
+        // Clear any previous highlights
+        wishGridEl.querySelectorAll('.roulette-winner, .roulette-scanning').forEach((el) => {
+          el.classList.remove('roulette-winner', 'roulette-scanning');
+        });
+
+        const winnerObj = pool[Math.floor(Math.random() * pool.length)];
+
+        if (cards.length === 1) {
+          finishRoulette(winnerObj);
+          return;
+        }
+
+        let step = 0;
+        const totalSteps = Math.max(10, Math.min(18, cards.length * 4));
+        let prevEl = null;
+
+        function tick() {
+          if (prevEl) prevEl.classList.remove('roulette-scanning');
+
+          if (step >= totalSteps) {
+            finishRoulette(winnerObj);
+            return;
+          }
+
+          const current = cards[step % cards.length];
+          if (current.el) {
+            current.el.classList.add('roulette-scanning');
+            prevEl = current.el;
+          }
+
+          step++;
+          const progress = step / totalSteps;
+          const delay = 65 + Math.pow(progress, 2) * 190;
+          setTimeout(tick, delay);
+        }
+
+        tick();
+      }
+
+      function finishRoulette(winnerObj) {
+        isSpinning = false;
+        spinRouletteBtn.disabled = false;
+        spinRouletteBtn.classList.remove('opacity-80');
+        rouletteWinnerId = winnerObj.id;
+        renderBoard();
+
+        const winnerEl = wishGridEl.querySelector(`[data-wish-id="${CSS.escape(winnerObj.id)}"]`);
+        if (winnerEl) {
+          winnerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        fireConfetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+        showToast(
+          (winnerObj.isMystery && !winnerObj.isRevealed)
+            ? `Fate picked ${winnerObj.addedBy}'s Mystery Capsule!`
+            : `Next outing: ${winnerObj.title}`,
+          { icon: 'dices', duration: 4000 }
+        );
+      }
+
+      // Modal controls
+      function setModalBudget(budget) {
+        selectedModalBudget = budget;
+        budgetOpts.forEach((btn) => {
+          const active = btn.dataset.budget === budget;
+          btn.className = `budget-opt py-2 rounded-lg text-xs font-semibold transition-all ${
+            active
+              ? 'bg-white text-espresso shadow-sm'
+              : 'text-espressoMuted hover:text-espresso'
+          }`;
+        });
+      }
+
+      function openModal() {
+        const lastAuthor = localStorage.getItem(AUTHOR_KEY) || '';
+        wishAddedByInput.value = lastAuthor;
+        setModalBudget('Free');
+        addWishModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => wishTitleInput.focus(), 120);
+      }
+
+      function closeModal() {
+        addWishModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      // Event Listeners
+      boardTitleEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          boardTitleEl.blur();
+        }
+      });
+
+      boardTitleEl.addEventListener('blur', () => {
+        const cleaned = boardTitleEl.textContent.trim().slice(0, 80);
+        if (!cleaned) {
+          boardTitleEl.textContent = state.title;
+          return;
+        }
+        if (cleaned !== state.title) {
+          state.title = cleaned;
+          saveState();
+          document.title = `${state.title} — 2027 Wishlist`;
+          showToast('Board title updated', { icon: 'pencil' });
+        }
+      });
+
+      editTitleHintBtn.addEventListener('click', () => {
+        boardTitleEl.focus();
+        const range = document.createRange();
+        range.selectNodeContents(boardTitleEl);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      });
+
+      shareBoardBtn.addEventListener('click', () => {
+        const url = buildShareUrl();
+        saveState();
+        copyToClipboard(url)
+          .then(() => {
+            showToast('Shareable board link copied!', { icon: 'link' });
+          })
+          .catch(() => {
+            showToast('Link updated in address bar — copy it to share', { icon: 'info' });
+          });
+      });
+
+      openAddModalBtn.addEventListener('click', openModal);
+      emptyAddBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      addWishModal.addEventListener('click', (e) => {
+        if (e.target === addWishModal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && addWishModal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      budgetOpts.forEach((btn) => {
+        btn.addEventListener('click', () => setModalBudget(btn.dataset.budget));
+      });
+
+      addWishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = wishTitleInput.value.trim();
+        if (!title) return;
+
+        const addedBy = wishAddedByInput.value.trim() || 'Someone';
+        localStorage.setItem(AUTHOR_KEY, addedBy);
+
+        const isMystery = wishMysteryToggle.checked;
+        const newWish = {
+          id: generateId(),
+          title,
+          category: wishCategoryInput.value,
+          mood: wishMoodInput.value,
+          budget: selectedModalBudget,
+          addedBy,
+          isMystery,
+          isRevealed: !isMystery,
+          prediction: wishPredictionInput.value.trim(),
+          isCompleted: false,
+          completedAt: null,
+          createdAt: new Date().toISOString(),
+        };
+
+        state.wishes.unshift(newWish);
+        saveState();
+
+        // Reset filters if the new wish would be hidden
+        if (activeMood !== 'All' && activeMood !== newWish.mood) activeMood = 'All';
+        if (activeBudget !== 'All' && activeBudget !== newWish.budget) activeBudget = 'All';
+
+        addWishForm.reset();
+        setModalBudget('Free');
+        closeModal();
+        renderBoard();
+
+        showToast(isMystery ? 'Mystery Capsule sealed & added!' : 'Wish added to your 2027 board', {
+          icon: isMystery ? 'lock' : 'sparkles',
+        });
+      });
+
+      // Delegated filter clicks
+      moodFiltersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter-mood]');
+        if (!btn) return;
+        activeMood = btn.dataset.filterMood;
+        rouletteWinnerId = null;
+        renderBoard();
+      });
+
+      budgetFiltersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter-budget]');
+        if (!btn) return;
+        activeBudget = btn.dataset.filterBudget;
+        rouletteWinnerId = null;
+        renderBoard();
+      });
+
+      function resetFilters() {
+        activeMood = 'All';
+        activeBudget = 'All';
+        rouletteWinnerId = null;
+        renderBoard();
+      }
+
+      clearFiltersBtn.addEventListener('click', resetFilters);
+      emptyResetBtn.addEventListener('click', resetFilters);
+      spinRouletteBtn.addEventListener('click', spinVibeRoulette);
+
+      dismissRouletteBtn.addEventListener('click', () => {
+        rouletteWinnerId = null;
+        renderBoard();
+      });
+
+      resetDemoBtn.addEventListener('click', () => {
+        if (confirm('Restore the 4 sample demo wishes? This will replace your current board.')) {
+          state = {
+            title: 'Our 2027 Edit',
+            wishes: JSON.parse(JSON.stringify(DEFAULT_WISHES)),
+          };
+          rouletteWinnerId = null;
+          activeMood = 'All';
+          activeBudget = 'All';
+          sharedBadgeEl.classList.add('hidden');
+          saveState();
+          renderBoard();
+          showToast('Demo board restored', { icon: 'rotate-ccw' });
+        }
+      });
+
+      // Delegated card actions
+      wishGridEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'unlock') unlockCapsule(id);
+        if (action === 'toggle-complete') toggleComplete(id);
+        if (action === 'delete') deleteWish(id);
+      });
+
+      // Sync if someone pastes a different #board= link in the same tab
+      window.addEventListener('hashchange', () => {
+        const match = (window.location.hash || '').match(/#board=([^&]+)/);
+        if (!match) return;
+        try {
+          const decoded = normalizeState(decodeStateFromHash(match[1]));
+          if (decoded) {
+            state = decoded;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            sharedBadgeEl.classList.remove('hidden');
+            renderBoard();
+          }
+        } catch {
+          // Ignore malformed hash edits
+        }
+      });
+
+      // Boot
+      loadState();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderBoard();
+    })();
+  </script>
+</body>
+</html>
